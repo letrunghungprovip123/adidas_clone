@@ -35,6 +35,8 @@ export class CatalogInventoryBridge {
   await this.db.transaction(async c=>{
    const record=await c.query('INSERT INTO catalog_inbox(message_id,topic) VALUES($1,$2) ON CONFLICT DO NOTHING RETURNING message_id',[event.message_id,topic]);
    if(!record.rowCount)return;
+   const variantExists=await c.query('SELECT 1 FROM catalog_variants WHERE id=$1',[v.variant_id]);
+   if(!variantExists.rowCount)return;
    const changed=await c.query(
     `INSERT INTO catalog_inventory_projection
      (variant_id,on_hand_qty,reserved_qty,available_qty,stock_status,stock_version)
@@ -60,12 +62,15 @@ export class CatalogInventoryBridge {
    }}
   }});
   this.conn=await amqp.connect(this.uri);
+  this.conn.on('error', err => { this.logger.warn(`Catalog RMQ conn: ${err.message}`); });
   this.channel=await this.conn.createConfirmChannel();
+  this.channel.on('error', err => { this.logger.warn(`Catalog RMQ channel: ${err.message}`); });
   await this.channel.assertExchange('commerce.events','topic',{durable:true});
   await this.channel.assertExchange('catalog.dlx','direct',{durable:true});
   await this.channel.assertQueue('catalog.events.dlq',{durable:true});
   await this.channel.bindQueue('catalog.events.dlq','catalog.dlx','catalog.failed');
   this.consumer=await this.conn.createChannel();
+  this.consumer.on('error', err => { this.logger.warn(`Catalog RMQ consumer: ${err.message}`); });
   await this.consumer.assertQueue('catalog.inventory-stock.q',{durable:true,arguments:{
    'x-dead-letter-exchange':'catalog.dlx','x-dead-letter-routing-key':'catalog.failed'
   }});

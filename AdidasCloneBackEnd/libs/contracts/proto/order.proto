@@ -1,0 +1,118 @@
+syntax = "proto3";
+
+package adidas.order.v1;
+
+service OrderGrpcService {
+  rpc Quote (OrderQuoteRequest) returns (OrderResponse);
+  rpc GetPaymentQuote (OrderPaymentQuoteRequest) returns (OrderResponse);
+  rpc Checkout (OrderCheckoutRequest) returns (OrderResponse);
+  rpc GetOrder (OrderGetRequest) returns (OrderResponse);
+  rpc LookupOrder (OrderLookupRequest) returns (OrderResponse);
+  rpc ListOrders (OrderListRequest) returns (OrderResponse);
+  rpc CancelOrder (OrderCancelRequest) returns (OrderResponse);
+  rpc GuestCancelOrder (OrderGuestCancelRequest) returns (OrderResponse);
+  rpc AdminStatusUpdate (OrderAdminStatusUpdateRequest) returns (OrderResponse);
+  rpc ShippingProvinces (EmptyRequest) returns (OrderResponse);
+  rpc ShippingDistricts (ShippingLocationRequest) returns (OrderResponse);
+  rpc ShippingWards (ShippingLocationRequest) returns (OrderResponse);
+  rpc ShippingFeeQuote (ShippingFeeQuoteRequest) returns (OrderResponse);
+  rpc ShippingWebhook (ShippingWebhookRequest) returns (OrderResponse);
+}
+
+message MessageActor {
+  string kind = 1;
+  optional string subject_id = 2;
+}
+
+message EmptyRequest {}
+
+message OrderResponse {
+  bool ok = 1;
+  string data_json = 2;
+  optional string error_code = 3;
+  optional string error_message = 4;
+}
+
+message OrderQuoteRequest {
+  string payload_json = 1;
+  MessageActor actor = 2;
+  optional string internal_token = 3;
+}
+
+message OrderPaymentQuoteRequest {
+  int32 order_id = 1;
+  MessageActor actor = 2;
+  optional string internal_token = 3;
+}
+
+message OrderCheckoutRequest {
+  string payload_json = 1;
+  MessageActor actor = 2;
+  optional string internal_token = 3;
+}
+
+message OrderGetRequest {
+  int32 order_id = 1;
+  optional int32 customer_id = 2;
+  MessageActor actor = 3;
+  optional string internal_token = 4;
+}
+
+message OrderLookupRequest {
+  string query = 1;
+  optional string contact = 2;
+  MessageActor actor = 3;
+  optional string internal_token = 4;
+}
+
+message OrderListRequest {
+  optional int32 customer_id = 1;
+  optional int32 page = 2;
+  optional int32 limit = 3;
+  optional string status = 4;
+  MessageActor actor = 5;
+  optional string internal_token = 6;
+}
+
+message OrderCancelRequest {
+  int32 order_id = 1;
+  optional string reason = 2;
+  MessageActor actor = 3;
+  optional string internal_token = 4;
+}
+
+message OrderGuestCancelRequest {
+  int32 order_id = 1;
+  string contact = 2;
+  optional string reason = 3;
+  MessageActor actor = 4;
+  optional string internal_token = 5;
+}
+
+message OrderAdminStatusUpdateRequest {
+  int32 order_id = 1;
+  string status = 2;
+  optional string reason = 3;
+  MessageActor actor = 4;
+  optional string internal_token = 5;
+}
+
+message ShippingLocationRequest {
+  optional int32 province_id = 1;
+  optional int32 district_id = 2;
+  MessageActor actor = 3;
+  optional string internal_token = 4;
+}
+
+message ShippingFeeQuoteRequest {
+  string payload_json = 1;
+  MessageActor actor = 2;
+  optional string internal_token = 3;
+}
+
+message ShippingWebhookRequest {
+  string secret = 1;
+  string body_json = 2;
+  MessageActor actor = 3;
+  optional string internal_token = 4;
+}

@@ -35,9 +35,9 @@ export function normalizeGender(v:unknown):'MEN'|'WOMEN'|'UNISEX' {
 export function boundedPage(v:unknown,fallback:number,cap:number):number {
   if(v===undefined||v===null)return fallback;
   const n=typeof v==='string'&&/^\d+$/.test(v)?Number(v):v;
-  if(typeof n!=='number'||!Number.isSafeInteger(n)||n<1||n>cap)
+  if(typeof n!=='number'||!Number.isSafeInteger(n)||n<1)
     throw new CatalogError('VALIDATION_FAILED','Invalid pagination value');
-  return n;
+  return Math.min(n, cap);
 }
 export function normalizeAttributes(v:unknown):Record<string,unknown> {
   if(v===undefined||v===null)return {};

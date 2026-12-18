@@ -2,18 +2,36 @@
   "$schema": "https://json.schemastore.org/nest-cli",
   "collection": "@nestjs/schematics",
   "monorepo": true,
-  "root": "apps/api-gateway",
-  "sourceRoot": "apps/api-gateway/src",
+  "root": "apps/storefront-bff",
+  "sourceRoot": "apps/storefront-bff/src",
   "compilerOptions": {
     "webpack": false,
     "tsConfigPath": "tsconfig.build.json"
   },
   "projects": {
-    "api-gateway": {
+    "storefront-bff": {
       "type": "application",
-      "root": "apps/api-gateway",
+      "root": "apps/storefront-bff",
       "entryFile": "main",
-      "sourceRoot": "apps/api-gateway/src",
+      "sourceRoot": "apps/storefront-bff/src",
+      "compilerOptions": {
+        "tsConfigPath": "tsconfig.build.json"
+      }
+    },
+    "admin-bff": {
+      "type": "application",
+      "root": "apps/admin-bff",
+      "entryFile": "main",
+      "sourceRoot": "apps/admin-bff/src",
+      "compilerOptions": {
+        "tsConfigPath": "tsconfig.build.json"
+      }
+    },
+    "ai-assistant-service": {
+      "type": "application",
+      "root": "apps/ai-assistant-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/ai-assistant-service/src",
       "compilerOptions": {
         "tsConfigPath": "tsconfig.build.json"
       }

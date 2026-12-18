@@ -1,0 +1,6 @@
+BEGIN;
+
+ALTER TABLE order_returns
+  ALTER COLUMN customer_id DROP NOT NULL;
+
+COMMIT;

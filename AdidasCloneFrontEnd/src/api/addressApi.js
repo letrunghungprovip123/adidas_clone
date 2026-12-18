@@ -16,3 +16,5 @@ export const addAddress = (data) =>
 export const updateAddress = (id, data) => api.patch(`/addresses/${id}`, data);
 
 export const deleteAddress = (id) => api.delete(`/addresses/${id}`);
+
+export const setDefaultAddress = (id) => api.post(`/addresses/${id}/default`);

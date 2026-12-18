@@ -1,6 +1,5 @@
-import { Module } from '@nestjs/common';
-import { HealthModule } from '../../../libs/health/src/health.module';
-
-/** No business logic, database, or message consumers are connected in Phase 1. */
-@Module({ imports: [HealthModule] })
-export class AppModule {}
+import {Module} from '@nestjs/common';
+import {HealthModule} from '../../../libs/health/src/health.module';
+import {PromotionModule} from './promotion/promotion.module';
+@Module({imports:process.env.V2_PROMOTION_ENABLED==='true'?[PromotionModule]:[HealthModule]})
+export class AppModule{}

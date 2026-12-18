@@ -36,11 +36,13 @@ export class CustomerService {
   });
  }
  private async active(c:PoolClient,customerId:number){
+  await c.query('INSERT INTO customer_profiles(customer_id) VALUES($1) ON CONFLICT DO NOTHING',[customerId]);
   const a=await c.query('SELECT customer_id FROM customer_profiles WHERE customer_id=$1 AND status=$2 FOR UPDATE',[customerId,'ACTIVE']);
   if(!a.rowCount)throw new CustomerError('NOT_FOUND','Active customer missing');
  }
  async profile(customerId:number){
   id(customerId,'customer_id');
+  await this.db.query('INSERT INTO customer_profiles(customer_id) VALUES($1) ON CONFLICT DO NOTHING',[customerId]);
   const r=await this.db.query('SELECT customer_id,display_name,avatar_url,phone,status,version,created_at,updated_at FROM customer_profiles WHERE customer_id=$1',[customerId]);
   if(!r.rowCount)throw new CustomerError('NOT_FOUND','Customer missing');
   return r.rows[0];
@@ -202,6 +204,8 @@ export class CustomerService {
  }
  async balance(customerId:number){
   id(customerId,'customer_id');
+  await this.db.query('INSERT INTO customer_profiles(customer_id) VALUES($1) ON CONFLICT DO NOTHING',[customerId]);
+  await this.db.query('INSERT INTO loyalty_wallets(customer_id) VALUES($1) ON CONFLICT DO NOTHING',[customerId]);
   const r=await this.db.query<Wallet>('SELECT * FROM loyalty_wallets WHERE customer_id=$1',[customerId]);
   if(!r.rowCount)throw new CustomerError('NOT_FOUND','Wallet missing');
   const x=r.rows[0];
@@ -322,5 +326,207 @@ export class CustomerService {
    await this.event(c,'customer.loyalty.adjusted.v1',{customer_id:customerId,source_ref:sourceRef,delta_points:delta});
    return {customer_id:customerId,posted_points:update.rows[0].posted_points};
   });
+ }
+
+ private async ensureCart(c: PoolClient, customerId: number): Promise<string> {
+  await this.active(c, customerId);
+  await c.query(
+   'INSERT INTO customer_carts(customer_id) VALUES($1) ON CONFLICT (customer_id) DO NOTHING',
+   [customerId]
+  );
+  const r = await c.query<{ id: string }>('SELECT id FROM customer_carts WHERE customer_id=$1', [customerId]);
+  return r.rows[0].id;
+ }
+
+ async cartGet(customerId: number) {
+  id(customerId, 'customer_id');
+  return this.db.transaction(async c => {
+   const cartId = await this.ensureCart(c, customerId);
+   const items = await c.query<{
+    variant_id: number;
+    quantity: number;
+    updated_at: Date;
+   }>(
+    'SELECT variant_id, quantity, updated_at FROM customer_cart_items WHERE cart_id=$1 ORDER BY created_at ASC, id ASC',
+    [cartId]
+   );
+   return {
+    customer_id: customerId,
+    items: items.rows.map(i => ({
+     variant_id: i.variant_id,
+     quantity: i.quantity,
+     updated_at: i.updated_at.toISOString()
+    }))
+   };
+  });
+ }
+
+ async cartItemAdd(customerId: number, variantId: number, quantity: number, key?: string) {
+  id(customerId, 'customer_id');
+  id(variantId, 'variant_id');
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10000) {
+   throw new CustomerError('VALIDATION_FAILED', 'Quantity must be between 1 and 10000');
+  }
+  const opKey = key ? `cart:add:${key}` : `cart:add:${customerId}:${variantId}:${Date.now()}`;
+  return this.op(opKey, { customerId, variantId, quantity }, async c => {
+   const cartId = await this.ensureCart(c, customerId);
+   const count = await c.query<{ n: string }>('SELECT count(*) n FROM customer_cart_items WHERE cart_id=$1', [cartId]);
+   if (Number(count.rows[0].n) >= 50) {
+    const existing = await c.query('SELECT 1 FROM customer_cart_items WHERE cart_id=$1 AND variant_id=$2', [cartId, variantId]);
+    if (!existing.rowCount) throw new CustomerError('CONFLICT', 'Cart cannot exceed 50 distinct items');
+   }
+   await c.query(
+    `INSERT INTO customer_cart_items(cart_id, variant_id, quantity)
+     VALUES($1, $2, $3)
+     ON CONFLICT (cart_id, variant_id)
+     DO UPDATE SET quantity=LEAST(customer_cart_items.quantity + EXCLUDED.quantity, 10000), updated_at=clock_timestamp()`,
+    [cartId, variantId, quantity]
+   );
+   await c.query('UPDATE customer_carts SET version=version+1, updated_at=clock_timestamp() WHERE id=$1', [cartId]);
+   const items = await c.query<{ variant_id: number; quantity: number; updated_at: Date }>(
+    'SELECT variant_id, quantity, updated_at FROM customer_cart_items WHERE cart_id=$1 ORDER BY created_at ASC',
+    [cartId]
+   );
+   return {
+    customer_id: customerId,
+    items: items.rows.map(i => ({
+     variant_id: i.variant_id,
+     quantity: i.quantity,
+     updated_at: i.updated_at.toISOString()
+    }))
+   };
+  });
+ }
+
+ async cartItemUpdate(customerId: number, variantId: number, quantity: number) {
+  id(customerId, 'customer_id');
+  id(variantId, 'variant_id');
+  if (!Number.isInteger(quantity) || quantity < 0 || quantity > 10000) {
+   throw new CustomerError('VALIDATION_FAILED', 'Quantity must be between 0 and 10000');
+  }
+  return this.db.transaction(async c => {
+   const cartId = await this.ensureCart(c, customerId);
+   if (quantity === 0) {
+    await c.query('DELETE FROM customer_cart_items WHERE cart_id=$1 AND variant_id=$2', [cartId, variantId]);
+   } else {
+    const u = await c.query(
+     'UPDATE customer_cart_items SET quantity=$3, updated_at=clock_timestamp() WHERE cart_id=$1 AND variant_id=$2 RETURNING variant_id',
+     [cartId, variantId, quantity]
+    );
+    if (!u.rowCount) throw new CustomerError('NOT_FOUND', 'Item not in cart');
+   }
+   await c.query('UPDATE customer_carts SET version=version+1, updated_at=clock_timestamp() WHERE id=$1', [cartId]);
+   const items = await c.query<{ variant_id: number; quantity: number; updated_at: Date }>(
+    'SELECT variant_id, quantity, updated_at FROM customer_cart_items WHERE cart_id=$1 ORDER BY created_at ASC',
+    [cartId]
+   );
+   return {
+    customer_id: customerId,
+    items: items.rows.map(i => ({
+     variant_id: i.variant_id,
+     quantity: i.quantity,
+     updated_at: i.updated_at.toISOString()
+    }))
+   };
+  });
+ }
+
+ async cartItemRemove(customerId: number, variantId: number) {
+  id(customerId, 'customer_id');
+  id(variantId, 'variant_id');
+  return this.db.transaction(async c => {
+   const cartId = await this.ensureCart(c, customerId);
+   await c.query('DELETE FROM customer_cart_items WHERE cart_id=$1 AND variant_id=$2', [cartId, variantId]);
+   await c.query('UPDATE customer_carts SET version=version+1, updated_at=clock_timestamp() WHERE id=$1', [cartId]);
+   const items = await c.query<{ variant_id: number; quantity: number; updated_at: Date }>(
+    'SELECT variant_id, quantity, updated_at FROM customer_cart_items WHERE cart_id=$1 ORDER BY created_at ASC',
+    [cartId]
+   );
+   return {
+    customer_id: customerId,
+    items: items.rows.map(i => ({
+     variant_id: i.variant_id,
+     quantity: i.quantity,
+     updated_at: i.updated_at.toISOString()
+    }))
+   };
+  });
+ }
+
+ async cartMerge(customerId: number, rawItems: unknown) {
+  id(customerId, 'customer_id');
+  const safeItems = rawItems === undefined || rawItems === null ? [] : rawItems;
+  if (!Array.isArray(safeItems) || safeItems.length > 50) {
+   throw new CustomerError('VALIDATION_FAILED', 'items must be an array of at most 50 items');
+  }
+  return this.db.transaction(async c => {
+   const cartId = await this.ensureCart(c, customerId);
+   for (const raw of safeItems) {
+    if (!raw || typeof raw !== 'object') continue;
+    const vid = Number((raw as Record<string, unknown>).variant_id);
+    const qty = Number((raw as Record<string, unknown>).quantity);
+    if (Number.isInteger(vid) && vid > 0 && Number.isInteger(qty) && qty > 0) {
+     const clampedQty = Math.min(qty, 10000);
+     await c.query(
+      `INSERT INTO customer_cart_items(cart_id, variant_id, quantity)
+       VALUES($1, $2, $3)
+       ON CONFLICT (cart_id, variant_id)
+       DO UPDATE SET quantity=LEAST(customer_cart_items.quantity + EXCLUDED.quantity, 10000), updated_at=clock_timestamp()`,
+      [cartId, vid, clampedQty]
+     );
+    }
+   }
+   await c.query('UPDATE customer_carts SET version=version+1, updated_at=clock_timestamp() WHERE id=$1', [cartId]);
+   const items = await c.query<{ variant_id: number; quantity: number; updated_at: Date }>(
+    'SELECT variant_id, quantity, updated_at FROM customer_cart_items WHERE cart_id=$1 ORDER BY created_at ASC',
+    [cartId]
+   );
+   return {
+    customer_id: customerId,
+    items: items.rows.map(i => ({
+     variant_id: i.variant_id,
+     quantity: i.quantity,
+     updated_at: i.updated_at.toISOString()
+    }))
+   };
+  });
+ }
+
+ async cartClear(customerId: number) {
+  id(customerId, 'customer_id');
+  return this.db.transaction(async c => {
+   const cartId = await this.ensureCart(c, customerId);
+   await c.query('DELETE FROM customer_cart_items WHERE cart_id=$1', [cartId]);
+   await c.query('UPDATE customer_carts SET version=version+1, updated_at=clock_timestamp() WHERE id=$1', [cartId]);
+   return { customer_id: customerId, items: [] };
+  });
+ }
+
+ async profileList(page = 1, limit = 50) {
+  const p = typeof page === 'number' && Number.isInteger(page) && page > 0 ? page : 1;
+  const l = typeof limit === 'number' && Number.isInteger(limit) && limit > 0 && limit <= 100 ? limit : 50;
+  const offset = (p - 1) * l;
+  const r = await this.db.query<{
+   customer_id: number;
+   display_name: string | null;
+   avatar_url: string | null;
+   phone: string | null;
+   status: string;
+   created_at: Date;
+  }>(
+   'SELECT customer_id, display_name, avatar_url, phone, status, created_at FROM customer_profiles ORDER BY customer_id ASC LIMIT $1 OFFSET $2',
+   [l, offset]
+  );
+  return r.rows.map(row => ({
+   id: Number(row.customer_id),
+   customer_id: Number(row.customer_id),
+   name: row.display_name || `Customer #${row.customer_id}`,
+   email: `customer${row.customer_id}@example.com`,
+   phone: row.phone,
+   avatarUrl: row.avatar_url,
+   status: row.status,
+   is_admin: false,
+   created_at: row.created_at
+  }));
  }
 }

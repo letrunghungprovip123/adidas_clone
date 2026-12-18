@@ -9,8 +9,9 @@ const amqp=require('amqplib');
 const {ClientProxyFactory,Transport}=require('@nestjs/microservices');
 const {lastValueFrom,timeout}=require('rxjs');
 const {COMMANDS}=require('../dist/libs/contracts/src/index.js');
+const rmqPort = process.env.V2_CUSTOMER_RMQ_PORT || process.env.V2_RABBITMQ_HOST_PORT || '5672';
 const url='amqp://'+encodeURIComponent(process.env.V2_CUSTOMER_RMQ_USER)+':'+
- encodeURIComponent(process.env.V2_CUSTOMER_RMQ_PASSWORD)+'@127.0.0.1:5672';
+ encodeURIComponent(process.env.V2_CUSTOMER_RMQ_PASSWORD)+`@127.0.0.1:${rmqPort}`;
 const token=process.env.V2_CUSTOMER_INTERNAL_TOKEN;
 test('Customer RabbitMQ: authorization, saga holds, idempotency and outbox event',async()=>{
  const conn=await amqp.connect(url),ch=await conn.createChannel();
@@ -19,11 +20,11 @@ test('Customer RabbitMQ: authorization, saga holds, idempotency and outbox event
  await ch.bindQueue(queue,'commerce.events','customer.loyalty.held.v1');
  const catalog=spawn(process.execPath,['dist/apps/catalog-service/src/main.js'],{
   env:{...process.env,V2_CATALOG_ENABLED:'true',V2_CATALOG_RMQ_ENABLED:'true',
-   V2_CATALOG_RMQ_HOST:'127.0.0.1',V2_CATALOG_SEARCH_ENABLED:'false',PORT:'4103'},
+   V2_CATALOG_RMQ_HOST:'127.0.0.1',V2_CATALOG_RMQ_PORT:String(rmqPort),V2_CATALOG_SEARCH_ENABLED:'false',PORT:'4103'},
   stdio:['ignore','pipe','pipe']});
  const child=spawn(process.execPath,['dist/apps/customer-service/src/main.js'],{
   env:{...process.env,V2_CUSTOMER_ENABLED:'true',V2_CUSTOMER_RMQ_ENABLED:'true',
-   V2_CUSTOMER_RMQ_HOST:'127.0.0.1',PORT:'4102'},stdio:['ignore','pipe','pipe']});
+   V2_CUSTOMER_RMQ_HOST:'127.0.0.1',V2_CUSTOMER_RMQ_PORT:String(rmqPort),PORT:'4102'},stdio:['ignore','pipe','pipe']});
  let logs='';for(const stream of [child.stdout,child.stderr,catalog.stdout,catalog.stderr])
   stream.on('data',v=>{logs+=String(v);if(logs.length>6000)logs=logs.slice(-6000)});
  let proxy;

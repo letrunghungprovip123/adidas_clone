@@ -29,7 +29,14 @@ const ManageAddressPage = () => {
   const { data: addresses = [], isLoading } = useQuery({
     queryKey: ["addresses"],
     queryFn: getAddresses,
-    select: (res) => res.data || [],
+    select: (res) => {
+      const raw = res?.data?.data ?? res?.data ?? [];
+      return Array.isArray(raw)
+        ? raw
+        : Array.isArray(raw?.data)
+        ? raw.data
+        : [];
+    },
   });
 
   // === MUTATIONS ===
@@ -75,7 +82,13 @@ const ManageAddressPage = () => {
     }
 
     if (editingAddress) {
-      updateMutation.mutate({ id: editingAddress.id, data: formData });
+      updateMutation.mutate({
+        id: editingAddress.id,
+        data: {
+          ...formData,
+          expected_version: Number(editingAddress.version || 1),
+        },
+      });
     } else {
       addMutation.mutate(formData);
     }
@@ -154,7 +167,7 @@ const ManageAddressPage = () => {
                 </p>
               ) : (
                 <div className="grid gap-6 md:grid-cols-2">
-                  {addresses.data?.map((addr) => (
+                  {addresses.map((addr) => (
                     <div
                       key={addr.id}
                       className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition cursor-pointer"

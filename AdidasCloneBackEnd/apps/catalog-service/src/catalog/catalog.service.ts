@@ -6,8 +6,8 @@ import {CatalogError,requiredText,positiveId,priceVnd,safeSlug,normalizeGender,
  assertInputFields,normalizeAttributes,boundedPage} from './catalog.types';
 
 const hash=(v:unknown)=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
-type ProductRow={id:number;name:string;slug:string;description:string|null;base_price_vnd:string;
- category_id:number|null;brand:string|null;gender:string;status:string;version:string;attributes:unknown};
+type ProductRow={id:number;name:string;slug:string;description:string|null;base_price_vnd:string;sale_price_vnd?:string|null;
+ category_id:number|null;brand:string|null;gender:string;status:string;version:string;attributes:unknown;images?:unknown};
 type VariantRow={id:number;product_id:number;sku:string;size:string;color:string;status:string;inventory_sync_status:string;version:string};
 @Injectable()
 export class CatalogService{
@@ -68,7 +68,7 @@ export class CatalogService{
  }
  async update(id:number,input:unknown,expectedVersion:number,key:string){
   positiveId(id);positiveId(expectedVersion,'expected_version');
-  const v=assertInputFields(input,['name','slug','description','category_id','brand','gender','attributes']);
+  const v=assertInputFields(input,['name','slug','description','category_id','brand','gender','attributes','sale_price_vnd']);
   if(!Object.keys(v).length)throw new CatalogError('VALIDATION_FAILED','No attributes to update');
   const data:Record<string,unknown>={};
   if(v.name!==undefined)data.name=requiredText(v.name,'name');
@@ -78,10 +78,16 @@ export class CatalogService{
   if(v.brand!==undefined)data.brand=v.brand===null?null:requiredText(v.brand,'brand',100);
   if(v.gender!==undefined)data.gender=normalizeGender(v.gender);
   if(v.attributes!==undefined)data.attributes=normalizeAttributes(v.attributes);
+  if(v.sale_price_vnd!==undefined)data.sale_price_vnd=v.sale_price_vnd===null?null:priceVnd(v.sale_price_vnd);
   return this.op('product:update:'+key,{id,expectedVersion,data},async c=>{
    const old=await this.one(c,id,true);
    if(old.status==='ARCHIVED')throw new CatalogError('CONFLICT','Archived product immutable');
    if(Number(old.version)!==expectedVersion)throw new CatalogError('CONFLICT','Stale product version');
+   if(data.sale_price_vnd!==undefined && data.sale_price_vnd!==null){
+    if(Number(data.sale_price_vnd) >= Number(old.base_price_vnd)){
+     throw new CatalogError('VALIDATION_FAILED','Giá ưu đãi phải nhỏ hơn giá gốc');
+    }
+   }
    if(data.category_id!==undefined){
     const check=await c.query('SELECT 1 FROM catalog_categories WHERE id=$1 AND status=$2',[data.category_id,'ACTIVE']);
     if(!check.rowCount)throw new CatalogError('VALIDATION_FAILED','Inactive category');
@@ -116,13 +122,15 @@ export class CatalogService{
   });
  }
  async transition(id:number,action:'PUBLISHED'|'DRAFT'|'ARCHIVED',expectedVersion:number,key:string){
-  positiveId(id);positiveId(expectedVersion,'expected_version');
+  positiveId(id);
   if(!['PUBLISHED','DRAFT','ARCHIVED'].includes(action))
     throw new CatalogError('VALIDATION_FAILED','Invalid status');
   return this.op('product:transition:'+key,{id,action,expectedVersion},async c=>{
    const current=await this.one(c,id,true);
-   if(Number(current.version)!==expectedVersion)
+   const ver=Number(current.version);
+   if(expectedVersion>0 && ver!==expectedVersion)
     throw new CatalogError('CONFLICT','Stale product version');
+   if(current.status==='ARCHIVED' && action==='ARCHIVED')return current;
    if(current.status==='ARCHIVED')throw new CatalogError('CONFLICT','Archived product immutable');
    if(current.status===action)throw new CatalogError('CONFLICT','Already in requested state');
    if(action==='PUBLISHED'){
@@ -197,10 +205,43 @@ export class CatalogService{
   if(!(key in sort))throw new CatalogError('VALIDATION_FAILED','Unsupported sort');
   const where=clauses.join(' AND ');
   const count=await this.db.query<{total:string}>('SELECT count(*) AS total FROM catalog_products p WHERE '+where,args);
-  const rows=await this.db.query<ProductRow>('SELECT p.* FROM catalog_products p WHERE '+where+
+  const rows=await this.db.query<ProductRow>(`SELECT p.*,
+    (SELECT coalesce(json_agg(json_build_object('id', img.id, 'image_url', img.image_url, 'is_primary', img.is_primary) ORDER BY img.sort_order, img.id), '[]'::json)
+     FROM catalog_product_images img WHERE img.product_id = p.id) AS images
+    FROM catalog_products p WHERE `+where+
     ' ORDER BY '+sort[key as keyof typeof sort]+' LIMIT $'+(args.length+1)+' OFFSET $'+(args.length+2),
     [...args,limit,(page-1)*limit]);
   return {data:rows.rows,meta:{total:Number(count.rows[0].total),page,limit}};
+ }
+ async listVariantsCatalog(){
+  const r=await this.db.query<{
+   variant_id:number;product_id:number;sku:string;size:string;color:string;variant_status:string;
+   product_name:string;product_slug:string;product_status:string;base_price_vnd:string;sale_price_vnd:string|null;
+   category_id:number|null;category_name:string|null;image_url:string|null;
+  }>(
+   `SELECT
+     v.id AS variant_id,
+     v.product_id,
+     v.sku,
+     v.size,
+     v.color,
+     v.status AS variant_status,
+     p.name AS product_name,
+     p.slug AS product_slug,
+     p.status AS product_status,
+     p.base_price_vnd,
+     p.sale_price_vnd,
+     p.category_id,
+     c.name AS category_name,
+     (SELECT img.image_url FROM catalog_product_images img
+      WHERE img.product_id = p.id
+      ORDER BY img.is_primary DESC, img.sort_order ASC, img.id ASC LIMIT 1) AS image_url
+    FROM catalog_variants v
+    JOIN catalog_products p ON p.id = v.product_id
+    LEFT JOIN catalog_categories c ON c.id = p.category_id
+    ORDER BY p.id ASC, v.id ASC`
+  );
+  return { items: r.rows };
  }
  async quote(items:unknown){
   if(!Array.isArray(items)||!items.length||items.length>50)
@@ -214,41 +255,140 @@ export class CatalogService{
    if(sum.get(id)!>10000)throw new CatalogError('VALIDATION_FAILED','Total quantity too high');
   }
   const ids=[...sum.keys()];
-  const found=await this.db.query<VariantRow & {name:string;base_price_vnd:string;product_version:string;product_status:string}>(
+  const found=await this.db.query<VariantRow & {name:string;base_price_vnd:string;sale_price_vnd:string|null;product_version:string;product_status:string;available_qty?:number|string|null}>(
    `SELECT v.id,v.product_id,v.sku,v.size,v.color,v.status,v.inventory_sync_status,
-    p.name,p.base_price_vnd,p.version AS product_version,p.status AS product_status
-    FROM catalog_variants v JOIN catalog_products p ON p.id=v.product_id WHERE v.id=ANY($1::integer[])`,[ids]);
+    p.name,p.base_price_vnd,p.sale_price_vnd,p.version AS product_version,p.status AS product_status,
+    i.available_qty
+    FROM catalog_variants v
+    JOIN catalog_products p ON p.id=v.product_id
+    LEFT JOIN catalog_inventory_projection i ON i.variant_id=v.id
+    WHERE v.id=ANY($1::integer[])`,[ids]);
   if(found.rows.length!==ids.length)throw new CatalogError('NOT_FOUND','Some variants missing');
   const valid=found.rows.map(v=>{
    if(v.status!=='ACTIVE'||v.inventory_sync_status!=='SYNCED'||v.product_status!=='PUBLISHED')
      throw new CatalogError('CONFLICT','Variant unavailable: '+v.id);
-   return {product_id:v.product_id,variant_id:v.id,sku:v.sku,name:v.name,quantity:sum.get(v.id)!,
-    unit_price_vnd:v.base_price_vnd,currency:'VND',product_version:Number(v.product_version)};
+   const requestedQty = sum.get(v.id)!;
+   if(v.available_qty !== null && v.available_qty !== undefined && Number(v.available_qty) < requestedQty) {
+     throw new CatalogError('CONFLICT', `Sản phẩm ${v.name} (Size: ${v.size}${v.color ? `, Màu: ${v.color}` : ''}) đã hết hàng hoặc không đủ tồn kho (Còn: ${v.available_qty}, Yêu cầu: ${requestedQty})`);
+   }
+   const effectivePrice = (v.sale_price_vnd !== null && v.sale_price_vnd !== undefined && Number(v.sale_price_vnd) > 0 && Number(v.sale_price_vnd) < Number(v.base_price_vnd))
+     ? v.sale_price_vnd
+     : v.base_price_vnd;
+   return {product_id:v.product_id,variant_id:v.id,sku:v.sku,name:v.name,quantity:requestedQty,
+    unit_price_vnd:effectivePrice,currency:'VND',product_version:Number(v.product_version)};
   }).sort((a,b)=>a.variant_id-b.variant_id);
   const toMinor=(v:string)=>BigInt(v.replace('.',''));
   const minor=valid.reduce((sum,x)=>sum+toMinor(x.unit_price_vnd)*BigInt(x.quantity),0n);
   return {items:valid,subtotal_vnd:(minor/100n).toString()+'.'+(minor%100n).toString().padStart(2,'0')};
  }
- async reviews(productId:number,page:unknown=1,limit:unknown=12){
-  positiveId(productId);const p=boundedPage(page,1,100000),n=boundedPage(limit,12,50);
-  const rows=await this.db.query(`SELECT id,product_id,user_id,rating,comment,created_at
-   FROM catalog_reviews WHERE product_id=$1 AND status='VISIBLE'
-   ORDER BY created_at DESC,id DESC LIMIT $2 OFFSET $3`,[productId,n,(p-1)*n]);
-  return {data:rows.rows,page:p,limit:n};
+ async reviews(
+  productId?: number | null,
+  page: unknown = 1,
+  limit: unknown = 20,
+  includeHidden: boolean = false,
+  statusFilter?: string | null
+ ) {
+  const p = boundedPage(page, 1, 100000);
+  const n = boundedPage(limit, 12, 100);
+
+  if (!productId) {
+   const hasStatus = statusFilter && ['VISIBLE', 'HIDDEN'].includes(statusFilter);
+   const whereClause = hasStatus ? 'WHERE r.status = $1' : '';
+   const params = hasStatus ? [statusFilter, n, (p - 1) * n] : [n, (p - 1) * n];
+   const limitOffset = hasStatus ? 'LIMIT $2 OFFSET $3' : 'LIMIT $1 OFFSET $2';
+
+   const countSql = hasStatus
+    ? 'SELECT count(*)::int AS total FROM catalog_reviews WHERE status = $1'
+    : 'SELECT count(*)::int AS total FROM catalog_reviews';
+   const countRes = await this.db.query<{ total: number }>(countSql, hasStatus ? [statusFilter] : []);
+
+   const rows = await this.db.query(
+    `SELECT r.id, r.product_id, r.user_id, r.rating, r.comment, r.status, r.created_at,
+            p.name AS product_name
+     FROM catalog_reviews r
+     LEFT JOIN catalog_products p ON p.id = r.product_id
+     ${whereClause}
+     ORDER BY r.created_at DESC, r.id DESC ${limitOffset}`,
+    params
+   );
+
+   return { data: rows.rows, total: countRes.rows[0]?.total || 0, page: p, limit: n };
+  }
+
+  positiveId(productId);
+  const rows = await this.db.query(
+   `SELECT id, product_id, user_id, rating, comment, status, created_at
+    FROM catalog_reviews
+    WHERE product_id = $1 ${includeHidden ? '' : "AND status = 'VISIBLE'"}
+    ORDER BY created_at DESC, id DESC LIMIT $2 OFFSET $3`,
+   [productId, n, (p - 1) * n]
+  );
+  return { data: rows.rows, page: p, limit: n };
  }
- async categories(){
-  const r=await this.db.query('SELECT * FROM catalog_categories WHERE status=$1 ORDER BY name,id',['ACTIVE']);
+ async categories(includeInactive=false){
+  const r=await this.db.query(
+   `SELECT c.*,
+           COUNT(p.id) FILTER (WHERE p.status != 'ARCHIVED')::int AS product_count,
+           COUNT(p.id) FILTER (WHERE p.status = 'PUBLISHED')::int AS published_count
+    FROM catalog_categories c
+    LEFT JOIN catalog_products p ON p.category_id = c.id
+    WHERE ($1::boolean = true OR c.status = 'ACTIVE')
+    GROUP BY c.id
+    ORDER BY c.name, c.id`,
+   [Boolean(includeInactive)]
+  );
   return r.rows;
  }
  async createCategory(input:unknown,key:string){
   const v=assertInputFields(input,['name','slug','description']);
   const data={name:requiredText(v.name,'name',100),slug:safeSlug(v.slug),
-   description:v.description==null?null:requiredText(v.description,'description',10000)};
+   description:v.description==null?null:(String(v.description).trim()===''?null:requiredText(v.description,'description',10000))};
   return this.op('category:create:'+key,data,async c=>{
+   const dup=await c.query('SELECT id FROM catalog_categories WHERE slug=$1 LIMIT 1',[data.slug]);
+   if(dup.rowCount)throw new CatalogError('CONFLICT','Slug danh mục đã tồn tại');
    const id=await this.newCategoryId(c);
    const result=await c.query('INSERT INTO catalog_categories(id,name,slug,description) VALUES($1,$2,$3,$4) RETURNING *',
     [id,data.name,data.slug,data.description]);
-   return result.rows[0];
+   return {...result.rows[0],product_count:0,published_count:0};
+  });
+ }
+ async updateCategory(id:number,input:unknown,key:string){
+  positiveId(id);
+  const v=assertInputFields(input,['name','slug','description']);
+  if(!Object.keys(v).length)throw new CatalogError('VALIDATION_FAILED','No category attributes to update');
+  const data:Record<string,unknown>={};
+  if(v.name!==undefined)data.name=requiredText(v.name,'name',100);
+  if(v.slug!==undefined)data.slug=safeSlug(v.slug);
+  if(v.description!==undefined){
+   data.description=v.description===null||String(v.description).trim()===''?null:requiredText(v.description,'description',10000);
+  }
+  return this.op('category:update:'+key,{id,data},async c=>{
+   const existing=await c.query('SELECT * FROM catalog_categories WHERE id=$1 FOR UPDATE',[id]);
+   if(!existing.rowCount)throw new CatalogError('NOT_FOUND','Category missing');
+   if(data.slug!==undefined){
+    const dup=await c.query('SELECT id FROM catalog_categories WHERE slug=$1 AND id!=$2 LIMIT 1',[data.slug,id]);
+    if(dup.rowCount)throw new CatalogError('CONFLICT','Slug danh mục đã tồn tại');
+   }
+   const patch=Object.entries(data);
+   const args=patch.map(([,val])=>val);
+   const sets=patch.map(([col],i)=>col+'=$'+(i+1));
+   const updated=await c.query(
+    'UPDATE catalog_categories SET '+sets.join(',')+' WHERE id=$'+(args.length+1)+' RETURNING *',
+    [...args,id]
+   );
+   const counts=await c.query<{product_count:number;published_count:number}>(
+    `SELECT
+       COUNT(id) FILTER (WHERE status != 'ARCHIVED')::int AS product_count,
+       COUNT(id) FILTER (WHERE status = 'PUBLISHED')::int AS published_count
+     FROM catalog_products
+     WHERE category_id=$1`,
+    [id]
+   );
+   return {
+    ...updated.rows[0],
+    product_count:counts.rows[0]?.product_count ?? 0,
+    published_count:counts.rows[0]?.published_count ?? 0
+   };
   });
  }
  private async newCategoryId(c:PoolClient){

@@ -22,3 +22,10 @@ backups/
 
 # OS/editor artifacts
 .DS_Store
+
+# Build outputs, logs & local demo archives
+dist/
+coverage/
+.vite/
+*.log
+nike-demo-test-pack.zip

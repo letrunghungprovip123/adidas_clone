@@ -165,9 +165,9 @@ test('Notification P6: identity/order templates, persistent RMQ ACK, bounded ret
     let channel;
 
     const brokerHost = process.env.V2_NOTIFICATION_RMQ_HOST || '127.0.0.1';
-    const brokerPort = Number(process.env.V2_NOTIFICATION_RMQ_PORT || 5672);
-    const brokerUser = process.env.V2_NOTIFICATION_RMQ_USER;
-    const brokerPassword = process.env.V2_NOTIFICATION_RMQ_PASSWORD;
+    const brokerPort = Number(process.env.V2_NOTIFICATION_RMQ_PORT || process.env.V2_RABBITMQ_HOST_PORT || 5672);
+    const brokerUser = process.env.V2_NOTIFICATION_RMQ_USER || process.env.V2_RABBITMQ_USER;
+    const brokerPassword = process.env.V2_NOTIFICATION_RMQ_PASSWORD || process.env.V2_RABBITMQ_PASSWORD;
     assert.ok(brokerUser && brokerPassword, 'CI/local test must provide Notification RabbitMQ credentials');
     assert.ok(Number.isInteger(brokerPort) && brokerPort > 0 && brokerPort < 65536,
       'Notification RabbitMQ port must be valid');

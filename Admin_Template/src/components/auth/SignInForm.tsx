@@ -25,22 +25,31 @@ const SignInForm: React.FC = () => {
 
       // 1️⃣ Gọi API login
       const res = await login({ email, password });
-      const data = res.data.data;
+      const data = res.data?.data || res.data;
+      const token = data?.token || data?.access_token;
+      const refreshToken = data?.refresh_token;
+      const adminEmail = data?.email || data?.account?.email || email;
+      const adminName = data?.name || data?.account?.name || adminEmail.split("@")[0] || "Admin";
 
       // 2️⃣ Lưu token vào localStorage
-      localStorage.setItem("admin_token", data.token);
-      localStorage.setItem("admin_name", data.name);
-      localStorage.setItem("admin_email", data.email);
+      localStorage.setItem("admin_token", token);
+      if (refreshToken) {
+        localStorage.setItem("admin_refresh_token", refreshToken);
+      }
+      localStorage.setItem("admin_name", adminName);
+      localStorage.setItem("admin_email", adminEmail);
 
       // messageApi.loading("Đang xác minh quyền truy cập...", 1);
 
       // 3️⃣ Gọi API lấy thông tin user theo token
       const userRes = await getUserById();
-      const user = userRes.data.data;
+      const user = userRes.data?.data || userRes.data || {};
 
       // 4️⃣ Kiểm tra quyền admin
-      if (!user.is_admin) {
+      const isAdmin = user.is_admin || user.roles?.includes("ADMIN") || data?.roles?.includes("ADMIN");
+      if (!isAdmin) {
         localStorage.removeItem("admin_token");
+        localStorage.removeItem("admin_refresh_token");
         localStorage.removeItem("admin_name");
         localStorage.removeItem("admin_email");
 
@@ -48,14 +57,15 @@ const SignInForm: React.FC = () => {
         return;
       }
 
-      messageApi.success(`Chào mừng Admin ${user.name}!`);
+      messageApi.success(`Chào mừng Admin ${user.name || adminName}!`);
       setTimeout(() => {
         window.location.href = "/";
       }, 2000);
     } catch (error: any) {
       console.error("❌ Login error:", error);
       messageApi.error(
-        error?.response?.data?.message ||
+        error?.response?.data?.detail ||
+          error?.response?.data?.message ||
           "Đăng nhập thất bại. Vui lòng kiểm tra lại thông tin!"
       );
     } finally {

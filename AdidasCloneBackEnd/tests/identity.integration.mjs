@@ -60,9 +60,10 @@ async function stopChild(child) {
 test('Identity P5: secure account lifecycle, RS256, rotation/replay, one-time challenges and Customer provisioning',
 async t=>{
   const customerLogs={value:''},identityLogs={value:''};
+  const rmqPort = process.env.V2_RABBITMQ_HOST_PORT || process.env.V2_CUSTOMER_RMQ_PORT || '5672';
   const commonBroker={
     V2_CUSTOMER_ENABLED:'true',V2_CUSTOMER_RMQ_ENABLED:'true',
-    V2_CUSTOMER_RMQ_HOST:'127.0.0.1',PORT:'4102'
+    V2_CUSTOMER_RMQ_HOST:'127.0.0.1',V2_CUSTOMER_RMQ_PORT:String(rmqPort),PORT:'4102'
   };
   const customer=startApp('dist/apps/customer-service/src/main.js',commonBroker,customerLogs);
   let identity;
@@ -71,6 +72,7 @@ async t=>{
     identity=startApp('dist/apps/identity-service/src/main.js',{
       NODE_ENV:'test',
       V2_IDENTITY_ENABLED:'true',V2_IDENTITY_RMQ_ENABLED:'true',
+      V2_IDENTITY_RMQ_HOST:'127.0.0.1',V2_IDENTITY_RMQ_PORT:String(rmqPort),
       V2_IDENTITY_EXPOSE_TEST_TOKENS:'true',PORT:'4111'
     },identityLogs);
     await waitReady(identityBase+'/health/ready',identity,identityLogs,'Identity');

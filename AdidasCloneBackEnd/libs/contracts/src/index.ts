@@ -12,13 +12,17 @@ export const COMMANDS = {
   catalogVariantCreate: 'catalog.variant.create.v1',
   catalogVariantUpdate: 'catalog.variant.update.v1',
   catalogVariantStatus: 'catalog.variant.status.v1',
+  catalogVariantList: 'catalog.variant.list.v1',
   catalogCategoryCreate: 'catalog.category.create.v1',
+  catalogCategoryUpdate: 'catalog.category.update.v1',
   catalogCategoryStatus: 'catalog.category.status.v1',
   catalogMediaSign: 'catalog.media.sign.v1',
   catalogMediaConfirm: 'catalog.media.confirm.v1',
+  catalogMediaAdd: 'catalog.media.add.v1',
   catalogAiSuggest: 'catalog.ai.suggest.v1',
   catalogCheckoutItemsGet: 'catalog.checkout-items.get.v1',
   customerProfileGet: 'customer.profile.get.v1',
+  customerProfileList: 'customer.profile.list.v1',
   customerProfileEnsure: 'customer.profile.ensure.v1',
   customerProfileUpdate: 'customer.profile.update.v1',
   customerAddressList: 'customer.address.list.v1',
@@ -34,9 +38,16 @@ export const COMMANDS = {
   customerLoyaltyHoldStatusGet: 'customer.loyalty-hold.status.get.v1',
   customerLoyaltyAdjust: 'customer.loyalty.adjust.v1',
   customerShippingAddressGet: 'customer.shipping-address.get.v1',
+  promotionCouponQuote: 'promotion.coupon.quote.v1',
+  promotionCouponList: 'promotion.coupon.list.v1',
+  promotionCouponGet: 'promotion.coupon.get.v1',
+  promotionCouponCreate: 'promotion.coupon.create.v1',
+  promotionCouponUpdate: 'promotion.coupon.update.v1',
+  promotionCouponStatus: 'promotion.coupon.status.v1',
   promotionHoldCreate: 'promotion.hold.create.v1',
   promotionHoldRelease: 'promotion.hold.release.v1',
   promotionHoldCommit: 'promotion.hold.commit.v1',
+  promotionHoldStatusGet: 'promotion.hold.status.get.v1',
   customerLoyaltyHoldCreate: 'customer.loyalty-hold.create.v1',
   customerLoyaltyHoldRelease: 'customer.loyalty-hold.release.v1',
   customerLoyaltyHoldCommit: 'customer.loyalty-hold.commit.v1',
@@ -47,9 +58,50 @@ export const COMMANDS = {
   inventoryAvailabilityGet: 'inventory.availability.get.v1',
   inventoryVariantEnsure: 'inventory.variant.ensure.v1',
   inventoryVariantSetStatus: 'inventory.variant.set-status.v1',
+  inventoryStockAdjust: 'inventory.stock.adjust.v1',
+  inventoryStockList: 'inventory.stock.list.v1',
+  inventoryBatchList: 'inventory.batch.list.v1',
+  inventoryBatchInbound: 'inventory.batch.inbound.v1',
+  inventoryBatchQc: 'inventory.batch.qc.v1',
+  inventoryBatchRmaQuarantine: 'inventory.batch.rma-quarantine.v1',
+  inventoryBatchRmaResolve: 'inventory.batch.rma-resolve.v1',
   orderPaymentQuoteGet: 'order.payment-quote.get.v1',
+  orderQuoteGet: 'order.quote.get.v1',
+  orderCheckoutCreate: 'order.checkout.create.v1',
+  orderGet: 'order.get.v1',
+  orderLookup: 'order.lookup.v1',
+  orderList: 'order.list.v1',
+  orderCancel: 'order.cancel.v1',
+  orderGuestCancel: 'order.guest-cancel.v1',
+  orderAdminStatusUpdate: 'order.admin.status.update.v1',
+  orderAnalyticsSummaryGet: 'order.analytics.summary.get.v1',
+  orderReturnCreate: 'order.return.create.v1',
+  orderGuestReturnCreate: 'order.guest-return.create.v1',
+  orderReturnListByOrder: 'order.return.list-by-order.v1',
+  orderReturnAdminList: 'order.return.admin.list.v1',
+  orderReturnAdminGet: 'order.return.admin.get.v1',
+  orderReturnAdminReview: 'order.return.admin.review.v1',
+  orderReturnAdminReceive: 'order.return.admin.receive.v1',
+  orderReturnAdminSettle: 'order.return.admin.settle.v1',
+  orderShippingWebhookAccept: 'order.shipping.webhook.accept.v1',
+  orderShippingProvincesGet: 'order.shipping.provinces.get.v1',
+  orderShippingDistrictsGet: 'order.shipping.districts.get.v1',
+  orderShippingWardsGet: 'order.shipping.wards.get.v1',
+  orderShippingFeeQuote: 'order.shipping.fee-quote.get.v1',
   paymentIntentCreate: 'payment.intent.create.v1',
-  paymentIntentCancelOrStatus: 'payment.intent.cancel-or-status.v1'
+  paymentIntentGet: 'payment.intent.get.v1',
+  paymentIntentCancelOrStatus: 'payment.intent.cancel-or-status.v1',
+  paymentRefundCreate: 'payment.refund.create.v1',
+  paymentWebhookAccept: 'payment.webhook.accept.v1',
+  customerCartGet: 'customer.cart.get.v1',
+  customerCartItemAdd: 'customer.cart.item.add.v1',
+  customerCartItemUpdate: 'customer.cart.item.update.v1',
+  customerCartItemRemove: 'customer.cart.item.remove.v1',
+  customerCartMerge: 'customer.cart.merge.v1',
+  customerCartClear: 'customer.cart.clear.v1',
+  identityPasswordChange: 'identity.password.change.v1',
+  catalogReviewCreate: 'catalog.review.create.v1',
+  catalogReviewModerate: 'catalog.review.moderate.v1'
 } as const;
 
 export const EVENTS = {
@@ -64,12 +116,22 @@ export const EVENTS = {
   inventoryStockChanged: 'inventory.stock-changed.v1',
   catalogVariantCreated: 'catalog.variant.created.v1',
   catalogVariantStatusChanged: 'catalog.variant.status-changed.v1',
+  promotionHoldCreated: 'promotion.hold.created.v1',
+  promotionHoldCommitted: 'promotion.hold.committed.v1',
+  promotionHoldReleased: 'promotion.hold.released.v1',
+  promotionHoldExpired: 'promotion.hold.expired.v1',
   paymentSucceeded: 'payment.succeeded.v1',
   paymentAttemptFailed: 'payment.attempt-failed.v1',
   paymentCanceled: 'payment.canceled.v1',
+  paymentRefunded: 'payment.refunded.v1',
   orderConfirmed: 'order.confirmed.v1',
+  orderShipped: 'order.shipped.v1',
+  orderDelivered: 'order.delivered.v1',
   orderCancelled: 'order.cancelled.v1',
   orderExpired: 'order.expired.v1',
+  orderReturnRequested: 'order.return-requested.v1',
+  orderReturnReviewed: 'order.return-reviewed.v1',
+  orderReturnRefunded: 'order.return-refunded.v1',
   catalogProductCreated: 'catalog.product.created.v1',
   catalogProductUpdated: 'catalog.product.updated.v1',
   catalogProductDeleted: 'catalog.product.deleted.v1'
@@ -152,5 +214,17 @@ export interface InventoryReservePayload {
   items: Array<{variant_id:number;quantity:number}>;
   ttl_seconds?: number;
 }
+/**
+ * Promotion money is integer minor units (VND exponent 0). The caller sends the cart subtotal it computed from
+ * Catalog prices; Promotion returns the authoritative discount and never accepts a client-supplied discount.
+ * Hold/commit/release/status are system-only (Order saga); quote is customer-or-system; coupon admin is admin/system.
+ */
+export interface PromotionQuotePayload { customer_id:number; code:string; subtotal_minor:number; currency:string }
+export interface PromotionHoldCreatePayload extends PromotionQuotePayload {
+  checkout_ref:string;
+  idempotency_key:string;
+  ttl_seconds?:number;
+}
+export interface PromotionHoldActionPayload { hold_id:string }
 export interface InventoryReservationActionPayload { reservation_id:string }
 export interface InventoryAvailabilityPayload { variant_id:number }

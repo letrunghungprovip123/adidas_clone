@@ -1,9 +1,10 @@
 import api from "./client";
 
-export const getProductCategory = async (id, page, limit) => {
-  const res = await api.get(
-    `/products/category/${id}?page=${page}&limit=${limit}`
-  );
+export const getProductCategory = async (id, page = 1, limit = 50) => {
+  const url = id
+    ? `/products/category/${id}?page=${page}&limit=${limit}`
+    : `/products?page=${page}&limit=${limit}`;
+  const res = await api.get(url);
 
   return res.data;
 };
@@ -14,7 +15,7 @@ export const getProductById = async (id) => {
 };
 
 export const searchProduct = async (data) =>
-  await api.get(`/products/search?q=${data}`);
+  await api.get(`/products/search?q=${encodeURIComponent(data ?? "")}`);
 
 export const aiGenerator = async (data) =>
   await api.post("/products/ai-suggest", data);

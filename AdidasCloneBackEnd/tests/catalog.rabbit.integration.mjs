@@ -9,8 +9,9 @@ const pg=require('pg');
 const {ClientProxyFactory,Transport}=require('@nestjs/microservices');
 const {lastValueFrom,timeout}=require('rxjs');
 const {COMMANDS}=require('../dist/libs/contracts/src/index.js');
+const rmqPort = process.env.V2_CATALOG_RMQ_PORT || process.env.V2_RABBITMQ_HOST_PORT || '5672';
 const url='amqp://'+encodeURIComponent(process.env.V2_CATALOG_RMQ_USER)+':'+
- encodeURIComponent(process.env.V2_CATALOG_RMQ_PASSWORD)+'@127.0.0.1:5672';
+ encodeURIComponent(process.env.V2_CATALOG_RMQ_PASSWORD)+`@127.0.0.1:${rmqPort}`;
 
 test('Catalog/Inventory live RabbitMQ: guarded writes, provisioning and stock projections',async()=>{
  const pool=new pg.Pool({host:process.env.V2_CATALOG_DB_HOST,user:process.env.V2_CATALOG_DB_USER,
@@ -18,12 +19,14 @@ test('Catalog/Inventory live RabbitMQ: guarded writes, provisioning and stock pr
  const invPool=new pg.Pool({host:process.env.V2_INVENTORY_DB_HOST,user:process.env.V2_INVENTORY_DB_USER,
   password:process.env.V2_INVENTORY_DB_PASSWORD,database:process.env.V2_INVENTORY_DB_NAME});
  const env={...process.env,V2_INVENTORY_DB_HOST:'127.0.0.1',V2_INVENTORY_RMQ_HOST:'127.0.0.1',
+  V2_INVENTORY_RMQ_PORT:String(rmqPort),
   V2_INVENTORY_ENABLED:'true',V2_INVENTORY_RMQ_ENABLED:'true'};
  const run=(cmd,vars)=>spawn(process.execPath,['dist/apps/'+cmd+'-service/src/main.js'],
   {env:{...env,...vars},stdio:['ignore','pipe','pipe']});
  const inv=run('inventory',{PORT:'4104'});
  const cat=run('catalog',{PORT:'4103',V2_CATALOG_ENABLED:'true',
   V2_CATALOG_RMQ_ENABLED:'true',V2_CATALOG_RMQ_HOST:'127.0.0.1',
+  V2_CATALOG_RMQ_PORT:String(rmqPort),
   V2_CATALOG_SEARCH_ENABLED:'false'});
  let logs='';
  for(const child of [inv,cat])for(const stream of [child.stdout,child.stderr])

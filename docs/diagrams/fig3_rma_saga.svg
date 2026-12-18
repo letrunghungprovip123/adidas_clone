@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1860" height="1450" viewBox="0 0 1860 1450" font-family="Helvetica Neue, Inter, Arial, sans-serif">
+  <defs>
+    <marker id="uml-sync" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="uml-open-sub" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="uml-open-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#B45309" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1860" height="1450" fill="#FFFFFF"/>
+  
+  <g>
+    <rect x="18" y="18" width="1824" height="1414" fill="none" stroke="#1E293B" stroke-width="1.4"/>
+    <polygon points="18,18 360,18 360,37 351,44 18,44" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.4"/>
+    <text x="30" y="35.5" fill="#111827" font-size="11.5" font-weight="700">sd  4-Service RMA Return &amp; Refund Settlement Saga</text>
+  </g>
+
+  <g><rect x="753" y="656" width="789" height="282" fill="#F8FAFC" fill-opacity="0.42" stroke="#64748B" stroke-width="1.2"/><polygon points="753,656 800.5,656 800.5,671 793.5,677 753,677" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="762" y="670.5" fill="#111827" font-size="10.8" font-weight="700">alt</text><line x1="753" y1="756" x2="1542" y2="756" stroke="#64748B" stroke-width="1.2" stroke-dasharray="6,4"/><line x1="753" y1="840" x2="1542" y2="840" stroke="#64748B" stroke-width="1.2" stroke-dasharray="6,4"/></g><g><rect x="753" y="954" width="558" height="96" fill="#F8FAFC" fill-opacity="0.42" stroke="#64748B" stroke-width="1.2"/><polygon points="753,954 800.5,954 800.5,969 793.5,975 753,975" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="762" y="968.5" fill="#111827" font-size="10.8" font-weight="700">opt</text></g><g><rect x="753" y="1066" width="789" height="96" fill="#F8FAFC" fill-opacity="0.42" stroke="#64748B" stroke-width="1.2"/><polygon points="753,1066 800.5,1066 800.5,1081 793.5,1087 753,1087" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="762" y="1080.5" fill="#111827" font-size="10.8" font-weight="700">opt</text></g>
+  <line x1="124" y1="128" x2="124" y2="1348" stroke="#CBD5E1" stroke-width="1.35" stroke-dasharray="5,5"/><line x1="354" y1="128" x2="354" y2="1348" stroke="#CBD5E1" stroke-width="1.35" stroke-dasharray="5,5"/><line x1="585" y1="110" x2="585" y2="1348" stroke="#CBD5E1" stroke-width="1.35" stroke-dasharray="5,5"/><line x1="815" y1="110" x2="815" y2="1348" stroke="#CBD5E1" stroke-width="1.35" stroke-dasharray="5,5"/><line x1="1045" y1="110" x2="1045" y2="1348" stroke="#CBD5E1" stroke-width="1.35" stroke-dasharray="5,5"/><line x1="1275" y1="110" x2="1275" y2="1348" stroke="#CBD5E1" stroke-width="1.35" stroke-dasharray="5,5"/><line x1="1506" y1="110" x2="1506" y2="1348" stroke="#CBD5E1" stroke-width="1.35" stroke-dasharray="5,5"/><line x1="1736" y1="110" x2="1736" y2="1348" stroke="#CBD5E1" stroke-width="1.35" stroke-dasharray="5,5"/>
+  <rect x="580" y="152" width="10" height="104" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="810" y="188" width="10" height="34" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="580" y="302" width="10" height="98" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="810" y="336" width="10" height="32" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="580" y="446" width="10" height="98" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="810" y="480" width="10" height="32" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="580" y="594" width="10" height="714" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="810" y="630" width="10" height="642" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="1040" y="700" width="10" height="34" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="1501" y="884" width="10" height="34" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="1270" y="998" width="10" height="34" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="1501" y="1110" width="10" height="34" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="1731" y="1228" width="10" height="22" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/>
+  <text x="831" y="671" fill="#475569" font-size="10.8" font-weight="600" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[STRIPE Paid Order (refund_method = ORIGINAL_PAYMENT)]</text><text x="831" y="772" fill="#475569" font-size="10.8" font-weight="600" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[else: Guest / COD Order (refund_method = BANK_TRANSFER)]</text><text x="831" y="856" fill="#475569" font-size="10.8" font-weight="600" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[else: Member Order (refund_method = LOYALTY_CREDIT)]</text><text x="831" y="969" fill="#475569" font-size="10.8" font-weight="600" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[restock_items = true &amp; checkpoint not yet saved]</text><text x="831" y="1081" fill="#475569" font-size="10.8" font-weight="600" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[Member order &amp; earned_points &gt; 0 (clamped to balance &gt;= 0)]</text>
+  <g><path d="M990,178 H1270 L1280,188 V237 H990 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.15"/><path d="M1270,178 V188 H1280" fill="none" stroke="#94A3B8" stroke-width="1.15"/><text x="999" y="196" fill="#475569" font-size="10">Precondition check in Order Service:</text><text x="999" y="211" fill="#475569" font-size="10">Order must be DELIVERED, single active RMA</text><text x="999" y="226" fill="#475569" font-size="10">invariant, pro-rata refund calculation.</text></g><g><path d="M1560,968 H1805 L1815,978 V1027 H1560 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.15"/><path d="M1805,968 V978 H1815" fill="none" stroke="#94A3B8" stroke-width="1.15"/><text x="1569" y="986" fill="#475569" font-size="10">Idempotent step-wise checkpointing:</text><text x="1569" y="1001" fill="#475569" font-size="10">Safe to re-run settle on partial failure;</text><text x="1569" y="1016" fill="#475569" font-size="10">completed steps are skipped automatically.</text></g>
+  <g>
+    <line x1="130" y1="152" x2="578" y2="152" stroke="#1E293B" stroke-width="1.5"  marker-end="url(#uml-sync)"/>
+    <text x="144" y="145" text-anchor="start" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">1. POST /orders/:id/returns (or /guest-returns)</text>
+  </g><g>
+    <line x1="591" y1="188" x2="808" y2="188" stroke="#1E293B" stroke-width="1.5"  marker-end="url(#uml-sync)"/>
+    <text x="699.5" y="181" text-anchor="middle" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">2. order.return.create.v1</text>
+  </g><g>
+    <line x1="809" y1="222" x2="592" y2="222" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="700.5" y="215" text-anchor="middle" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">rma_code (REQUESTED)</text>
+  </g><g>
+    <line x1="579" y1="256" x2="131" y2="256" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="565" y="249" text-anchor="end" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">201 Created (rma_code, REQUESTED)</text>
+  </g><g>
+    <line x1="360" y1="302" x2="578" y2="302" stroke="#1E293B" stroke-width="1.5"  marker-end="url(#uml-sync)"/>
+    <text x="469" y="295" text-anchor="middle" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">3. PATCH /admin/returns/:id/review</text>
+  </g><g>
+    <line x1="591" y1="336" x2="808" y2="336" stroke="#1E293B" stroke-width="1.5"  marker-end="url(#uml-sync)"/>
+    <text x="699.5" y="329" text-anchor="middle" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">4. order.return.admin.review.v1</text>
+  </g><g>
+    <line x1="809" y1="368" x2="592" y2="368" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="700.5" y="361" text-anchor="middle" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">status = APPROVED</text>
+  </g><g>
+    <line x1="579" y1="400" x2="361" y2="400" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="470" y="393" text-anchor="middle" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">200 OK (APPROVED)</text>
+  </g><g>
+    <line x1="360" y1="446" x2="578" y2="446" stroke="#1E293B" stroke-width="1.5"  marker-end="url(#uml-sync)"/>
+    <text x="469" y="439" text-anchor="middle" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">5. PATCH /admin/returns/:id/receive</text>
+  </g><g>
+    <line x1="591" y1="480" x2="808" y2="480" stroke="#1E293B" stroke-width="1.5"  marker-end="url(#uml-sync)"/>
+    <text x="699.5" y="473" text-anchor="middle" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">6. order.return.admin.receive.v1</text>
+  </g><g>
+    <line x1="809" y1="512" x2="592" y2="512" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="700.5" y="505" text-anchor="middle" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">status = RECEIVED</text>
+  </g><g>
+    <line x1="579" y1="544" x2="361" y2="544" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="470" y="537" text-anchor="middle" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">200 OK (RECEIVED)</text>
+  </g><g>
+    <line x1="360" y1="594" x2="578" y2="594" stroke="#1E293B" stroke-width="1.5"  marker-end="url(#uml-sync)"/>
+    <text x="469" y="587" text-anchor="middle" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">7. POST /admin/returns/:id/settle (Idempotency-Key)</text>
+  </g><g>
+    <line x1="591" y1="630" x2="808" y2="630" stroke="#1E293B" stroke-width="1.5"  marker-end="url(#uml-sync)"/>
+    <text x="699.5" y="623" text-anchor="middle" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">8. order.return.admin.settle.v1</text>
+  </g><g>
+    <line x1="821" y1="700" x2="1038" y2="700" stroke="#1E293B" stroke-width="1.5"  marker-end="url(#uml-sync)"/>
+    <text x="929.5" y="693" text-anchor="middle" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">9a. payment.refund.create.v1 (refund_minor)</text>
+  </g><g>
+    <line x1="1039" y1="734" x2="822" y2="734" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="930.5" y="727" text-anchor="middle" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">provider_refund_id (checkpoint saved)</text>
+  </g>
+  <g>
+    <path d="M821,792 H851 V818 H823" fill="none" stroke="#1E293B" stroke-width="1.45" marker-end="url(#uml-sync)"/>
+    <text x="861" y="809" text-anchor="start" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">9b. Record BANK-SETTLED-{rma_code} checkpoint in order_returns</text>
+  </g><g>
+    <line x1="821" y1="884" x2="1499" y2="884" stroke="#1E293B" stroke-width="1.5"  marker-end="url(#uml-sync)"/>
+    <text x="835" y="877" text-anchor="start" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">9c. customer.loyalty.adjust.v1 (+refund credit points)</text>
+  </g><g>
+    <line x1="1500" y1="918" x2="822" y2="918" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="1486" y="911" text-anchor="end" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">loyalty_credit_id (checkpoint saved)</text>
+  </g><g>
+    <line x1="821" y1="998" x2="1268" y2="998" stroke="#1E293B" stroke-width="1.5"  marker-end="url(#uml-sync)"/>
+    <text x="835" y="991" text-anchor="start" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">10. inventory.stock.adjust.v1 (+qty per returned SKU)</text>
+  </g><g>
+    <line x1="1269" y1="1032" x2="822" y2="1032" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="1255" y="1025" text-anchor="end" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">restock_done = true (checkpoint saved)</text>
+  </g><g>
+    <line x1="821" y1="1110" x2="1499" y2="1110" stroke="#1E293B" stroke-width="1.5"  marker-end="url(#uml-sync)"/>
+    <text x="835" y="1103" text-anchor="start" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">11. customer.loyalty.adjust.v1 (-earned points clawback)</text>
+  </g><g>
+    <line x1="1500" y1="1144" x2="822" y2="1144" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="1486" y="1137" text-anchor="end" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">clawback_done = true (checkpoint saved)</text>
+  </g>
+  <g>
+    <path d="M821,1180 H851 V1206 H823" fill="none" stroke="#1E293B" stroke-width="1.45" marker-end="url(#uml-sync)"/>
+    <text x="861" y="1197" text-anchor="start" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">Update order_returns -&gt; REFUNDED + write audit log in order_db</text>
+  </g><g>
+    <line x1="821" y1="1232" x2="1729" y2="1232" stroke="#B45309" stroke-width="1.5"  marker-end="url(#uml-open-amber)"/>
+    <text x="835" y="1225" text-anchor="start" fill="#92400E" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">12. «async» Outbox publish: order.return.refunded.v1</text>
+  </g><g>
+    <line x1="809" y1="1272" x2="592" y2="1272" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="700.5" y="1265" text-anchor="middle" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">settlement_summary (REFUNDED)</text>
+  </g><g>
+    <line x1="579" y1="1308" x2="361" y2="1308" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="470" y="1301" text-anchor="middle" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">200 OK (REFUNDED)</text>
+  </g>
+  
+  <g>
+    <circle cx="124" cy="67" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="124" y1="74.5" x2="124" y2="90" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="113" y1="80" x2="135" y2="80" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="124" y1="90" x2="115" y2="101" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="124" y1="90" x2="133" y2="101" stroke="#1E293B" stroke-width="1.6"/>
+    <text x="124" y="110" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Customer</text>
+    <text x="124" y="123" text-anchor="middle" fill="#64748B" font-size="10">Guest / Member</text>
+  </g>
+  <g>
+    <circle cx="124" cy="1357" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="124" y1="1364.5" x2="124" y2="1380" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="113" y1="1370" x2="135" y2="1370" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="124" y1="1380" x2="115" y2="1391" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="124" y1="1380" x2="133" y2="1391" stroke="#1E293B" stroke-width="1.6"/>
+    <text x="124" y="1400" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Customer</text>
+    <text x="124" y="1413" text-anchor="middle" fill="#64748B" font-size="10">Guest / Member</text>
+  </g>
+  <g>
+    <circle cx="354" cy="67" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="354" y1="74.5" x2="354" y2="90" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="343" y1="80" x2="365" y2="80" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="354" y1="90" x2="345" y2="101" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="354" y1="90" x2="363" y2="101" stroke="#1E293B" stroke-width="1.6"/>
+    <text x="354" y="110" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Admin OMS</text>
+    <text x="354" y="123" text-anchor="middle" fill="#64748B" font-size="10">Operations</text>
+  </g>
+  <g>
+    <circle cx="354" cy="1357" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="354" y1="1364.5" x2="354" y2="1380" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="343" y1="1370" x2="365" y2="1370" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="354" y1="1380" x2="345" y2="1391" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="354" y1="1380" x2="363" y2="1391" stroke="#1E293B" stroke-width="1.6"/>
+    <text x="354" y="1400" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Admin OMS</text>
+    <text x="354" y="1413" text-anchor="middle" fill="#64748B" font-size="10">Operations</text>
+  </g>
+  <g>
+    <rect x="505" y="58" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="585" y="80" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Storefront / Admin BFF</text>
+    <text x="585" y="97" text-anchor="middle" fill="#64748B" font-size="10.2">:4301 / :4302 (via Kong)</text>
+  </g>
+  <g>
+    <rect x="505" y="1348" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="585" y="1370" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Storefront / Admin BFF</text>
+    <text x="585" y="1387" text-anchor="middle" fill="#64748B" font-size="10.2">:4301 / :4302 (via Kong)</text>
+  </g>
+  <g>
+    <rect x="735" y="58" width="160" height="52" rx="4" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.5"/>
+    <text x="815" y="80" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Order Service</text>
+    <text x="815" y="97" text-anchor="middle" fill="#CBD5E1" font-size="10.2">RMA Orchestrator</text>
+  </g>
+  <g>
+    <rect x="735" y="1348" width="160" height="52" rx="4" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.5"/>
+    <text x="815" y="1370" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Order Service</text>
+    <text x="815" y="1387" text-anchor="middle" fill="#CBD5E1" font-size="10.2">RMA Orchestrator</text>
+  </g>
+  <g>
+    <rect x="965" y="58" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="1045" y="80" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Payment Service</text>
+    <text x="1045" y="97" text-anchor="middle" fill="#64748B" font-size="10.2">Stripe Refund</text>
+  </g>
+  <g>
+    <rect x="965" y="1348" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="1045" y="1370" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Payment Service</text>
+    <text x="1045" y="1387" text-anchor="middle" fill="#64748B" font-size="10.2">Stripe Refund</text>
+  </g>
+  <g>
+    <rect x="1195" y="58" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="1275" y="80" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Inventory Service</text>
+    <text x="1275" y="97" text-anchor="middle" fill="#64748B" font-size="10.2">Warehouse Restock</text>
+  </g>
+  <g>
+    <rect x="1195" y="1348" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="1275" y="1370" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Inventory Service</text>
+    <text x="1275" y="1387" text-anchor="middle" fill="#64748B" font-size="10.2">Warehouse Restock</text>
+  </g>
+  <g>
+    <rect x="1426" y="58" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="1506" y="80" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Customer Service</text>
+    <text x="1506" y="97" text-anchor="middle" fill="#64748B" font-size="10.2">Loyalty / Clawback</text>
+  </g>
+  <g>
+    <rect x="1426" y="1348" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="1506" y="1370" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Customer Service</text>
+    <text x="1506" y="1387" text-anchor="middle" fill="#64748B" font-size="10.2">Loyalty / Clawback</text>
+  </g>
+  <g>
+    <rect x="1656" y="58" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="1736" y="80" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">RabbitMQ</text>
+    <text x="1736" y="97" text-anchor="middle" fill="#64748B" font-size="10.2">Event Broker</text>
+  </g>
+  <g>
+    <rect x="1656" y="1348" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="1736" y="1370" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">RabbitMQ</text>
+    <text x="1736" y="1387" text-anchor="middle" fill="#64748B" font-size="10.2">Event Broker</text>
+  </g>
+</svg>

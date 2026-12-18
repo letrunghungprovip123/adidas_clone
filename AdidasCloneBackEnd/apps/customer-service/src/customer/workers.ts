@@ -24,7 +24,9 @@ export class CustomerOutbox{
   private readonly conn:ChannelModel,private readonly ch:ConfirmChannel){}
  static async start(db:CustomerDatabase,uri:string){
   const conn=await amqp.connect(uri);
+  conn.on('error', err => { console.warn('[CustomerOutbox] amqp conn error:', err?.message || err); });
   const ch=await conn.createConfirmChannel();
+  ch.on('error', err => { console.warn('[CustomerOutbox] amqp ch error:', err?.message || err); });
   await ch.assertExchange('commerce.events','topic',{durable:true});
   await ch.assertExchange('customer.dlx','direct',{durable:true});
   await ch.assertQueue('customer.commands.dlq',{durable:true});

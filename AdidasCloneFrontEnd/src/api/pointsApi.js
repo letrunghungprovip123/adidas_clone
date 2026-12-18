@@ -6,12 +6,12 @@ const getAuthHeader = () => {
   return token ? { Authorization: `Bearer ${token}` } : {};
 };
 
-export const addPoints = (data) => {
-  console.log(getAuthHeader());
-  api.post("/loyalty-point", data, { headers: getAuthHeader() });
+export const getPointsUser = () => {
+  return api.get("/loyalty-point/me", { headers: getAuthHeader() });
 };
 
-export const getPointsUser = () => {
-  console.log(getAuthHeader());
-  return api.get("/loyalty-point/me", { headers: getAuthHeader() });
+export const getPointsLedger = (page = 1, limit = 10) => {
+  return api.get(`/loyalty-point/ledger?page=${page}&limit=${limit}`, {
+    headers: getAuthHeader(),
+  });
 };

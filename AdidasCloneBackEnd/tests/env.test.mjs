@@ -12,16 +12,22 @@ test('gateway CORS and port config fail closed in production', () => {
   assert.match(source, /origins\.includes\('\*'\)/);
   assert.match(source, /Number\.isInteger/);
 });
-test('all application ports are unique; public gateway does not collide with V1', () => {
-  const apps = ['api-gateway','identity-service','customer-service','catalog-service',
-    'inventory-service','order-service','payment-service','promotion-service','notification-service'];
+test('all eleven application ports are unique in 4100..4399 and do not collide with V1 or Kong Edge', () => {
+  const apps = [
+    'storefront-bff', 'admin-bff', 'ai-assistant-service',
+    'identity-service', 'customer-service', 'catalog-service',
+    'inventory-service', 'order-service', 'payment-service',
+    'promotion-service', 'notification-service'
+  ];
   const seen = new Set();
   for (const name of apps) {
-    const text = readFileSync(resolve(root,'apps',name,'src/main.ts'),'utf8');
+    const text = readFileSync(resolve(root, 'apps', name, 'src/main.ts'), 'utf8');
     const port = Number(text.match(/process\.env\.PORT, (\d+)/)?.[1]);
-    assert.ok(port >= 4100 && port <= 4300, name);
-    assert.ok(!seen.has(port), name);
+    assert.ok(port >= 4100 && port <= 4399, `${name}: port ${port} out of 4100..4399`);
+    assert.ok(port < 3000 || port > 3002, `${name}: collides with V1 port range 3000..3002`);
+    assert.notEqual(port, 4300, `${name}: collides with Kong Edge port 4300`);
+    assert.ok(!seen.has(port), `${name}: duplicate port ${port}`);
     seen.add(port);
   }
-  assert.equal(seen.size, 9);
+  assert.equal(seen.size, 11);
 });

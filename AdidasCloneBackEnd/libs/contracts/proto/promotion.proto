@@ -1,0 +1,94 @@
+syntax = "proto3";
+
+package adidas.promotion.v1;
+
+service PromotionGrpcService {
+  rpc Quote (PromotionQuoteRequest) returns (PromotionResponse);
+  rpc CreateHold (PromotionHoldCreateRequest) returns (PromotionResponse);
+  rpc CommitHold (PromotionHoldActionRequest) returns (PromotionResponse);
+  rpc ReleaseHold (PromotionHoldActionRequest) returns (PromotionResponse);
+  rpc GetHoldStatus (PromotionHoldActionRequest) returns (PromotionResponse);
+  rpc ListCoupons (PromotionListRequest) returns (PromotionResponse);
+  rpc GetCoupon (PromotionGetRequest) returns (PromotionResponse);
+  rpc CreateCoupon (PromotionCouponMutationRequest) returns (PromotionResponse);
+  rpc UpdateCoupon (PromotionCouponUpdateRequest) returns (PromotionResponse);
+  rpc SetCouponStatus (PromotionCouponStatusRequest) returns (PromotionResponse);
+}
+
+message MessageActor {
+  string kind = 1;
+  optional string subject_id = 2;
+}
+
+message PromotionResponse {
+  bool ok = 1;
+  string data_json = 2;
+  optional string error_code = 3;
+  optional string error_message = 4;
+}
+
+message PromotionQuoteRequest {
+  int32 customer_id = 1;
+  string code = 2;
+  int64 subtotal_minor = 3;
+  string currency = 4;
+  MessageActor actor = 5;
+  optional string internal_token = 6;
+}
+
+message PromotionHoldCreateRequest {
+  int32 customer_id = 1;
+  string code = 2;
+  int64 subtotal_minor = 3;
+  string currency = 4;
+  string checkout_ref = 5;
+  string idempotency_key = 6;
+  optional int32 ttl_seconds = 7;
+  MessageActor actor = 8;
+  optional string internal_token = 9;
+}
+
+message PromotionHoldActionRequest {
+  string hold_id = 1;
+  MessageActor actor = 2;
+  optional string internal_token = 3;
+}
+
+message PromotionListRequest {
+  optional int32 page = 1;
+  optional int32 limit = 2;
+  optional string status = 3;
+  MessageActor actor = 4;
+  optional string internal_token = 5;
+}
+
+message PromotionGetRequest {
+  optional int32 id = 1;
+  optional string code = 2;
+  MessageActor actor = 3;
+  optional string internal_token = 4;
+}
+
+message PromotionCouponMutationRequest {
+  string data_json = 1;
+  string idempotency_key = 2;
+  MessageActor actor = 3;
+  optional string internal_token = 4;
+}
+
+message PromotionCouponUpdateRequest {
+  int32 id = 1;
+  string data_json = 2;
+  int32 expected_version = 3;
+  string idempotency_key = 4;
+  MessageActor actor = 5;
+  optional string internal_token = 6;
+}
+
+message PromotionCouponStatusRequest {
+  int32 id = 1;
+  string status = 2;
+  string idempotency_key = 3;
+  MessageActor actor = 4;
+  optional string internal_token = 5;
+}

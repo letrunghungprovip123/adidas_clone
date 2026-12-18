@@ -103,7 +103,14 @@ const WishListPage = () => {
         {/* === DANH SÁCH YÊU THÍCH === */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {wishlist.map((item) => {
-            const product = item.products;
+            const product = item.products || item.product || {
+              id: item.product_id ?? item.id,
+              name: item.name || `Nike Product #${item.product_id ?? item.id}`,
+              price: item.price || 0,
+              gender: item.gender || "Unisex",
+              brand: item.brand || "Nike",
+              product_images: item.product_images || [],
+            };
 
             const imageUrl =
               product.product_images?.[0]?.image_url ||

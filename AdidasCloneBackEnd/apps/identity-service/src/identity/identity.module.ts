@@ -1,6 +1,6 @@
 import {
-  BadRequestException, ConflictException, Controller, Get, Headers, HttpCode,
-  Injectable, Logger, Module, OnModuleDestroy, OnModuleInit, Post, Body, Req,
+  BadRequestException, ConflictException, Controller, Delete, ForbiddenException, Get, Headers, HttpCode,
+  Injectable, Logger, Module, OnModuleDestroy, OnModuleInit, Param, Post, Body, Req, Query,
   HttpException, HttpStatus, ServiceUnavailableException, UnauthorizedException
 } from '@nestjs/common';
 import { ClientProxy, ClientProxyFactory, Transport } from '@nestjs/microservices';
@@ -19,9 +19,168 @@ import { COMMANDS, EVENTS } from '../../../../libs/contracts/src';
 const ISSUER = 'adidas-clone-v2-identity';
 const AUDIENCE = 'adidas-clone-v2-api';
 const KEY_ID = 'v2-identity-rs256-1';
-const ACCESS_SECONDS = 900;
+const ACCESS_SECONDS = (() => {
+  const raw = Number(process.env.V2_IDENTITY_ACCESS_SECONDS);
+  if (Number.isInteger(raw) && raw >= 300 && raw <= 86400) return raw;
+  return 1800; // 30 minutes (short-lived access token paired with 30-day refresh rotation)
+})();
 const REFRESH_DAYS = 30;
 const CHALLENGE_WINDOW_MS = 15 * 60 * 1000;
+const FIREBASE_JWKS_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
+
+interface FirebaseJwkCache {
+  keys: Map<string, KeyObject>;
+  expiresAt: number;
+  lastFetchedAt: number;
+}
+
+const firebaseJwkCache: FirebaseJwkCache = {
+  keys: new Map<string, KeyObject>(),
+  expiresAt: 0,
+  lastFetchedAt: 0
+};
+
+async function getFirebasePublicKey(kid: string, forceRefresh = false): Promise<KeyObject | null> {
+  const now = Date.now();
+  if (!forceRefresh && firebaseJwkCache.expiresAt > now && firebaseJwkCache.keys.has(kid)) {
+    return firebaseJwkCache.keys.get(kid) || null;
+  }
+  if (forceRefresh && now - firebaseJwkCache.lastFetchedAt < 10_000 && firebaseJwkCache.keys.size > 0) {
+    return firebaseJwkCache.keys.get(kid) || null;
+  }
+  const resp = await fetch(FIREBASE_JWKS_URL, { signal: AbortSignal.timeout(5000) });
+  if (!resp.ok) {
+    throw new ServiceUnavailableException('Unable to fetch Firebase public signing keys');
+  }
+  const data = (await resp.json()) as { keys?: Array<Record<string, unknown>> };
+  const cacheControl = resp.headers.get('cache-control') || '';
+  const maxAgeMatch = /max-age=(\d+)/i.exec(cacheControl);
+  const ttlMs = maxAgeMatch ? Math.max(60, Number(maxAgeMatch[1])) * 1000 : 3600 * 1000;
+
+  const nextKeys = new Map<string, KeyObject>();
+  for (const jwk of data.keys || []) {
+    if (typeof jwk.kid === 'string' && jwk.kty === 'RSA') {
+      try {
+        nextKeys.set(jwk.kid, createPublicKey({ key: jwk as never, format: 'jwk' }));
+      } catch {
+        // skip malformed key
+      }
+    }
+  }
+  firebaseJwkCache.keys = nextKeys;
+  firebaseJwkCache.expiresAt = now + ttlMs;
+  firebaseJwkCache.lastFetchedAt = now;
+  return nextKeys.get(kid) || null;
+}
+
+export async function verifyFirebaseIdToken(
+  idToken: string,
+  options?: { projectId?: string; keyResolver?: (kid: string) => Promise<KeyObject | null> | KeyObject | null }
+): Promise<{ email: string; sub: string; email_verified: boolean; provider: 'google' | 'facebook' }> {
+  if (!idToken || typeof idToken !== 'string') {
+    throw new BadRequestException('idToken is required');
+  }
+  const parts = idToken.split('.');
+  if (parts.length !== 3) {
+    throw new UnauthorizedException('Malformed Firebase idToken');
+  }
+  let header: Record<string, unknown>;
+  let payload: Record<string, unknown>;
+  try {
+    header = JSON.parse(Buffer.from(parts[0], 'base64url').toString('utf8')) as Record<string, unknown>;
+    payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8')) as Record<string, unknown>;
+  } catch {
+    throw new UnauthorizedException('Invalid Firebase idToken encoding');
+  }
+
+  if (header.alg !== 'RS256' || typeof header.kid !== 'string' || !header.kid.trim()) {
+    throw new UnauthorizedException('Unsupported Firebase token algorithm or missing kid');
+  }
+
+  let publicKey: KeyObject | null = null;
+  if (options?.keyResolver) {
+    publicKey = await options.keyResolver(header.kid);
+  } else {
+    publicKey = await getFirebasePublicKey(header.kid, false);
+    if (!publicKey) {
+      publicKey = await getFirebasePublicKey(header.kid, true);
+    }
+  }
+  if (!publicKey) {
+    throw new UnauthorizedException('Unknown Firebase signing key');
+  }
+
+  let signatureValid = false;
+  try {
+    signatureValid = verify(
+      'RSA-SHA256',
+      Buffer.from(`${parts[0]}.${parts[1]}`),
+      publicKey,
+      Buffer.from(parts[2], 'base64url')
+    );
+  } catch {
+    signatureValid = false;
+  }
+  if (!signatureValid) {
+    throw new UnauthorizedException('Invalid Firebase idToken signature');
+  }
+
+  const projectId = (options?.projectId || process.env.V2_FIREBASE_PROJECT_ID || 'airbnb-app-5c057').trim();
+  const expectedIssuer = `https://securetoken.google.com/${projectId}`;
+  const nowSec = Math.floor(Date.now() / 1000);
+
+  if (payload.aud !== projectId || payload.iss !== expectedIssuer) {
+    throw new UnauthorizedException('Firebase idToken audience or issuer mismatch');
+  }
+  if (typeof payload.sub !== 'string' || !payload.sub.trim() || payload.sub.length > 128) {
+    throw new UnauthorizedException('Invalid Firebase token subject');
+  }
+  if (typeof payload.exp !== 'number' || payload.exp <= nowSec) {
+    throw new UnauthorizedException('Firebase idToken has expired');
+  }
+  if (typeof payload.iat !== 'number' || payload.iat > nowSec + 300) {
+    throw new UnauthorizedException('Firebase idToken issued-at claim is invalid');
+  }
+  if (payload.auth_time !== undefined && (typeof payload.auth_time !== 'number' || payload.auth_time > nowSec + 300)) {
+    throw new UnauthorizedException('Firebase idToken auth_time claim is invalid');
+  }
+  if (payload.email_verified !== true) {
+    throw new UnauthorizedException('Social account email must be verified');
+  }
+  const rawEmail = typeof payload.email === 'string' ? payload.email : '';
+  if (!rawEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail.trim())) {
+    throw new UnauthorizedException('Firebase idToken must contain a valid email');
+  }
+
+  const firebaseMeta =
+    payload.firebase && typeof payload.firebase === 'object' && !Array.isArray(payload.firebase)
+      ? (payload.firebase as Record<string, unknown>)
+      : null;
+  const signInProvider =
+    typeof firebaseMeta?.sign_in_provider === 'string'
+      ? firebaseMeta.sign_in_provider.toLowerCase()
+      : '';
+  const provider: 'google' | 'facebook' = signInProvider.includes('facebook')
+    ? 'facebook'
+    : 'google';
+
+  return {
+    email: emailAddress(rawEmail),
+    sub: payload.sub.trim(),
+    email_verified: true,
+    provider
+  };
+}
+
+function assertIdentityInternalToken(provided: string | undefined): void {
+  const expected = process.env.V2_IDENTITY_INTERNAL_TOKEN || process.env.V2_CUSTOMER_INTERNAL_TOKEN || '';
+  const actual = typeof provided === 'string' ? provided : '';
+  const eBuf = Buffer.from(expected);
+  const aBuf = Buffer.from(actual);
+  if (eBuf.length < 32 || aBuf.length !== eBuf.length || !timingSafeEqual(aBuf, eBuf)) {
+    throw new UnauthorizedException('Trusted internal identity token required');
+  }
+}
 
 type Account = {
   id: number;
@@ -40,6 +199,8 @@ type AccountClaims = {
   iss: string; aud: string; sub: string; iat: number; exp: number;
   jti: string; roles: string[]; ver: number; email_verified: boolean;
   customer_provisioned: boolean;
+  email?: string;
+  auth_provider?: string;
 };
 
 type KeyClaims = Record<string, unknown> & {
@@ -109,6 +270,13 @@ export class ResetConfirmDto {
 }
 export class VerifyEmailDto {
   @IsString() @MinLength(32) @MaxLength(200) token!: string;
+}
+export class ChangePasswordDto {
+  @IsString() @MinLength(1) @MaxLength(128) old_password!: string;
+  @IsString() @MinLength(12) @MaxLength(128) new_password!: string;
+}
+export class SocialLoginDto {
+  @IsString() @MinLength(10) @MaxLength(4096) idToken!: string;
 }
 
 @Injectable()
@@ -253,7 +421,7 @@ export class IdentityRmqGateway implements OnModuleInit, OnModuleDestroy {
       throw new Error('Identity requires broker credentials and trusted Customer transport token');
     }
     const uri = 'amqp://' + encodeURIComponent(user) + ':' + encodeURIComponent(password) +
-      '@' + (process.env.V2_IDENTITY_RMQ_HOST || 'rabbitmq') + ':5672';
+      '@' + (process.env.V2_IDENTITY_RMQ_HOST || 'rabbitmq') + ':' + (process.env.V2_IDENTITY_RMQ_PORT || '5672');
     this.proxy = ClientProxyFactory.create({
       transport: Transport.RMQ,
       options: {
@@ -313,9 +481,11 @@ export class IdentityOutboxPublisher implements OnModuleInit, OnModuleDestroy {
     const password = process.env.V2_IDENTITY_RMQ_PASSWORD;
     if (!user || !password) throw new Error('Identity outbox broker credentials are required');
     const uri = 'amqp://' + encodeURIComponent(user) + ':' + encodeURIComponent(password) +
-      '@' + (process.env.V2_IDENTITY_RMQ_HOST || 'rabbitmq') + ':5672';
+      '@' + (process.env.V2_IDENTITY_RMQ_HOST || 'rabbitmq') + ':' + (process.env.V2_IDENTITY_RMQ_PORT || '5672');
     this.connection = await amqp.connect(uri);
+    this.connection.on('error', err => { this.logger.warn('Identity connection error: ' + (err?.message || err)); });
     this.channel = await this.connection.createConfirmChannel();
+    this.channel.on('error', err => { this.logger.warn('Identity channel error: ' + (err?.message || err)); });
     await this.channel.assertExchange('commerce.events', 'topic', { durable: true });
     await this.channel.assertQueue('notification.identity-events.q', { durable: true });
     await this.channel.bindQueue('notification.identity-events.q', 'commerce.events',
@@ -557,19 +727,21 @@ export class IdentityService {
     if (!row.rowCount) throw new UnauthorizedException('Account is unavailable');
     return row.rows[0];
   }
-  private accessToken(account: Account): string {
+  private accessToken(account: Account, authProvider?: string): string {
     const now = Math.floor(Date.now() / 1000);
     const claims: AccountClaims = {
       iss: ISSUER, aud: AUDIENCE, sub: String(account.id),
       iat: now, exp: now + ACCESS_SECONDS, jti: randomUUID(),
       roles: account.roles, ver: Number(account.token_version),
       email_verified: Boolean(account.email_verified_at),
-      customer_provisioned: account.provisioning_state === 'READY'
+      customer_provisioned: account.provisioning_state === 'READY',
+      email: account.email,
+      ...(authProvider ? { auth_provider: authProvider } : {})
     };
     return this.keys.signAccess(claims);
   }
   private async newSession(account: Account, userAgent: string, ip: string, familyId = randomUUID(),
-    parentId: string | null = null, sessionId = randomUUID()) {
+    parentId: string | null = null, sessionId = randomUUID(), authProvider?: string) {
     const token = randomBytes(48).toString('base64url');
     const expiresAt = new Date(Date.now() + REFRESH_DAYS * 24 * 60 * 60 * 1000);
     await this.db.query(
@@ -578,13 +750,18 @@ export class IdentityService {
       [sessionId, familyId, account.id, sha256(token), expiresAt, parentId,
         sha256(safeRequestValue(userAgent) + '\u0000' + safeRequestValue(ip))]
     );
+    const socialProvider = authProvider && authProvider !== 'local' ? authProvider : null;
     return {
       token_type: 'Bearer',
-      access_token: this.accessToken(account),
+      access_token: this.accessToken(account, authProvider),
       expires_in: ACCESS_SECONDS,
       refresh_token: token,
       refresh_expires_at: expiresAt.toISOString(),
-      account: accountView(account)
+      account: {
+        ...accountView(account),
+        ...(socialProvider ? { social_provider: socialProvider } : {}),
+        has_password: Boolean(account.password_hash)
+      }
     };
   }
 
@@ -802,7 +979,219 @@ export class IdentityService {
         Number(result.rows[0].token_version) !== claims.ver) {
       throw new UnauthorizedException('Access token has been revoked');
     }
-    return { account: accountView(result.rows[0]) };
+    const account = result.rows[0];
+    const authMeta = await this.resolveAccountAuthMeta(
+      account,
+      typeof claims.auth_provider === 'string' ? claims.auth_provider : undefined
+    );
+    return {
+      account: {
+        ...accountView(account),
+        social_provider: authMeta.social_provider,
+        has_password: authMeta.has_password
+      }
+    };
+  }
+
+  private async resolveAccountAuthMeta(
+    account: Account,
+    tokenAuthProvider?: string
+  ): Promise<{ social_provider: string | null; has_password: boolean }> {
+    let auditRows: Array<{ event_type: string; metadata?: Record<string, unknown> }> = [];
+    try {
+      const res = await this.db.query<{ event_type: string; metadata?: Record<string, unknown> }>(
+        "SELECT event_type, metadata FROM identity_audit WHERE account_id=$1 " +
+        "AND event_type IN ('ACCOUNT_SOCIAL_REGISTERED','ACCOUNT_SOCIAL_LOGIN','LOGIN_SUCCEEDED','ACCOUNT_REGISTERED','PASSWORD_RESET_COMPLETED','PASSWORD_CHANGED') " +
+        'ORDER BY created_at DESC LIMIT 10',
+        [account.id]
+      );
+      auditRows = res.rows || [];
+    } catch {
+      auditRows = [];
+    }
+
+    const latestEvent = auditRows[0];
+    const registeredViaSocial = auditRows.some(r => r.event_type === 'ACCOUNT_SOCIAL_REGISTERED');
+    const setExplicitPassword = auditRows.some(
+      r => r.event_type === 'ACCOUNT_REGISTERED' ||
+        r.event_type === 'PASSWORD_RESET_COMPLETED' ||
+        r.event_type === 'PASSWORD_CHANGED' ||
+        r.event_type === 'LOGIN_SUCCEEDED'
+    );
+    const hasPassword = Boolean(account.password_hash) && (!registeredViaSocial || setExplicitPassword);
+
+    if (tokenAuthProvider && tokenAuthProvider !== 'local') {
+      return { social_provider: tokenAuthProvider, has_password: hasPassword };
+    }
+
+    const isLatestSocial =
+      latestEvent?.event_type === 'ACCOUNT_SOCIAL_LOGIN' ||
+      latestEvent?.event_type === 'ACCOUNT_SOCIAL_REGISTERED';
+
+    if (!hasPassword || isLatestSocial) {
+      const socialEvt = auditRows.find(
+        r => r.event_type === 'ACCOUNT_SOCIAL_LOGIN' || r.event_type === 'ACCOUNT_SOCIAL_REGISTERED'
+      );
+      const metaProvider =
+        typeof socialEvt?.metadata?.provider === 'string' && socialEvt.metadata.provider.trim()
+          ? socialEvt.metadata.provider.trim().toLowerCase()
+          : 'google';
+      return { social_provider: metaProvider, has_password: hasPassword };
+    }
+
+    return { social_provider: null, has_password: hasPassword };
+  }
+
+  async changePassword(authorization: string | undefined, dto: ChangePasswordDto, ip: string) {
+    if (!authorization || !authorization.startsWith('Bearer ')) {
+      throw new UnauthorizedException('Bearer access token required');
+    }
+    const claims = this.keys.verifyAccess(authorization.slice(7));
+    const userId = Number(claims.sub);
+    const result = await this.db.query<Account>('SELECT * FROM identity_accounts WHERE id=$1', [userId]);
+    if (!result.rowCount || result.rows[0].status !== 'ACTIVE' || Number(result.rows[0].token_version) !== claims.ver) {
+      throw new UnauthorizedException('Access token has been revoked');
+    }
+    const account = result.rows[0];
+    const authMeta = await this.resolveAccountAuthMeta(
+      account,
+      typeof claims.auth_provider === 'string' ? claims.auth_provider : undefined
+    );
+    if (!authMeta.has_password || authMeta.social_provider) {
+      throw new BadRequestException(
+        'Tài khoản đăng nhập bằng Google không hỗ trợ đổi mật khẩu riêng tại đây.'
+      );
+    }
+    const matches = await this.verifyPassword(account.password_hash, dto.old_password);
+    if (!matches) {
+      await this.audit('CHANGE_PASSWORD_FAILED', userId, ip, { reason: 'INVALID_CREDENTIALS' });
+      throw new BadRequestException('Current password does not match');
+    }
+    const newHash = await this.hashPassword(dto.new_password);
+    await this.db.transaction(async client => {
+      await client.query(
+        'UPDATE identity_accounts SET password_hash=$2, token_version=token_version+1, updated_at=clock_timestamp() WHERE id=$1',
+        [userId, newHash]
+      );
+      await client.query(
+        'UPDATE identity_refresh_sessions SET revoked_at=COALESCE(revoked_at, clock_timestamp()) WHERE account_id=$1',
+        [userId]
+      );
+    });
+    await this.audit('PASSWORD_CHANGED', userId, ip);
+    return { ok: true, message: 'Password changed successfully' };
+  }
+
+  async socialLogin(idToken: string, ip: string, userAgent: string) {
+    const verified = await verifyFirebaseIdToken(idToken);
+    const email = verified.email;
+
+    const { account, isNew } = await this.db.transaction(async client => {
+      const existing = await client.query<Account>(
+        'SELECT * FROM identity_accounts WHERE email=$1 FOR UPDATE',
+        [email]
+      );
+
+      if (existing.rowCount && existing.rows[0]) {
+        const found = existing.rows[0];
+        if (found.status !== 'ACTIVE') {
+          throw new HttpException('Account is not active', HttpStatus.FORBIDDEN);
+        }
+        if (found.roles.includes('ADMIN')) {
+          throw new ForbiddenException('Admin accounts must authenticate with credentials');
+        }
+        if (!found.email_verified_at) {
+          await client.query(
+            'UPDATE identity_accounts SET email_verified_at=clock_timestamp(), updated_at=clock_timestamp() WHERE id=$1',
+            [found.id]
+          );
+          found.email_verified_at = new Date();
+        }
+        return { account: found, isNew: false };
+      }
+
+      const res = await client.query<Account>(
+        "INSERT INTO identity_accounts(email, password_hash, roles, status, email_verified_at, password_reset_required, provisioning_state) " +
+        "VALUES($1, NULL, ARRAY['CUSTOMER'], 'ACTIVE', clock_timestamp(), false, 'PENDING') RETURNING *",
+        [email]
+      );
+      return { account: res.rows[0], isNew: true };
+    });
+
+    if (isNew) {
+      await this.tryProvisionCustomer(account.id);
+    }
+
+    const session = await this.newSession(
+      account,
+      userAgent,
+      ip,
+      undefined,
+      null,
+      undefined,
+      verified.provider
+    );
+    await this.audit(
+      isNew ? 'ACCOUNT_SOCIAL_REGISTERED' : 'ACCOUNT_SOCIAL_LOGIN',
+      account.id,
+      ip,
+      { provider: verified.provider }
+    );
+
+    return {
+      message: 'Đăng nhập thành công',
+      data: {
+        token: session.access_token,
+        ...session
+      },
+      ...session
+    };
+  }
+
+  async deactivateAccount(accountId: number, ip: string) {
+    if (!Number.isSafeInteger(accountId) || accountId <= 0) {
+      throw new BadRequestException('Invalid account id');
+    }
+    const updated = await this.db.transaction(async client => {
+      const existing = await client.query<Account>(
+        'SELECT * FROM identity_accounts WHERE id=$1 FOR UPDATE',
+        [accountId]
+      );
+      if (!existing.rowCount) {
+        throw new BadRequestException('Account not found');
+      }
+      if (existing.rows[0].roles.includes('ADMIN')) {
+        throw new ForbiddenException('Cannot deactivate an ADMIN account');
+      }
+      await client.query(
+        "UPDATE identity_accounts SET status='SUSPENDED', token_version=token_version+1, updated_at=clock_timestamp() WHERE id=$1",
+        [accountId]
+      );
+      await client.query(
+        'UPDATE identity_refresh_sessions SET revoked_at=COALESCE(revoked_at, clock_timestamp()) WHERE account_id=$1',
+        [accountId]
+      );
+      return existing.rows[0];
+    });
+    await this.audit('ACCOUNT_DEACTIVATED', updated.id, ip);
+    return { ok: true, id: updated.id, status: 'SUSPENDED', message: `User ${updated.id} has been deactivated` };
+  }
+
+  async listAccounts(page = 1, limit = 100) {
+    const p = Math.max(1, page);
+    const l = Math.min(100, Math.max(1, limit));
+    const offset = (p - 1) * l;
+    const res = await this.db.query<Account>(
+      'SELECT id, email, roles, status, email_verified_at, password_reset_required, provisioning_state, created_at FROM identity_accounts ORDER BY id ASC LIMIT $1 OFFSET $2',
+      [l, offset]
+    );
+    const countRes = await this.db.query<{ total: string }>('SELECT count(*)::text as total FROM identity_accounts');
+    return {
+      data: res.rows.map(accountView),
+      total: Number(countRes.rows[0]?.total || 0),
+      page: p,
+      limit: l
+    };
   }
 
   async publicJwks() { return this.keys.jwks(); }
@@ -871,6 +1260,36 @@ export class IdentityAuthController {
   @Get('me')
   me(@Headers('authorization') authorization: string | undefined) {
     return this.service.me(authorization);
+  }
+  @Post('change-password') @HttpCode(200)
+  changePassword(
+    @Headers('authorization') authorization: string | undefined,
+    @Body() body: ChangePasswordDto,
+    @Req() req: Request
+  ) {
+    return this.service.changePassword(authorization, body, req.ip || '');
+  }
+  @Post('social-login') @HttpCode(200)
+  socialLogin(@Body() body: SocialLoginDto, @Req() req: Request) {
+    return this.service.socialLogin(body.idToken, req.ip || '', req.get('user-agent') || '');
+  }
+  @Get('accounts')
+  accounts(
+    @Headers('x-internal-token') internalToken: string | undefined,
+    @Query('page') page?: string,
+    @Query('limit') limit?: string
+  ) {
+    assertIdentityInternalToken(internalToken);
+    return this.service.listAccounts(Number(page) || 1, Number(limit) || 100);
+  }
+  @Delete('accounts/:id')
+  deactivate(
+    @Headers('x-internal-token') internalToken: string | undefined,
+    @Param('id') id: string,
+    @Req() req: Request
+  ) {
+    assertIdentityInternalToken(internalToken);
+    return this.service.deactivateAccount(Number(id), req.ip || '');
   }
 }
 

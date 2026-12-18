@@ -48,17 +48,27 @@ export class CatalogRmqController {
  list(@Payload() v:unknown,@Ctx() c:RmqContext){
   return this.run(c,v,false,p=>this.catalog.list(p));
  }
+ @MessagePattern({cmd:COMMANDS.catalogVariantList})
+ listVariants(@Payload() v:unknown,@Ctx() c:RmqContext){
+  return this.run(c,v,false,()=>this.catalog.listVariantsCatalog());
+ }
  @MessagePattern({cmd:COMMANDS.catalogProductSearch})
  searchProducts(@Payload() v:unknown,@Ctx() c:RmqContext){
   return this.run(c,v,false,p=>this.search.search(p));
  }
  @MessagePattern({cmd:COMMANDS.catalogCategoriesGet})
  categories(@Payload() v:unknown,@Ctx() c:RmqContext){
-  return this.run(c,v,false,()=>this.catalog.categories());
+  return this.run(c,v,false,p=>this.catalog.categories(Boolean(p?.include_inactive)));
  }
  @MessagePattern({cmd:COMMANDS.catalogReviewsGet})
  reviews(@Payload() v:unknown,@Ctx() c:RmqContext){
-  return this.run(c,v,false,p=>this.catalog.reviews(p.product_id,p.page,p.limit));
+  return this.run(c,v,false,(p: Record<string, unknown>)=>this.catalog.reviews(
+    p.product_id ? Number(p.product_id) : null,
+    p.page,
+    p.limit,
+    Boolean(p.include_hidden),
+    p.status ? String(p.status) : null
+  ));
  }
  @MessagePattern({cmd:COMMANDS.catalogCheckoutItemsGet})
  checkoutItems(@Payload() v:unknown,@Ctx() c:RmqContext){
@@ -79,7 +89,7 @@ export class CatalogRmqController {
  }
  @MessagePattern({cmd:COMMANDS.catalogProductTransition})
  transition(@Payload() v:unknown,@Ctx() c:RmqContext){
-  return this.run(c,v,true,p=>this.catalog.transition(p.id,p.status,p.expected_version,p.idempotency_key));
+  return this.run(c,v,true,p=>this.catalog.transition(p.id,(p.status??p.action) as 'PUBLISHED'|'DRAFT'|'ARCHIVED',p.expected_version,p.idempotency_key));
  }
  @MessagePattern({cmd:COMMANDS.catalogVariantCreate})
  variant(@Payload() v:unknown,@Ctx() c:RmqContext){
@@ -97,9 +107,13 @@ export class CatalogRmqController {
  categoryCreate(@Payload() v:unknown,@Ctx() c:RmqContext){
   return this.run(c,v,true,p=>this.catalog.createCategory(p.data,p.idempotency_key));
  }
+ @MessagePattern({cmd:COMMANDS.catalogCategoryUpdate})
+ categoryUpdate(@Payload() v:unknown,@Ctx() c:RmqContext){
+  return this.run(c,v,true,p=>this.catalog.updateCategory(Number(p.id),p.data,p.idempotency_key));
+ }
  @MessagePattern({cmd:COMMANDS.catalogCategoryStatus})
  categoryStatus(@Payload() v:unknown,@Ctx() c:RmqContext){
-  return this.run(c,v,true,p=>this.catalog.categoryStatus(p.id,p.status,p.idempotency_key));
+  return this.run(c,v,true,p=>this.catalog.categoryStatus(Number(p.id),p.status,p.idempotency_key));
  }
  @MessagePattern({cmd:COMMANDS.catalogMediaSign})
  sign(@Payload() v:unknown,@Ctx() c:RmqContext){
@@ -109,8 +123,26 @@ export class CatalogRmqController {
  confirm(@Payload() v:unknown,@Ctx() c:RmqContext){
   return this.run(c,v,true,p=>this.media.confirmImage(p.product_id,p.public_id,p.alt_text??'',p.idempotency_key));
  }
+ @MessagePattern({cmd:COMMANDS.catalogMediaAdd})
+ mediaAdd(@Payload() v:unknown,@Ctx() c:RmqContext){
+  return this.run(c,v,true,p=>this.media.addImage(Number(p.product_id),String(p.image_url),String(p.alt_text??''),String(p.provider_id??'')));
+ }
  @MessagePattern({cmd:COMMANDS.catalogAiSuggest})
  ai(@Payload() v:unknown,@Ctx() c:RmqContext){
   return this.run(c,v,false,p=>this.media.suggestions(p.product_id));
+ }
+ @MessagePattern({cmd:COMMANDS.catalogReviewCreate})
+ reviewCreate(@Payload() v:unknown,@Ctx() c:RmqContext){
+  return this.run(c,v,false,p=>this.media.createReview(
+    Number(p.product_id),
+    Number(p.user_id),
+    Number(p.rating),
+    String(p.comment??''),
+    p.verified_purchase !== undefined ? Boolean(p.verified_purchase) : true
+  ));
+ }
+ @MessagePattern({cmd:COMMANDS.catalogReviewModerate})
+ reviewModerate(@Payload() v:unknown,@Ctx() c:RmqContext){
+  return this.run(c,v,true,p=>this.media.reviewModerate(Number(p.review_id),Boolean(p.show)));
  }
 }

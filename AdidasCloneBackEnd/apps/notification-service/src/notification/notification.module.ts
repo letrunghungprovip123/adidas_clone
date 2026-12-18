@@ -87,7 +87,7 @@ function htmlDocument(title: string, body: string, action?: { label: string; hre
     : '';
   return '<!doctype html><html><body style="margin:0;background:#f7f7f7;font-family:Arial,Helvetica,sans-serif;color:#222">' +
     '<main style="max-width:600px;margin:24px auto;padding:32px;background:#fff">' +
-    '<p style="font-weight:700;letter-spacing:1px">ADIDAS CLONE</p><h1 style="font-size:24px">' +
+    '<p style="font-weight:700;letter-spacing:1px">NIKE DIGITAL</p><h1 style="font-size:24px">' +
     escapeHtml(title) + '</h1><div style="font-size:15px;line-height:1.6">' + body + '</div>' +
     button + '<hr style="border:0;border-top:1px solid #eee;margin-top:32px">' +
     '<p style="font-size:12px;color:#666">This is an automated message. Replies are not monitored.</p>' +
@@ -153,9 +153,20 @@ export class NotificationWorker implements OnModuleInit, OnModuleDestroy {
   }
 
   private createTransport(): ReturnType<typeof nodemailer.createTransport> {
+    const from = process.env.V2_NOTIFICATION_EMAIL_FROM?.trim();
+    const isDryRun =
+      process.env.NODE_ENV !== 'production' &&
+      process.env.V2_NOTIFICATION_SMTP_DRY_RUN === 'true';
+    if (isDryRun) {
+      if (!from) {
+        throw new Error('Notification sender address is required');
+      }
+      emailAddress(from);
+      this.logger.log('Notification SMTP dry-run mode active (jsonTransport)');
+      return nodemailer.createTransport({ jsonTransport: true });
+    }
     const host = process.env.V2_NOTIFICATION_SMTP_HOST?.trim();
     const port = Number(process.env.V2_NOTIFICATION_SMTP_PORT || 587);
-    const from = process.env.V2_NOTIFICATION_EMAIL_FROM?.trim();
     const user = process.env.V2_NOTIFICATION_SMTP_USER || '';
     const password = process.env.V2_NOTIFICATION_SMTP_PASSWORD || '';
     const secure = process.env.V2_NOTIFICATION_SMTP_SECURE === 'true';
@@ -271,6 +282,9 @@ export class NotificationWorker implements OnModuleInit, OnModuleDestroy {
     await channel.bindQueue(IDENTITY_QUEUE, 'commerce.events', EVENTS.identityWelcomeEmailRequested);
     await channel.bindQueue(IDENTITY_QUEUE, 'commerce.events', 'notification.identity.retry');
     await channel.bindQueue(ORDER_QUEUE, 'commerce.events', EVENTS.orderConfirmed);
+    await channel.bindQueue(ORDER_QUEUE, 'commerce.events', EVENTS.orderReturnRequested);
+    await channel.bindQueue(ORDER_QUEUE, 'commerce.events', EVENTS.orderReturnReviewed);
+    await channel.bindQueue(ORDER_QUEUE, 'commerce.events', EVENTS.orderReturnRefunded);
     await channel.bindQueue(ORDER_QUEUE, 'commerce.events', 'notification.order.retry');
 
     await this.declareRetries(channel, 'identity', RETRIES);
@@ -304,7 +318,12 @@ export class NotificationWorker implements OnModuleInit, OnModuleDestroy {
           EVENTS.identityPasswordResetRequested,
           EVENTS.identityWelcomeEmailRequested
         ]
-      : [EVENTS.orderConfirmed];
+      : [
+          EVENTS.orderConfirmed,
+          EVENTS.orderReturnRequested,
+          EVENTS.orderReturnReviewed,
+          EVENTS.orderReturnRefunded
+        ];
     if (typeof candidate !== 'string' || !allowed.includes(candidate)) {
       throw new PermanentNotificationError('UNSUPPORTED_EVENT_TYPE');
     }
@@ -409,18 +428,88 @@ export class NotificationWorker implements OnModuleInit, OnModuleDestroy {
         const subtotal = parseSafeAmount(subtotalValue, 'line_total');
         return { name: name.slice(0, 200), quantity, subtotal };
       });
+      const checkoutRef =
+        typeof payload.checkout_ref === 'string' && /^[A-Za-z0-9_-]{6,120}$/.test(payload.checkout_ref.trim())
+          ? payload.checkout_ref.trim()
+          : '';
+      const isGuest = payload.customer_id === null || payload.customer_id === undefined;
       const rowsText = items.map(item => item.name + ' × ' + item.quantity + ' — ' +
         money(item.subtotal, currency)).join('\n');
       const rowsHtml = items.map(item => '<li>' + escapeHtml(item.name) + ' × ' + item.quantity +
         ' — ' + escapeHtml(money(item.subtotal, currency)) + '</li>').join('');
+      const securityText = isGuest && checkoutRef
+        ? '\nMã bảo mật đơn hàng (dùng để tra cứu đầy đủ / hủy / đổi trả): ' + checkoutRef + '\n'
+        : '';
+      const securityHtml = isGuest && checkoutRef
+        ? '<p style="background:#f5f5f5;padding:12px 16px;border-radius:6px;border:1px solid #e5e5e5">' +
+          '<strong>Mã bảo mật đơn hàng (Guest Access Code):</strong> ' +
+          '<code style="font-size:15px;font-weight:700;letter-spacing:0.5px">' + escapeHtml(checkoutRef) + '</code><br>' +
+          '<span style="font-size:12px;color:#555">Vui lòng giữ kín mã này để quản lý, hủy hoặc yêu cầu đổi trả đơn hàng từ thiết bị khác.</span></p>'
+        : '';
       const bodyText = 'Your order #' + orderId + ' has been confirmed.\n\n' +
-        (rowsText ? rowsText + '\n\n' : '') + 'Order total: ' + totalText + '\n';
+        (rowsText ? rowsText + '\n\n' : '') + 'Order total: ' + totalText + '\n' + securityText;
       const bodyHtml = '<p>Hello ' + escapeHtml(firstName) + ',</p><p>Your order <strong>#' +
         escapeHtml(orderId) + '</strong> has been confirmed.</p>' +
+        securityHtml +
         (rowsHtml ? '<ul>' + rowsHtml + '</ul>' : '') +
         '<p><strong>Order total: ' + escapeHtml(totalText) + '</strong></p>';
       return { to, subject: 'Order #' + orderId + ' confirmed', text: bodyText,
         html: htmlDocument('Order confirmed', bodyHtml) };
+    }
+
+    if (
+      stream === 'order' &&
+      (eventType === EVENTS.orderReturnRequested ||
+        eventType === EVENTS.orderReturnReviewed ||
+        eventType === EVENTS.orderReturnRefunded)
+    ) {
+      const rmaCode = typeof payload.rma_code === 'string' ? payload.rma_code : 'RMA';
+      const orderId = String(payload.order_id ?? '');
+      const refundMinor = parseSafeAmount(payload.refund_minor ?? 0, 'refund_minor');
+      const refundText = money(refundMinor, 'VND');
+
+      if (eventType === EVENTS.orderReturnRequested) {
+        return {
+          to,
+          subject: `Nike Return Request ${rmaCode} received (Order #${orderId})`,
+          text: `We have received your return request ${rmaCode} for Order #${orderId}. Estimated refund: ${refundText}.\n`,
+          html: htmlDocument(
+            'Return request received',
+            `<p>Hello ${escapeHtml(firstName)},</p>` +
+              `<p>We have received your return request <strong>${escapeHtml(rmaCode)}</strong> for Order <strong>#${escapeHtml(orderId)}</strong>.</p>` +
+              `<p><strong>Estimated Refund: ${escapeHtml(refundText)}</strong></p>`
+          )
+        };
+      }
+
+      if (eventType === EVENTS.orderReturnReviewed) {
+        const status = typeof payload.status === 'string' ? payload.status : 'REVIEWED';
+        const note = typeof payload.admin_note === 'string' ? payload.admin_note : '';
+        return {
+          to,
+          subject: `Nike Return ${rmaCode} status update: ${status}`,
+          text: `Your return request ${rmaCode} for Order #${orderId} is now ${status}.${note ? '\nNote: ' + note : ''}\n`,
+          html: htmlDocument(
+            `Return request ${status.toLowerCase()}`,
+            `<p>Hello ${escapeHtml(firstName)},</p>` +
+              `<p>Your return request <strong>${escapeHtml(rmaCode)}</strong> for Order <strong>#${escapeHtml(orderId)}</strong> has been updated to <strong>${escapeHtml(status)}</strong>.</p>` +
+              (note ? `<p>Note from Nike Support: ${escapeHtml(note)}</p>` : '')
+          )
+        };
+      }
+
+      const refundRef = typeof payload.payment_refund_id === 'string' ? payload.payment_refund_id : rmaCode;
+      return {
+        to,
+        subject: `Nike Refund Completed for ${rmaCode} (${refundText})`,
+        text: `Your refund of ${refundText} for return ${rmaCode} (Order #${orderId}) has been completed. Reference: ${refundRef}.\n`,
+        html: htmlDocument(
+          'Refund completed',
+          `<p>Hello ${escapeHtml(firstName)},</p>` +
+            `<p>Your refund for return <strong>${escapeHtml(rmaCode)}</strong> (Order <strong>#${escapeHtml(orderId)}</strong>) has been settled.</p>` +
+            `<p><strong>Refund Amount: ${escapeHtml(refundText)}</strong><br/>Reference: ${escapeHtml(refundRef)}</p>`
+        )
+      };
     }
 
     throw new PermanentNotificationError('UNSUPPORTED_EVENT_TYPE');
@@ -462,10 +551,19 @@ export class NotificationWorker implements OnModuleInit, OnModuleDestroy {
         'X-Notification-Event-ID': sha256(envelope.message_id)
       }
     });
-    if (!info.accepted || info.accepted.length === 0) {
+    const isDryRun =
+      process.env.NODE_ENV !== 'production' &&
+      process.env.V2_NOTIFICATION_SMTP_DRY_RUN === 'true';
+    const accepted =
+      Array.isArray(info.accepted) && info.accepted.length > 0
+        ? info.accepted
+        : isDryRun
+          ? [email.to]
+          : [];
+    if (accepted.length === 0) {
       throw new PermanentNotificationError('SMTP_RECIPIENT_REJECTED');
     }
-    this.logger.log('Email accepted by SMTP event=' + eventType +
+    this.logger.log((isDryRun ? 'Email captured by dry-run transport event=' : 'Email accepted by SMTP event=') + eventType +
       ' event_ref=' + sha256(envelope.message_id).slice(0, 16));
   }
 

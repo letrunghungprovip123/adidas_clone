@@ -52,5 +52,7 @@ export const resetPassword = async (data) => {
   return res.data;
 };
 
-export const socialLogin = async (data) =>
-  await api.post("/auth/social-login", data);
+export const socialLogin = async (data) => {
+  const res = await api.post("/auth/social-login", data);
+  return res.data;
+};

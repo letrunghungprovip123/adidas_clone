@@ -3,6 +3,7 @@ import {CatalogDatabase} from './database';
 import {CatalogService} from './catalog.service';
 import {CatalogMediaReviewsAI} from './media-reviews-ai';
 import {CatalogRmqController} from './catalog.rmq.controller';
+import {CatalogGrpcController} from './catalog.grpc.controller';
 import {CatalogSearch} from './search';
 
 @Controller('health')
@@ -15,7 +16,7 @@ class CatalogHealthController {
  }
 }
 @Module({
- controllers:[CatalogHealthController,CatalogRmqController],
+ controllers:[CatalogHealthController,CatalogRmqController,CatalogGrpcController],
  providers:[CatalogDatabase,CatalogService,CatalogMediaReviewsAI,
   {provide:CatalogSearch,useFactory:(db:CatalogDatabase)=>
    new CatalogSearch(db,process.env.V2_CATALOG_ES_URL||'http://elasticsearch:9200'),inject:[CatalogDatabase]}],

@@ -21,9 +21,21 @@ const CardProduct = ({ product }) => {
 
   const imageUrl =
     product.product_images?.[0]?.image_url ||
+    product.images?.[0]?.image_url ||
     "https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/1c904f9f-4b21-4153-8154-7ce68bc4f456/AS+M+NK+DF+TEE+RUN+ENERGY+SP25.png";
 
-  const formattedPrice = Number(product.price).toLocaleString("vi-VN");
+  const rawBasePrice = Number(product.base_price_vnd ?? product.price ?? 0);
+  const rawSalePrice =
+    product.sale_price_vnd !== null &&
+    product.sale_price_vnd !== undefined &&
+    Number(product.sale_price_vnd) > 0 &&
+    Number(product.sale_price_vnd) < rawBasePrice
+      ? Number(product.sale_price_vnd)
+      : null;
+  const discountPct = rawSalePrice
+    ? Math.round((1 - rawSalePrice / rawBasePrice) * 100)
+    : 0;
+  const formattedPrice = rawBasePrice.toLocaleString("vi-VN");
 
   const isWishlisted = exists(product.id);
 
@@ -117,8 +129,24 @@ const CardProduct = ({ product }) => {
             {product.product_images?.length > 1 ? "s" : ""}
           </div>
 
-          <div className="mt-2 font-bold text-lg text-gray-900">
-            {formattedPrice} VND
+          <div className="mt-2 flex items-center gap-2 flex-wrap">
+            {rawSalePrice ? (
+              <>
+                <span className="font-bold text-lg text-red-600">
+                  {rawSalePrice.toLocaleString("vi-VN")}₫
+                </span>
+                <span className="text-sm text-gray-400 line-through">
+                  {formattedPrice}₫
+                </span>
+                <span className="text-xs font-bold bg-red-100 text-red-700 px-1.5 py-0.5 rounded">
+                  -{discountPct}%
+                </span>
+              </>
+            ) : (
+              <span className="font-bold text-lg text-gray-900">
+                {formattedPrice} VND
+              </span>
+            )}
           </div>
         </div>
       </figure>

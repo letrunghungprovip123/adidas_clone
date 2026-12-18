@@ -66,6 +66,35 @@ export class CatalogMediaReviewsAI {
    return r.rows[0];
   });
  }
+ async addImage(productId:number,imageUrl:string,altText='',providerId=''){
+  positiveId(productId);requiredText(imageUrl,'image_url',1000);
+  return this.db.transaction(async c=>{
+   await c.query("SELECT pg_advisory_xact_lock(hashtext('catalog_product_images'))");
+   const id=(await c.query<{id:number}>('SELECT coalesce(max(id),0)+1 AS id FROM catalog_product_images')).rows[0].id;
+   const product=await c.query('SELECT id FROM catalog_products WHERE id=$1 AND status<>$2 FOR UPDATE',[productId,'ARCHIVED']);
+   if(!product.rowCount)throw new CatalogError('CONFLICT','Product missing or archived');
+   const existingCount=await c.query<{n:string}>('SELECT count(*) AS n FROM catalog_product_images WHERE product_id=$1',[productId]);
+   if(Number(existingCount.rows[0].n)>=20)throw new CatalogError('CONFLICT','Maximum 20 images per product');
+   const isFirst=Number(existingCount.rows[0].n)===0;
+   const r=await c.query(
+    `INSERT INTO catalog_product_images
+     (id,product_id,image_url,provider_id,alt_text,sort_order,is_primary)
+     VALUES($1,$2,$3,$4,$5,$6,$7) RETURNING *`,
+    [id,productId,imageUrl,providerId||('img_'+id),altText,Number(existingCount.rows[0].n),isFirst]
+   );
+   const changed=await c.query<{version:string}>(
+    'UPDATE catalog_products SET version=version+1,updated_at=clock_timestamp() WHERE id=$1 RETURNING version',[productId]);
+   const messageId=randomUUID();
+   await c.query('INSERT INTO catalog_outbox(id,topic,envelope) VALUES($1,$2,$3)',[
+    messageId,'catalog.product.updated.v1',JSON.stringify({
+     message_id:messageId,contract_version:1,correlation_id:String(productId),
+     occurred_at:new Date().toISOString(),actor:{kind:'system'},
+     payload:{id:productId,version:Number(changed.rows[0].version)}
+    })
+   ]);
+   return r.rows[0];
+  });
+ }
  /** Only a verified Identity/Order actor may invoke this in a later cutover. */
  async createReview(productId:number,userId:number,rating:number,comment:string,verifiedPurchase:boolean){
   positiveId(productId);positiveId(userId,'user_id');

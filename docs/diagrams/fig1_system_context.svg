@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2280" height="1540" viewBox="0 0 2280 1540" font-family="Helvetica Neue, Inter, Arial, sans-serif">
+<defs>
+  
+  <marker id="a-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+  </marker>
+  <marker id="a-dark-rev" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 10 1 L 0 5 L 10 9 z" fill="#1E293B"/>
+  </marker>
+  
+  <marker id="a-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+  </marker>
+  <marker id="a-navy-rev" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 10 1 L 0 5 L 10 9 z" fill="#1E3A5F"/>
+  </marker>
+  
+  <marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+  </marker>
+  <marker id="a-amber-rev" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 10 1 L 0 5 L 10 9 z" fill="#B45309"/>
+  </marker>
+  
+  <marker id="a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+  </marker>
+  <marker id="a-muted-rev" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8.5" markerHeight="8.5" orient="auto">
+    <path d="M 10 1 L 0 5 L 10 9 z" fill="#475569"/>
+  </marker>
+</defs>
+<rect width="2280" height="1540" fill="#FFFFFF"/>
+<g>
+  <rect x="16" y="16" width="2248" height="1508" fill="none" stroke="#1E293B" stroke-width="1.6"/>
+  <polygon points="16,16 881,16 881,39 871,48 16,48" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+  <text x="30" y="37.5" fill="#0F172A" font-size="14" font-weight="700">High-Level System Context &amp; Microservices Architecture (Kong Edge + Dual-BFF + Dedicated AI + 8 Domain Services)</text>
+</g>
+<rect x="58" y="60" width="2164" height="112" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3" /><rect x="58" y="224" width="2164" height="138" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.3" /><rect x="58" y="422" width="2164" height="172" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3" /><rect x="58" y="720" width="2164" height="200" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3" /><rect x="58" y="1046" width="2164" height="144" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3" /><rect x="58" y="1352" width="2164" height="146" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.3" />
+<path d="M1706,302 L1796,302" fill="none" stroke="#1E3A5F" stroke-width="1.9"  marker-start="url(#a-navy-rev)" marker-end="url(#a-navy)" stroke-linejoin="round" stroke-linecap="round"/><path d="M420,158 L420,258" fill="none" stroke="#1E3A5F" stroke-width="2"   marker-end="url(#a-navy)" stroke-linejoin="round" stroke-linecap="round"/><path d="M1140,158 L1140,258" fill="none" stroke="#1E3A5F" stroke-width="2"   marker-end="url(#a-navy)" stroke-linejoin="round" stroke-linecap="round"/><path d="M1860,158 L1860,196 L1560,196 L1560,258" fill="none" stroke="#1E3A5F" stroke-width="1.8" stroke-dasharray="6,4"  marker-end="url(#a-navy)" stroke-linejoin="round" stroke-linecap="round"/><path d="M1110,517 L1152,517" fill="none" stroke="#1E293B" stroke-width="1.8"   marker-end="url(#a-dark)" stroke-linejoin="round" stroke-linecap="round"/><path d="M1910,517 L1952,517" fill="none" stroke="#1E3A5F" stroke-width="1.9"  marker-start="url(#a-navy-rev)" marker-end="url(#a-navy)" stroke-linejoin="round" stroke-linecap="round"/><path d="M336,346 L336,456" fill="none" stroke="#1E3A5F" stroke-width="2"   marker-end="url(#a-navy)" stroke-linejoin="round" stroke-linecap="round"/><path d="M868,346 L868,456" fill="none" stroke="#1E3A5F" stroke-width="2"   marker-end="url(#a-navy)" stroke-linejoin="round" stroke-linecap="round"/><path d="M1550,346 L1550,392 L1653,392 L1653,456" fill="none" stroke="#1E3A5F" stroke-width="2"   marker-end="url(#a-navy)" stroke-linejoin="round" stroke-linecap="round"/><path d="M336,578 L336,638" fill="none" stroke="#1E3A5F" stroke-width="1.9"  marker-start="url(#a-navy-rev)" marker-end="url(#a-navy)" stroke-linejoin="round" stroke-linecap="round"/><path d="M868,578 L868,638" fill="none" stroke="#1E3A5F" stroke-width="1.9"  marker-start="url(#a-navy-rev)" marker-end="url(#a-navy)" stroke-linejoin="round" stroke-linecap="round"/><path d="M1653,578 L1653,638" fill="none" stroke="#1E3A5F" stroke-width="1.9"  marker-start="url(#a-navy-rev)" marker-end="url(#a-navy)" stroke-linejoin="round" stroke-linecap="round"/><path d="M181,758 L181,676" fill="none" stroke="#1E3A5F" stroke-width="1.8"  marker-start="url(#a-navy-rev)" marker-end="url(#a-navy)" stroke-linejoin="round" stroke-linecap="round"/><path d="M219,900 L219,963" fill="none" stroke="#B45309" stroke-width="1.85" stroke-dasharray="7,5"  marker-end="url(#a-amber)" stroke-linejoin="round" stroke-linecap="round"/><path d="M143,900 L143,1082" fill="none" stroke="#1E293B" stroke-width="1.75"   marker-end="url(#a-dark)" stroke-linejoin="round" stroke-linecap="round"/><path d="M290,900 L290,932 L317,932 L317,1272 L298,1272" fill="none" stroke="#475569" stroke-width="1.65" stroke-dasharray="6,4"  marker-end="url(#a-muted)" stroke-linejoin="round" stroke-linecap="round"/><path d="M455,758 L455,676" fill="none" stroke="#1E3A5F" stroke-width="1.8"  marker-start="url(#a-navy-rev)" marker-end="url(#a-navy)" stroke-linejoin="round" stroke-linecap="round"/><path d="M493,900 L493,963" fill="none" stroke="#B45309" stroke-width="1.85" stroke-dasharray="7,5" marker-start="url(#a-amber-rev)" marker-end="url(#a-amber)" stroke-linejoin="round" stroke-linecap="round"/><path d="M417,900 L417,1082" fill="none" stroke="#1E293B" stroke-width="1.75"   marker-end="url(#a-dark)" stroke-linejoin="round" stroke-linecap="round"/><path d="M729,758 L729,676" fill="none" stroke="#1E3A5F" stroke-width="1.8"  marker-start="url(#a-navy-rev)" marker-end="url(#a-navy)" stroke-linejoin="round" stroke-linecap="round"/><path d="M767,900 L767,963" fill="none" stroke="#B45309" stroke-width="1.85" stroke-dasharray="7,5" marker-start="url(#a-amber-rev)" marker-end="url(#a-amber)" stroke-linejoin="round" stroke-linecap="round"/><path d="M691,900 L691,1082" fill="none" stroke="#1E293B" stroke-width="1.75"   marker-end="url(#a-dark)" stroke-linejoin="round" stroke-linecap="round"/><path d="M1003,758 L1003,676" fill="none" stroke="#1E3A5F" stroke-width="1.8"  marker-start="url(#a-navy-rev)" marker-end="url(#a-navy)" stroke-linejoin="round" stroke-linecap="round"/><path d="M1041,900 L1041,963" fill="none" stroke="#B45309" stroke-width="1.85" stroke-dasharray="7,5"  marker-end="url(#a-amber)" stroke-linejoin="round" stroke-linecap="round"/><path d="M965,900 L965,1082" fill="none" stroke="#1E293B" stroke-width="1.75"   marker-end="url(#a-dark)" stroke-linejoin="round" stroke-linecap="round"/><path d="M1277,758 L1277,676" fill="none" stroke="#1E3A5F" stroke-width="1.8"  marker-start="url(#a-navy-rev)" marker-end="url(#a-navy)" stroke-linejoin="round" stroke-linecap="round"/><path d="M1315,900 L1315,963" fill="none" stroke="#B45309" stroke-width="1.85" stroke-dasharray="7,5" marker-start="url(#a-amber-rev)" marker-end="url(#a-amber)" stroke-linejoin="round" stroke-linecap="round"/><path d="M1239,900 L1239,1082" fill="none" stroke="#1E293B" stroke-width="1.75"   marker-end="url(#a-dark)" stroke-linejoin="round" stroke-linecap="round"/><path d="M1386,900 L1386,932 L1413,932 L1413,1272 L1394,1272" fill="none" stroke="#475569" stroke-width="1.65" stroke-dasharray="6,4"  marker-end="url(#a-muted)" stroke-linejoin="round" stroke-linecap="round"/><path d="M1551,758 L1551,676" fill="none" stroke="#1E3A5F" stroke-width="1.8"  marker-start="url(#a-navy-rev)" marker-end="url(#a-navy)" stroke-linejoin="round" stroke-linecap="round"/><path d="M1589,900 L1589,963" fill="none" stroke="#B45309" stroke-width="1.85" stroke-dasharray="7,5"  marker-end="url(#a-amber)" stroke-linejoin="round" stroke-linecap="round"/><path d="M1513,900 L1513,1082" fill="none" stroke="#1E293B" stroke-width="1.75"   marker-end="url(#a-dark)" stroke-linejoin="round" stroke-linecap="round"/><path d="M1825,758 L1825,676" fill="none" stroke="#1E3A5F" stroke-width="1.8"  marker-start="url(#a-navy-rev)" marker-end="url(#a-navy)" stroke-linejoin="round" stroke-linecap="round"/><path d="M1863,900 L1863,963" fill="none" stroke="#B45309" stroke-width="1.85" stroke-dasharray="7,5" marker-start="url(#a-amber-rev)" marker-end="url(#a-amber)" stroke-linejoin="round" stroke-linecap="round"/><path d="M1787,900 L1787,1082" fill="none" stroke="#1E293B" stroke-width="1.75"   marker-end="url(#a-dark)" stroke-linejoin="round" stroke-linecap="round"/><path d="M1934,900 L1934,932 L1961,932 L1961,1272 L1942,1272" fill="none" stroke="#475569" stroke-width="1.65" stroke-dasharray="6,4"  marker-end="url(#a-muted)" stroke-linejoin="round" stroke-linecap="round"/><path d="M2137,963 L2137,900" fill="none" stroke="#B45309" stroke-width="1.85" stroke-dasharray="7,5"  marker-end="url(#a-amber)" stroke-linejoin="round" stroke-linecap="round"/><path d="M2061,900 L2061,1236" fill="none" stroke="#475569" stroke-width="1.75" stroke-dasharray="6,4"  marker-end="url(#a-muted)" stroke-linejoin="round" stroke-linecap="round"/><path d="M842,1435 L782,1435" fill="none" stroke="#B45309" stroke-width="1.9" stroke-dasharray="3,4"  marker-end="url(#a-amber)" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+    <rect x="110" y="94" width="620" height="64" rx="5" fill="#FFFFFF" stroke="#334155" stroke-width="1.65" /><text x="420" y="120" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">Storefront Web App (React + Vite + Zustand · :3001)</text><text x="420" y="140" text-anchor="middle" fill="#334155" font-size="12.2">Nike Catalog · NikeAI Concierge · Cart · Checkout · RMA</text></g><g>
+    <rect x="830" y="94" width="620" height="64" rx="5" fill="#FFFFFF" stroke="#334155" stroke-width="1.65" /><text x="1140" y="120" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">Admin OMS Dashboard (React + Vite + Tailwind · :3002)</text><text x="1140" y="140" text-anchor="middle" fill="#334155" font-size="12.2">Catalog CRUD · Stock · Fulfillment · RMA · Analytics</text></g><g>
+    <rect x="1550" y="94" width="620" height="64" rx="5" fill="#F8FAFC" stroke="#334155" stroke-width="1.65" stroke-dasharray="6,4"/><text x="1860" y="120" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">External Webhooks (HTTPS Inbound)</text><text x="1860" y="140" text-anchor="middle" fill="#334155" font-size="12.2">Stripe Signed Payment Events · GHN Delivery Callbacks</text></g><g>
+    <rect x="86" y="258" width="1620" height="88" rx="5" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.65" /><path d="M91,258 H1701 Q1706,258 1706,263 V291 H86 V263 Q86,258 91,258 Z" fill="#1E3A5F"/>
+      <text x="98" y="280" fill="#FFFFFF" font-size="14.2" font-weight="700">edge-gateway — Kong 3.8 (DB-less · Proxy :4300 -&gt; :8000 | Status/Metrics :8100)</text><rect x="1602" y="265" width="96" height="19" rx="3" fill="#FFFFFF" fill-opacity="0.2"/>
+        <text x="1650" y="278" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">SINGLE ENTRY</text><text x="98" y="312" fill="#0F172A" font-size="12.4" font-weight="600">Global Plugins: CORS · X-Correlation-Id · Prometheus · Header Sanitizer (X-Edge-Gateway: kong-v2)</text><text x="98" y="332" fill="#334155" font-size="12.4" font-weight="400">Route Controls: Redis Rate Limit (25/m AI · 20/m Auth · 120/m Admin/Session) · Caps (3 MB AI · 10 MB Upload)</text></g><g>
+    <rect x="1796" y="258" width="398" height="88" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.65" /><path d="M1801,258 H2189 Q2194,258 2194,263 V291 H1796 V263 Q1796,258 1801,258 Z" fill="#1E293B"/>
+      <text x="1808" y="280" fill="#FFFFFF" font-size="14.2" font-weight="700">Redis 7 (:6379 — Internal)</text><rect x="2104" y="265" width="82" height="19" rx="3" fill="#FFFFFF" fill-opacity="0.2"/>
+        <text x="2145" y="278" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">RL / CACHE</text><text x="1808" y="312" fill="#0F172A" font-size="12.4" font-weight="600">Kong Distributed Rate-Limit Store</text><text x="1808" y="332" fill="#334155" font-size="12.4" font-weight="400">BFF HTTP Response Cache (ephemeral)</text></g><g>
+    <rect x="86" y="456" width="500" height="122" rx="5" fill="#FFFFFF" stroke="#334155" stroke-width="1.65" /><path d="M91,456 H581 Q586,456 586,461 V489 H86 V461 Q86,456 91,456 Z" fill="#1E293B"/>
+      <text x="98" y="478" fill="#FFFFFF" font-size="14.2" font-weight="700">storefront-bff</text><rect x="496" y="463" width="82" height="19" rx="3" fill="#FFFFFF" fill-opacity="0.2"/>
+        <text x="537" y="476" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">HTTP :4301</text><text x="98" y="510" fill="#0F172A" font-size="12.4" font-weight="600">Auth · Catalog · Cart · Customer · Orders</text><text x="98" y="530" fill="#334155" font-size="12.4" font-weight="400">Promotions · Shipping · Stripe/GHN Webhooks</text><text x="98" y="550" fill="#334155" font-size="12.4" font-weight="400">JWKS RS256 · Redis Cache · gRPC :50052–57</text></g><g>
+    <rect x="626" y="456" width="484" height="122" rx="5" fill="#FFFFFF" stroke="#334155" stroke-width="1.65" /><path d="M631,456 H1105 Q1110,456 1110,461 V489 H626 V461 Q626,456 631,456 Z" fill="#1E293B"/>
+      <text x="638" y="478" fill="#FFFFFF" font-size="14.2" font-weight="700">admin-bff</text><rect x="1020" y="463" width="82" height="19" rx="3" fill="#FFFFFF" fill-opacity="0.2"/>
+        <text x="1061" y="476" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">HTTP :4302</text><text x="638" y="510" fill="#0F172A" font-size="12.4" font-weight="600">Admin Catalog · Orders &amp; RMA OMS · Analytics</text><text x="638" y="530" fill="#334155" font-size="12.4" font-weight="400">Promotions · Users/Loyalty · RolesGuard (ADMIN)</text><text x="638" y="550" fill="#334155" font-size="12.4" font-weight="400">JWKS RS256 · Image Upload (10 MB) · gRPC</text></g><g>
+    <rect x="1152" y="472" width="204" height="90" rx="5" fill="#FFFFFF" stroke="#475569" stroke-width="1.65" stroke-dasharray="6,4"/><text x="1254" y="498" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">Cloudinary CDN</text><text x="1254" y="518" text-anchor="middle" fill="#334155" font-size="12.2">External Media API</text><text x="1254" y="536" text-anchor="middle" fill="#334155" font-size="12.2">Product Images</text></g><g>
+    <rect x="1396" y="456" width="514" height="122" rx="5" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.65" /><path d="M1401,456 H1905 Q1910,456 1910,461 V489 H1396 V461 Q1396,456 1401,456 Z" fill="#1E3A5F"/>
+      <text x="1408" y="478" fill="#FFFFFF" font-size="14.2" font-weight="700">ai-assistant-service (NikeAI)</text><rect x="1820" y="463" width="82" height="19" rx="3" fill="#FFFFFF" fill-opacity="0.2"/>
+        <text x="1861" y="476" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">HTTP :4109</text><text x="1408" y="510" fill="#0F172A" font-size="12.4" font-weight="600">POST /api/v1/ai/chat (30s · 3 MB · 25/60s)</text><text x="1408" y="530" fill="#334155" font-size="12.4" font-weight="400">Vercel AI SDK · 8 Read/Vision + 1 Write</text><text x="1408" y="550" fill="#334155" font-size="12.4" font-weight="400">Optional JWKS RS256 · Deterministic Fallback</text></g><g>
+    <rect x="1952" y="472" width="242" height="90" rx="5" fill="#FFFFFF" stroke="#475569" stroke-width="1.65" stroke-dasharray="6,4"/><text x="2073" y="498" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">Google Gemini API</text><text x="2073" y="518" text-anchor="middle" fill="#334155" font-size="12.2">Vision + Tool Calling</text><text x="2073" y="536" text-anchor="middle" fill="#334155" font-size="12.2">gemini-flash-lite-latest</text></g><rect x="58" y="638" width="2164" height="38" rx="5" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.6"/>
+  <text x="1140" y="662" text-anchor="middle" fill="#1E3A5F" font-size="13.6" font-weight="700">Internal Synchronous Service Mesh — gRPC Protobuf (:50052–:50057) Primary · Circuit Breaker · RabbitMQ RPC Fallback · JWKS (:4101) · W3C traceparent</text><rect x="58" y="963" width="2164" height="38" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="1140" y="987" text-anchor="middle" fill="#B45309" font-size="13.6" font-weight="700">Asynchronous Event Bus — RabbitMQ 3 (:5672 / Mgmt :15672) · Transactional Outbox / Inbox · Domain Events (order.*, payment.*, stock.changed, rma.*)</text><g>
+    <rect x="58" y="758" width="246" height="142" rx="5" fill="#FFFFFF" stroke="#334155" stroke-width="1.65" /><path d="M63,758 H299 Q304,758 304,763 V791 H58 V763 Q58,758 63,758 Z" fill="#1E293B"/>
+      <text x="70" y="780" fill="#FFFFFF" font-size="14.2" font-weight="700">identity-service</text><rect x="248" y="765" width="48" height="19" rx="3" fill="#FFFFFF" fill-opacity="0.2"/>
+        <text x="272" y="778" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">:4101</text><text x="70" y="812" fill="#0F172A" font-size="12.4" font-weight="600">HTTP :4101 (no gRPC)</text><text x="70" y="832" fill="#334155" font-size="12.4" font-weight="400">RS256 · JWKS · OAuth</text><text x="70" y="852" fill="#334155" font-size="12.4" font-weight="400">Token Rotation &amp; Audit</text></g><g>
+    <path d="M66,1091 V1161 A115,9 0 0,0 296,1161 V1091 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+    <ellipse cx="181" cy="1091" rx="115" ry="9" fill="#F1F5F9" stroke="#334155" stroke-width="1.5"/>
+    <text x="181" y="1121" text-anchor="middle" fill="#0F172A" font-size="13.6" font-weight="700">identity_db</text>
+    <text x="181" y="1140" text-anchor="middle" fill="#475569" font-size="12">PG 16 · 6 tables</text>
+  </g><g>
+    <rect x="64" y="1236" width="234" height="72" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="1.65" stroke-dasharray="6,4"/><text x="181" y="1262" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">Firebase Auth</text><text x="181" y="1282" text-anchor="middle" fill="#334155" font-size="12.2">OAuth / Token Verify</text></g><g>
+    <rect x="332" y="758" width="246" height="142" rx="5" fill="#FFFFFF" stroke="#334155" stroke-width="1.65" /><path d="M337,758 H573 Q578,758 578,763 V791 H332 V763 Q332,758 337,758 Z" fill="#1E293B"/>
+      <text x="344" y="780" fill="#FFFFFF" font-size="14.2" font-weight="700">catalog-service</text><rect x="522" y="765" width="48" height="19" rx="3" fill="#FFFFFF" fill-opacity="0.2"/>
+        <text x="546" y="778" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">:4103</text><text x="344" y="812" fill="#0F172A" font-size="12.4" font-weight="600">gRPC :50053 | :4103</text><text x="344" y="832" fill="#334155" font-size="12.4" font-weight="400">SKU · ES Search · Reviews</text><text x="344" y="852" fill="#334155" font-size="12.4" font-weight="400">CQRS Stock Sync</text></g><g>
+    <path d="M340,1091 V1161 A115,9 0 0,0 570,1161 V1091 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+    <ellipse cx="455" cy="1091" rx="115" ry="9" fill="#F1F5F9" stroke="#334155" stroke-width="1.5"/>
+    <text x="455" y="1121" text-anchor="middle" fill="#0F172A" font-size="13.6" font-weight="700">catalog_db + ES</text>
+    <text x="455" y="1140" text-anchor="middle" fill="#475569" font-size="12">PG (11t) + ES :9200</text>
+  </g><g>
+    <rect x="606" y="758" width="246" height="142" rx="5" fill="#FFFFFF" stroke="#334155" stroke-width="1.65" /><path d="M611,758 H847 Q852,758 852,763 V791 H606 V763 Q606,758 611,758 Z" fill="#1E293B"/>
+      <text x="618" y="780" fill="#FFFFFF" font-size="14.2" font-weight="700">customer-service</text><rect x="796" y="765" width="48" height="19" rx="3" fill="#FFFFFF" fill-opacity="0.2"/>
+        <text x="820" y="778" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">:4102</text><text x="618" y="812" fill="#0F172A" font-size="12.4" font-weight="600">gRPC :50052 | :4102</text><text x="618" y="832" fill="#334155" font-size="12.4" font-weight="400">Profiles · Cart · Wishlist</text><text x="618" y="852" fill="#334155" font-size="12.4" font-weight="400">Immutable Loyalty</text></g><g>
+    <path d="M614,1091 V1161 A115,9 0 0,0 844,1161 V1091 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+    <ellipse cx="729" cy="1091" rx="115" ry="9" fill="#F1F5F9" stroke="#334155" stroke-width="1.5"/>
+    <text x="729" y="1121" text-anchor="middle" fill="#0F172A" font-size="13.6" font-weight="700">customer_db</text>
+    <text x="729" y="1140" text-anchor="middle" fill="#475569" font-size="12">PG 16 · 12 tables</text>
+  </g><g>
+    <rect x="880" y="758" width="246" height="142" rx="5" fill="#FFFFFF" stroke="#334155" stroke-width="1.65" /><path d="M885,758 H1121 Q1126,758 1126,763 V791 H880 V763 Q880,758 885,758 Z" fill="#1E293B"/>
+      <text x="892" y="780" fill="#FFFFFF" font-size="14.2" font-weight="700">inventory-service</text><rect x="1070" y="765" width="48" height="19" rx="3" fill="#FFFFFF" fill-opacity="0.2"/>
+        <text x="1094" y="778" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">:4104</text><text x="892" y="812" fill="#0F172A" font-size="12.4" font-weight="600">gRPC :50054 | :4104</text><text x="892" y="832" fill="#334155" font-size="12.4" font-weight="400">Atomic Stock Balances</text><text x="892" y="852" fill="#334155" font-size="12.4" font-weight="400">15m TTL Holds &amp; Ledger</text></g><g>
+    <path d="M888,1091 V1161 A115,9 0 0,0 1118,1161 V1091 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+    <ellipse cx="1003" cy="1091" rx="115" ry="9" fill="#F1F5F9" stroke="#334155" stroke-width="1.5"/>
+    <text x="1003" y="1121" text-anchor="middle" fill="#0F172A" font-size="13.6" font-weight="700">inventory_db</text>
+    <text x="1003" y="1140" text-anchor="middle" fill="#475569" font-size="12">PG 16 · 6 tables</text>
+  </g><g>
+    <rect x="1154" y="758" width="246" height="142" rx="5" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.65" /><path d="M1159,758 H1395 Q1400,758 1400,763 V791 H1154 V763 Q1154,758 1159,758 Z" fill="#1E3A5F"/>
+      <text x="1166" y="780" fill="#FFFFFF" font-size="14.2" font-weight="700">order-service</text><rect x="1351" y="765" width="41" height="19" rx="3" fill="#FFFFFF" fill-opacity="0.2"/>
+        <text x="1371.5" y="778" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">SAGA</text><text x="1166" y="812" fill="#0F172A" font-size="12.4" font-weight="600">gRPC :50055 | :4105</text><text x="1166" y="832" fill="#334155" font-size="12.4" font-weight="400">Checkout &amp; RMA Hub</text><text x="1166" y="852" fill="#334155" font-size="12.4" font-weight="400">Calls :50052–:50057</text></g><g>
+    <path d="M1162,1091 V1161 A115,9 0 0,0 1392,1161 V1091 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+    <ellipse cx="1277" cy="1091" rx="115" ry="9" fill="#F1F5F9" stroke="#334155" stroke-width="1.5"/>
+    <text x="1277" y="1121" text-anchor="middle" fill="#0F172A" font-size="13.6" font-weight="700">order_db</text>
+    <text x="1277" y="1140" text-anchor="middle" fill="#475569" font-size="12">PG 16 · 8 tables</text>
+  </g><g>
+    <rect x="1160" y="1236" width="234" height="72" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="1.65" stroke-dasharray="6,4"/><text x="1277" y="1262" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">GHN Shipping API</text><text x="1277" y="1282" text-anchor="middle" fill="#334155" font-size="12.2">Quotes &amp; Dispatch</text></g><g>
+    <rect x="1428" y="758" width="246" height="142" rx="5" fill="#FFFFFF" stroke="#334155" stroke-width="1.65" /><path d="M1433,758 H1669 Q1674,758 1674,763 V791 H1428 V763 Q1428,758 1433,758 Z" fill="#1E293B"/>
+      <text x="1440" y="780" fill="#FFFFFF" font-size="14.2" font-weight="700">promotion-service</text><rect x="1618" y="765" width="48" height="19" rx="3" fill="#FFFFFF" fill-opacity="0.2"/>
+        <text x="1642" y="778" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">:4107</text><text x="1440" y="812" fill="#0F172A" font-size="12.4" font-weight="600">gRPC :50057 | :4107</text><text x="1440" y="832" fill="#334155" font-size="12.4" font-weight="400">Coupons &amp; Usage Cap</text><text x="1440" y="852" fill="#334155" font-size="12.4" font-weight="400">Basis-Point Holds</text></g><g>
+    <path d="M1436,1091 V1161 A115,9 0 0,0 1666,1161 V1091 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+    <ellipse cx="1551" cy="1091" rx="115" ry="9" fill="#F1F5F9" stroke="#334155" stroke-width="1.5"/>
+    <text x="1551" y="1121" text-anchor="middle" fill="#0F172A" font-size="13.6" font-weight="700">promotion_db</text>
+    <text x="1551" y="1140" text-anchor="middle" fill="#475569" font-size="12">PG 16 · 4 tables</text>
+  </g><g>
+    <rect x="1702" y="758" width="246" height="142" rx="5" fill="#FFFFFF" stroke="#334155" stroke-width="1.65" /><path d="M1707,758 H1943 Q1948,758 1948,763 V791 H1702 V763 Q1702,758 1707,758 Z" fill="#1E293B"/>
+      <text x="1714" y="780" fill="#FFFFFF" font-size="14.2" font-weight="700">payment-service</text><rect x="1892" y="765" width="48" height="19" rx="3" fill="#FFFFFF" fill-opacity="0.2"/>
+        <text x="1916" y="778" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">:4106</text><text x="1714" y="812" fill="#0F172A" font-size="12.4" font-weight="600">gRPC :50056 | :4106</text><text x="1714" y="832" fill="#334155" font-size="12.4" font-weight="400">Stripe · COD · Refunds</text><text x="1714" y="852" fill="#334155" font-size="12.4" font-weight="400">Webhook Dedup Store</text></g><g>
+    <path d="M1710,1091 V1161 A115,9 0 0,0 1940,1161 V1091 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+    <ellipse cx="1825" cy="1091" rx="115" ry="9" fill="#F1F5F9" stroke="#334155" stroke-width="1.5"/>
+    <text x="1825" y="1121" text-anchor="middle" fill="#0F172A" font-size="13.6" font-weight="700">payment_db</text>
+    <text x="1825" y="1140" text-anchor="middle" fill="#475569" font-size="12">PG 16 · 6 tables</text>
+  </g><g>
+    <rect x="1708" y="1236" width="234" height="72" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="1.65" stroke-dasharray="6,4"/><text x="1825" y="1262" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">Stripe API</text><text x="1825" y="1282" text-anchor="middle" fill="#334155" font-size="12.2">Intents &amp; Refunds</text></g><g>
+    <rect x="1976" y="758" width="246" height="142" rx="5" fill="#FFFFFF" stroke="#334155" stroke-width="1.65" /><path d="M1981,758 H2217 Q2222,758 2222,763 V791 H1976 V763 Q1976,758 1981,758 Z" fill="#1E293B"/>
+      <text x="1988" y="780" fill="#FFFFFF" font-size="14.2" font-weight="700">notification-service</text><rect x="2166" y="765" width="48" height="19" rx="3" fill="#FFFFFF" fill-opacity="0.2"/>
+        <text x="2190" y="778" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">NO DB</text><text x="1988" y="812" fill="#0F172A" font-size="12.4" font-weight="600">HTTP :4108 (health)</text><text x="1988" y="832" fill="#334155" font-size="12.4" font-weight="400">Order &amp; RMA Emails</text><text x="1988" y="852" fill="#334155" font-size="12.4" font-weight="400">Stateless Worker</text></g><g>
+    <rect x="1982" y="1236" width="234" height="72" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="1.65" stroke-dasharray="6,4"/><text x="2099" y="1262" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">SMTP Mail Relay</text><text x="2099" y="1282" text-anchor="middle" fill="#334155" font-size="12.2">SMTP :587 / :1025</text></g><g>
+    <rect x="86" y="1392" width="696" height="86" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.65" /><text x="434" y="1418" text-anchor="middle" fill="#B45309" font-size="14" font-weight="700">Prometheus v2.54 (:9090) — 5s Scrape</text><text x="434" y="1438" text-anchor="middle" fill="#334155" font-size="12.2">Scrapes 4 targets: edge-gateway:8100 · storefront-bff:4301</text><text x="434" y="1456" text-anchor="middle" fill="#334155" font-size="12.2">admin-bff:4302 · ai-assistant-service:4109</text></g><g>
+    <rect x="842" y="1392" width="452" height="86" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.65" /><text x="1068" y="1418" text-anchor="middle" fill="#B45309" font-size="14" font-weight="700">Grafana 11.1 (:3100 -&gt; :3000)</text><text x="1068" y="1438" text-anchor="middle" fill="#334155" font-size="12.2">Auto-provisioned Prometheus</text><text x="1068" y="1456" text-anchor="middle" fill="#334155" font-size="12.2">Dashboard: adidas-overview.json</text></g><g>
+    <rect x="1334" y="1392" width="414" height="86" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.65" /><text x="1541" y="1418" text-anchor="middle" fill="#B45309" font-size="14" font-weight="700">Kibana 8.15 (:5601 · tools)</text><text x="1541" y="1438" text-anchor="middle" fill="#334155" font-size="12.2">Elasticsearch 8.15</text><text x="1541" y="1456" text-anchor="middle" fill="#334155" font-size="12.2">Index &amp; search diagnostics</text></g><g>
+    <rect x="1788" y="1392" width="406" height="86" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.65" /><text x="1991" y="1418" text-anchor="middle" fill="#B45309" font-size="14" font-weight="700">RabbitMQ UI &amp; W3C Tracing</text><text x="1991" y="1438" text-anchor="middle" fill="#334155" font-size="12.2">Queue/DLQ Mgmt (:15672)</text><text x="1991" y="1456" text-anchor="middle" fill="#334155" font-size="12.2">traceparent &amp; X-Correlation-Id</text></g>
+<g>
+    <rect x="68" y="66" width="296" height="22" rx="3" fill="#F8FAFC"/>
+    <text x="74" y="81.5" fill="#475569" font-size="13.2" font-weight="700">1. Client Channels &amp; Inbound Webhooks</text>
+  </g><g>
+    <rect x="68" y="230" width="513" height="22" rx="3" fill="#EFF6FF"/>
+    <text x="74" y="245.5" fill="#475569" font-size="13.2" font-weight="700">2. Edge Gateway Layer (Single Public Entry Point — 127.0.0.1:4300)</text>
+  </g><g>
+      <rect x="1847" y="230" width="365" height="22" rx="3" fill="#EFF6FF"/>
+      <text x="2206" y="245.5" text-anchor="end" fill="#475569" font-size="12" font-weight="600">Declarative infra/edge/kong.yml · strip_path: false</text>
+    </g><g>
+    <rect x="362" y="187" width="117" height="22" rx="3" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="420" y="202.2" text-anchor="middle" fill="#1E3A5F" font-size="12" font-weight="700">HTTP/REST :4300</text>
+  </g><g>
+    <rect x="1082" y="187" width="117" height="22" rx="3" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="1140" y="202.2" text-anchor="middle" fill="#1E3A5F" font-size="12" font-weight="700">HTTP/REST :4300</text>
+  </g><g>
+    <rect x="1632" y="185" width="157" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="1710" y="200.2" text-anchor="middle" fill="#1E3A5F" font-size="12" font-weight="700">Signed POST /webhooks</text>
+  </g><g>
+    <rect x="68" y="428" width="828" height="22" rx="3" fill="#F8FAFC"/>
+    <text x="74" y="443.5" fill="#475569" font-size="13.2" font-weight="700">3. BFF &amp; Dedicated AI Layer (3 Internal NestJS Services · libs/bff-core &amp; libs/service-clients · JWKS RS256)</text>
+  </g><g>
+      <rect x="1861" y="428" width="351" height="22" rx="3" fill="#F8FAFC"/>
+      <text x="2206" y="443.5" text-anchor="end" fill="#475569" font-size="12" font-weight="600">NO host ports exposed · /metrics scraped every 5s</text>
+    </g><g>
+    <rect x="271" y="381" width="130" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="336" y="396.2" text-anchor="middle" fill="#1E3A5F" font-size="12" font-weight="700">Storefront routes</text>
+  </g><g>
+    <rect x="806" y="381" width="124" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="868" y="396.2" text-anchor="middle" fill="#1E3A5F" font-size="12" font-weight="700">Admin OMS routes</text>
+  </g><g>
+    <rect x="1605" y="381" width="97" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="1653" y="396.2" text-anchor="middle" fill="#1E3A5F" font-size="12" font-weight="700">/api/v1/ai/*</text>
+  </g><g>
+    <rect x="68" y="726" width="798" height="22" rx="3" fill="#F8FAFC"/>
+    <text x="74" y="741.5" fill="#475569" font-size="13.2" font-weight="700">4. Domain Microservices Tier (8 Autonomous Bounded-Context Services · Internal Network v2_internal Only)</text>
+  </g><g>
+      <rect x="1895" y="726" width="317" height="22" rx="3" fill="#F8FAFC"/>
+      <text x="2206" y="741.5" text-anchor="end" fill="#475569" font-size="12" font-weight="600">Database-per-Service · Zero Cross-DB Queries</text>
+    </g><g>
+    <rect x="68" y="1052" width="1031" height="22" rx="3" fill="#F8FAFC"/>
+    <text x="74" y="1067.5" fill="#475569" font-size="13.2" font-weight="700">5. Isolated Persistence Tier — PostgreSQL 16 (:5432 · 7 Logical DBs · 53 Physical Tables · 0 Cross-DB FKs) + Elasticsearch 8.15 (:9200)</text>
+  </g><g>
+    <rect x="68" y="1358" width="813" height="22" rx="3" fill="#FFFBEB"/>
+    <text x="74" y="1373.5" fill="#475569" font-size="13.2" font-weight="700">6. Observability &amp; Operations Tooling (docker-compose.v2.yml · 19 Containers · 5 Persistent Named Volumes)</text>
+  </g>
+</svg>

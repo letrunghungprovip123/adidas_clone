@@ -1,8 +1,27 @@
 import React, { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import BodyProduct from "../component/ListProductComponent/BodyProduct";
 
 const ListProductPage = () => {
   const [sort, setSort] = useState("");
+  const [searchParams] = useSearchParams();
+  const categoryId = searchParams.get("category");
+
+  const titleMap = {
+    "1": "Tất Cả Giày Thể Thao (Shoes)",
+    "2": "Áo Thể Thao (T-Shirts & Polos)",
+    "3": "Giày Chạy Bộ (Running Shoes)",
+    "4": "Giày Bóng Rổ (Basketball Shoes)",
+    "5": "Sneaker Lifestyle & Originals",
+    "6": "Bộ Sưu Tập Thời Trang Nam (Men)",
+    "7": "Bộ Sưu Tập Thời Trang Nữ (Women)",
+    "8": "Phụ Kiện Thể Thao (Accessories)",
+    "9": "Bộ Sưu Tập Trẻ Em (Kids)",
+    "10": "Bộ Sưu Tập Jordan (Iconic)",
+    "11": "Bộ Sưu Tập Air Max",
+  };
+
+  const currentTitle = categoryId && titleMap[categoryId] ? titleMap[categoryId] : "Tất Cả Sản Phẩm Thể Thao";
 
   return (
     <>
@@ -10,7 +29,7 @@ const ListProductPage = () => {
 
       <div className="px-[48px] pb-[15px] pt-[8px] flex flex-wrap items-end">
         <h1 className="text-[24px] leading-[1.3] pb-[2px] font-bold flex-1">
-          Men's Shoes (1051)
+          {currentTitle}
         </h1>
         <nav className="inline-flex">
           <button className="flex text-[16px] pr-[25px] items-center">
@@ -50,13 +69,13 @@ const ListProductPage = () => {
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value)}
-              className="border rounded px-2 py-1"
+              className="border border-[#E5E5E5] hover:border-black rounded-full px-4 py-2 text-sm font-medium bg-white text-[#111111] focus:outline-none transition-all cursor-pointer shadow-sm"
             >
-              <option value="">Sort By</option>
-              <option value="price_asc">Price: Low → High</option>
-              <option value="price_desc">Price: High → Low</option>
-              <option value="newest">Newest</option>
-              <option value="name">Name (A → Z)</option>
+              <option value="">Sắp xếp theo (Mặc định)</option>
+              <option value="price_asc">Giá: Thấp đến Cao</option>
+              <option value="price_desc">Giá: Cao đến Thấp</option>
+              <option value="newest">Mới nhất</option>
+              <option value="name">Tên (A → Z)</option>
             </select>
           </div>
         </nav>

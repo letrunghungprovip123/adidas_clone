@@ -35,7 +35,9 @@ export class InventoryOutboxPublisher {
     private readonly channel:ConfirmChannel,private readonly connection:ChannelModel){}
   static async start(db:InventoryDatabase,uri:string) {
     const connection=await amqp.connect(uri);
+    connection.on('error', err => { console.warn('[InventoryOutboxPublisher] conn error:', err?.message || err); });
     const channel=await connection.createConfirmChannel();
+    channel.on('error', err => { console.warn('[InventoryOutboxPublisher] channel error:', err?.message || err); });
     await channel.assertExchange('commerce.events','topic',{durable:true});
     await channel.assertExchange('inventory.dlx','direct',{durable:true});
     await channel.assertQueue('inventory.commands.dlq',{durable:true});

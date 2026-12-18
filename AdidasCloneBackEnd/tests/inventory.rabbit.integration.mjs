@@ -11,9 +11,10 @@ const {lastValueFrom,timeout}=require('rxjs');
 const {COMMANDS}=require('../dist/libs/contracts/src/index.js');
 
 test('Inventory RabbitMQ command and outbox path, isolated PG and broker',async()=>{
+  const rmqPort = process.env.V2_INVENTORY_RMQ_PORT || process.env.V2_RABBITMQ_HOST_PORT || '5672';
   const uri='amqp://'+encodeURIComponent(process.env.V2_INVENTORY_RMQ_USER)+
     ':'+encodeURIComponent(process.env.V2_INVENTORY_RMQ_PASSWORD)+
-    '@127.0.0.1:5672';
+    `@127.0.0.1:${rmqPort}`;
   const connection=await amqp.connect(uri);
   const channel=await connection.createChannel();
   await channel.assertExchange('commerce.events','topic',{durable:true});
@@ -21,7 +22,7 @@ test('Inventory RabbitMQ command and outbox path, isolated PG and broker',async(
   await channel.bindQueue(queue,'commerce.events','inventory.reserved.v1');
   const child=spawn(process.execPath,['dist/apps/inventory-service/src/main.js'],{
     env:{...process.env,V2_INVENTORY_ENABLED:'true',V2_INVENTORY_RMQ_ENABLED:'true',
-      V2_INVENTORY_RMQ_HOST:'127.0.0.1',PORT:'4104'},stdio:['ignore','pipe','pipe']
+      V2_INVENTORY_RMQ_HOST:'127.0.0.1',V2_INVENTORY_RMQ_PORT:String(rmqPort),PORT:'4104'},stdio:['ignore','pipe','pipe']
   });
   const logs=[];
   for(const stream of [child.stdout,child.stderr])stream.on('data',chunk=>logs.push(String(chunk)));

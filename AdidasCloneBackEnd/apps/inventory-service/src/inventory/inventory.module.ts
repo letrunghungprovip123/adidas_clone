@@ -2,6 +2,7 @@ import { Module, Controller, Get, ServiceUnavailableException } from '@nestjs/co
 import { InventoryDatabase } from './database';
 import { InventoryService } from './inventory.service';
 import { InventoryRmqController } from './inventory.rmq.controller';
+import { InventoryGrpcController } from './inventory.grpc.controller';
 
 @Controller('health')
 class InventoryHealthController {
@@ -16,7 +17,7 @@ class InventoryHealthController {
 }
 @Module({
   providers: [InventoryDatabase, InventoryService],
-  controllers: [InventoryHealthController,InventoryRmqController],
+  controllers: [InventoryHealthController, InventoryRmqController, InventoryGrpcController],
   exports: [InventoryDatabase, InventoryService]
 })
 export class InventoryModule {}

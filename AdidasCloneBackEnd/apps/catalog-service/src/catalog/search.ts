@@ -159,7 +159,19 @@ export class CatalogSearch{
    // Never return stale deleted/unpublished documents from Elasticsearch.
    const authoritative=ids.length?await this.db.query<ProductRecord>(
     'SELECT * FROM catalog_products WHERE status=$1 AND id=ANY($2::integer[])',['PUBLISHED',ids]):{rows:[]};
-   const map=new Map(authoritative.rows.map(x=>[x.id,x]));
+   const imgRows = ids.length ? await this.db.query<{product_id: number; image_url: string; is_primary: boolean}>(
+    'SELECT product_id, image_url, is_primary FROM catalog_product_images WHERE product_id=ANY($1::integer[]) ORDER BY is_primary DESC, sort_order ASC, id ASC', [ids]
+   ) : { rows: [] };
+   const imgMap = new Map<number, Array<{image_url: string; is_primary: boolean}>>();
+   for (const img of imgRows.rows) {
+     if (!imgMap.has(img.product_id)) imgMap.set(img.product_id, []);
+     imgMap.get(img.product_id)!.push({ image_url: img.image_url, is_primary: img.is_primary });
+   }
+   const map=new Map(authoritative.rows.map(x=>[x.id,{
+     ...x,
+     images: imgMap.get(x.id) || [],
+     product_images: imgMap.get(x.id) || []
+   }]));
    return {data:ids.filter(id=>map.has(id)).map(id=>map.get(id)),meta:{
     total:Number(raw.hits?.total?.value??0),page,limit,source:'elasticsearch'}};
   }catch{

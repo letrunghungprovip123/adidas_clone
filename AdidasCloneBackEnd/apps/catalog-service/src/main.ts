@@ -1,4 +1,6 @@
 import 'reflect-metadata';
+import {existsSync} from 'node:fs';
+import {join} from 'node:path';
 import {ConsoleLogger} from '@nestjs/common';
 import {NestFactory} from '@nestjs/core';
 import {Transport} from '@nestjs/microservices';
@@ -7,11 +9,25 @@ import {readPort} from '../../../libs/config/src';
 import {CatalogDatabase} from './catalog/database';
 import {CatalogInventoryBridge} from './catalog/integration';
 import {CatalogSearch} from './catalog/search';
+
+function resolveProtoPath(filename: string): string {
+ const candidates = [
+  join(__dirname, '../../../../libs/contracts/proto', filename),
+  join(__dirname, '../../../libs/contracts/proto', filename),
+  join(process.cwd(), 'libs/contracts/proto', filename),
+  join(process.cwd(), 'AdidasCloneBackEnd/libs/contracts/proto', filename)
+ ];
+ for (const c of candidates) {
+  if (existsSync(c)) return c;
+ }
+ return candidates[0];
+}
 function brokerUrl(){
  const user=process.env.V2_CATALOG_RMQ_USER,password=process.env.V2_CATALOG_RMQ_PASSWORD;
+ const port=process.env.V2_CATALOG_RMQ_PORT||'5672';
  if(!user||!password)throw new Error('Missing V2 Catalog RabbitMQ credentials');
  return 'amqp://'+encodeURIComponent(user)+':'+encodeURIComponent(password)+'@'+
-  (process.env.V2_CATALOG_RMQ_HOST||'rabbitmq')+':5672';
+  (process.env.V2_CATALOG_RMQ_HOST||'rabbitmq')+':'+port;
 }
 async function bootstrap(){
  const app=await NestFactory.create(AppModule,{logger:new ConsoleLogger({json:true})});
@@ -27,6 +43,22 @@ async function bootstrap(){
     queueOptions:{durable:true,arguments:{'x-dead-letter-exchange':'catalog.dlx',
      'x-dead-letter-routing-key':'catalog.failed'}},noAck:false,prefetchCount:10}
   });
+ }
+ const grpcEnabled = process.env.V2_CATALOG_GRPC_ENABLED !== 'false';
+ if (grpcEnabled) {
+  const grpcPort = process.env.V2_CATALOG_GRPC_PORT || '50053';
+  const grpcHost = process.env.V2_CATALOG_GRPC_HOST || '0.0.0.0';
+  app.connectMicroservice({
+   transport: Transport.GRPC,
+   options: {
+    package: 'adidas.catalog.v1',
+    protoPath: resolveProtoPath('catalog.proto'),
+    url: `${grpcHost}:${grpcPort}`,
+    loader: { keepCase: true, longs: Number }
+   }
+  });
+ }
+ if (rmq || grpcEnabled) {
   await app.startAllMicroservices();
  }
  app.enableShutdownHooks();

@@ -35,7 +35,7 @@ export class CustomerRmqController{
   }else if(env.actor.kind==='customer'){
    if(customerId===undefined||env.actor.subject_id!==String(customerId))
     throw new CustomerError('FORBIDDEN','Customer cannot access another account');
-  }else if(env.actor.kind!=='system'){
+  }else if(env.actor.kind!=='system'&&env.actor.kind!=='admin'){
    throw new CustomerError('FORBIDDEN','Customer or internal service required');
   }
  }
@@ -65,13 +65,17 @@ export class CustomerRmqController{
  profile(@Payload() p:unknown,@Ctx() c:RmqContext){
   return this.handle(c,p,false,x=>this.svc.profile(x.customer_id as number));
  }
+ @MessagePattern({cmd:COMMANDS.customerProfileList})
+ profileList(@Payload() p:unknown,@Ctx() c:RmqContext){
+  return this.handle(c,p,false,x=>this.svc.profileList(x.page as number,x.limit as number),'');
+ }
  @MessagePattern({cmd:COMMANDS.customerProfileEnsure})
  ensure(@Payload() p:unknown,@Ctx() c:RmqContext){
   return this.handle(c,p,true,x=>this.svc.ensureProfile(x.customer_id as number,x.idempotency_key as string));
  }
  @MessagePattern({cmd:COMMANDS.customerProfileUpdate})
  update(@Payload() p:unknown,@Ctx() c:RmqContext){
-  return this.handle(c,p,false,x=>this.svc.updateProfile(x.customer_id as number,x.data,x.expected_version as number,x.idempotency_key as string));
+  return this.handle(c,p,false,x=>this.svc.updateProfile(x.customer_id as number,x.data??x.patch,x.expected_version as number,x.idempotency_key as string));
  }
  @MessagePattern({cmd:COMMANDS.customerAddressList})
  addresses(@Payload() p:unknown,@Ctx() c:RmqContext){
@@ -84,7 +88,7 @@ export class CustomerRmqController{
  @MessagePattern({cmd:COMMANDS.customerAddressUpdate})
  updateAddress(@Payload() p:unknown,@Ctx() c:RmqContext){
   return this.handle(c,p,false,x=>this.svc.updateAddress(x.customer_id as number,x.address_id as number,
-   x.data,x.expected_version as number,x.idempotency_key as string));
+   x.data??x.patch,x.expected_version as number,x.idempotency_key as string));
  }
  @MessagePattern({cmd:COMMANDS.customerAddressDefault})
  default(@Payload() p:unknown,@Ctx() c:RmqContext){
@@ -107,9 +111,10 @@ export class CustomerRmqController{
   return this.handle(c,p,false,async x=>{
    // Catalog is authoritative for saleable products. Never query catalog_db directly.
    const user=process.env.V2_CUSTOMER_RMQ_USER,password=process.env.V2_CUSTOMER_RMQ_PASSWORD;
+   const port=process.env.V2_CUSTOMER_RMQ_PORT||'5672';
    if(!user||!password)throw new Error('Catalog client broker credentials required');
    const url='amqp://'+encodeURIComponent(user)+':'+encodeURIComponent(password)+'@'+
-    (process.env.V2_CUSTOMER_RMQ_HOST||'rabbitmq')+':5672';
+    (process.env.V2_CUSTOMER_RMQ_HOST||'rabbitmq')+':'+port;
    const client=ClientProxyFactory.create({transport:Transport.RMQ,options:{urls:[url],
     queue:'catalog.commands.q',queueOptions:{durable:true,arguments:{
      'x-dead-letter-exchange':'catalog.dlx','x-dead-letter-routing-key':'catalog.failed'
@@ -162,5 +167,29 @@ export class CustomerRmqController{
    return this.svc.adjustPoints(x.customer_id as number,x.delta_points as number,
     x.source_type as 'ORDER'|'REFUND'|'ADMIN',x.source_ref as string,x.idempotency_key as string,x.reason as string);
   });
+ }
+ @MessagePattern({cmd:COMMANDS.customerCartGet})
+ cartGet(@Payload() p:unknown,@Ctx() c:RmqContext){
+  return this.handle(c,p,false,x=>this.svc.cartGet(x.customer_id as number));
+ }
+ @MessagePattern({cmd:COMMANDS.customerCartItemAdd})
+ cartItemAdd(@Payload() p:unknown,@Ctx() c:RmqContext){
+  return this.handle(c,p,false,x=>this.svc.cartItemAdd(x.customer_id as number,x.variant_id as number,x.quantity as number,x.idempotency_key as string|undefined));
+ }
+ @MessagePattern({cmd:COMMANDS.customerCartItemUpdate})
+ cartItemUpdate(@Payload() p:unknown,@Ctx() c:RmqContext){
+  return this.handle(c,p,false,x=>this.svc.cartItemUpdate(x.customer_id as number,((x.variant_id ?? x.item_id) as number),x.quantity as number));
+ }
+ @MessagePattern({cmd:COMMANDS.customerCartItemRemove})
+ cartItemRemove(@Payload() p:unknown,@Ctx() c:RmqContext){
+  return this.handle(c,p,false,x=>this.svc.cartItemRemove(x.customer_id as number,((x.variant_id ?? x.item_id) as number)));
+ }
+ @MessagePattern({cmd:COMMANDS.customerCartMerge})
+ cartMerge(@Payload() p:unknown,@Ctx() c:RmqContext){
+  return this.handle(c,p,false,x=>this.svc.cartMerge(x.customer_id as number,x.items));
+ }
+ @MessagePattern({cmd:COMMANDS.customerCartClear})
+ cartClear(@Payload() p:unknown,@Ctx() c:RmqContext){
+  return this.handle(c,p,false,x=>this.svc.cartClear(x.customer_id as number));
  }
 }

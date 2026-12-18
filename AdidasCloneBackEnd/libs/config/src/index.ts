@@ -11,7 +11,7 @@ export function readPort(raw: string | undefined, fallback: number): number {
 export function readCorsOrigins(raw: string | undefined, nodeEnv: string | undefined): string[] {
   if (!raw || !raw.trim()) {
     if (nodeEnv === 'production') throw new Error('V2_ALLOWED_ORIGINS is required in production');
-    return ['http://localhost:3001', 'http://localhost:3002'];
+    return ['http://localhost:3001', 'http://localhost:3002', 'http://localhost:5173'];
   }
   const origins = raw.split(',').map(x => x.trim()).filter(Boolean);
   if (origins.length === 0 || origins.includes('*')) {
