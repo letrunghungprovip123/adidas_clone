@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { getStorage } from "../utils/storages/getStorage";
 import { setStorage } from "../utils/storages/setStorage";
 import { useAuthStore } from "../store/useAuthStore";
+import { getFriendlyErrorMessage } from "../utils/friendlyError";
 
 export default function VerifyOtpPage() {
   const { email, clearEmail } = useAuthStore();
@@ -22,25 +23,24 @@ export default function VerifyOtpPage() {
   // Mutation gọi verifyOtp
   const verifyOtpMutation = useMutation({
     mutationFn: verifyOtp,
-    onSuccess: (data) => {
-      console.log(data);
-      messageApi.success("OTP verified successfully!");
+    onSuccess: () => {
+      messageApi.success("Xác thực mã OTP thành công!");
       setStorage("otp_stage", "verified");
       setTimeout(() => {
         navigate("/reset-password");
       }, 1000);
     },
     onError: (error) => {
-      console.log(error);
+      console.error(error);
       messageApi.error(
-        error.response?.data?.message || "Invalid or expired OTP!"
+        getFriendlyErrorMessage(error, "Mã OTP không chính xác hoặc đã hết hạn!")
       );
     },
   });
 
   const handleVerify = () => {
     if (!otp) {
-      message.warning("Please enter your OTP!");
+      message.warning("Vui lòng nhập mã OTP!");
       return;
     }
     verifyOtpMutation.mutate({ email, otp });

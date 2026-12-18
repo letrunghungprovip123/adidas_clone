@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { forgotPassword } from "../api/authApi";
 import { setStorage } from "../utils/storages/setStorage";
 import { useAuthStore } from "../store/useAuthStore";
+import { getFriendlyErrorMessage } from "../utils/friendlyError";
 
 export default function ForgotPasswordPage() {
   const setEmailStore = useAuthStore((state) => state.setEmail);
@@ -17,26 +18,25 @@ export default function ForgotPasswordPage() {
   // Mutation gọi API forgot password
   const forgotPasswordMutation = useMutation({
     mutationFn: forgotPassword,
-    onSuccess: (data) => {
-      console.log(data);
-      messageApi.success("Đã gửi OTP reset thành công!");
+    onSuccess: () => {
+      messageApi.success("Liên kết đặt lại mật khẩu đã được gửi tới email của bạn!");
       setStorage("otp_stage", "sent");
-      setEmailStore(email);      // Sau 3 giây tự chuyển qua trang reset-password
+      setEmailStore(email);
       setTimeout(() => {
-        navigate("/verify-otp");
-      }, 3000);
+        navigate("/reset-password");
+      }, 1500);
     },
     onError: (error) => {
-      console.log(error);
+      console.error(error);
       messageApi.error(
-        error.response?.data?.message || "Failed to send reset link!"
+        getFriendlyErrorMessage(error, "Không thể gửi liên kết đặt lại mật khẩu. Vui lòng thử lại.")
       );
     },
   });
 
   const handleSendEmail = () => {
     if (!email) {
-      message.warning("Please enter your email!");
+      message.warning("Vui lòng nhập địa chỉ email của bạn!");
       return;
     }
     forgotPasswordMutation.mutate({ email });
@@ -72,24 +72,6 @@ export default function ForgotPasswordPage() {
               fillRule="evenodd"
               d="M21 8.719L7.836 14.303C6.74 14.768 5.818 15 5.075 15c-.836 0-1.445-.295-1.819-.884-.485-.76-.273-1.982.559-3.272.494-.754 1.122-1.446 1.734-2.108-.144.234-1.415 2.349-.025 3.345.275.2.666.298 1.147.298.386 0 .829-.063 1.316-.19L21 8.719z"
               clipRule="evenodd"
-            ></path>
-          </svg>
-          <svg
-            aria-hidden="true"
-            className="css-132diu7"
-            focusable="false"
-            viewBox="0 0 48 48"
-            role="img"
-            width="74px"
-            height="74px"
-            fill="none"
-            aria-label="jordan-logo"
-          >
-            <path
-              fill="currentColor"
-              fillRule="evenodd"
-              clipRule="evenodd"
-              d="M26.363 7.467c-.024-.078-.024-.078-.024-.144a1.933 1.933 0 011.844-2.014 1.94 1.94 0 012.014 1.844 1.927 1.927 0 01-1.834 2.014..."
             ></path>
           </svg>
         </div>

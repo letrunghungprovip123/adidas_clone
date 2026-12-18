@@ -25,3 +25,63 @@
 body {
   font-family: '', sans-serif;
 }
+
+@keyframes nikeNavItemReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nike-nav-item-animate {
+  opacity: 0;
+  animation: nikeNavItemReveal 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes nikeSearchSheetReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nike-search-sheet-animate {
+  animation: nikeSearchSheetReveal 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes nikeAiPanelReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.nike-ai-panel-animate {
+  transform-origin: bottom right;
+  animation: nikeAiPanelReveal 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nike-ai-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.nike-ai-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.nike-ai-scroll::-webkit-scrollbar-thumb {
+  background: rgba(17, 17, 17, 0.14);
+  border-radius: 9999px;
+}

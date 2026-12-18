@@ -6,6 +6,7 @@ import {
   addToWishlist,
   removeFromWishlist,
 } from "../api/wishlistApi";
+import { getProductById } from "../api/productApi";
 
 export const useWishlistStore = create(
   devtools((set, get) => ({
@@ -15,20 +16,75 @@ export const useWishlistStore = create(
 
     // ==== LẤY DANH SÁCH WISHLIST TỪ BACKEND ====
     fetchWishlist: async () => {
+      const token = localStorage.getItem("access_token");
+      if (!token) {
+        set({ wishlist: [], loading: false, error: null });
+        return;
+      }
+
       try {
         set({ loading: true });
 
-        const res = await getWishlists(); // <-- API của bạn
-        const list = res.data?.data || res.data;
+        const res = await getWishlists();
+        const raw = res.data?.data ?? res.data ?? [];
+        const rawList = Array.isArray(raw)
+          ? raw
+          : Array.isArray(raw?.data)
+          ? raw.data
+          : [];
+
+        const hydrated = await Promise.all(
+          rawList.map(async (item) => {
+            if (item?.products && item.products.id) {
+              return { ...item, id: item.id ?? item.product_id };
+            }
+            const productId = Number(item?.product_id ?? item?.id);
+            if (!productId) return item;
+            try {
+              const prodRes = await getProductById(productId);
+              const prod = prodRes?.data || prodRes;
+              return {
+                ...item,
+                id: item.id ?? productId,
+                product_id: productId,
+                products: prod || {
+                  id: productId,
+                  name: `Nike Product #${productId}`,
+                  price: 0,
+                  gender: "Unisex",
+                  brand: "Nike",
+                  product_images: [],
+                },
+              };
+            } catch {
+              return {
+                ...item,
+                id: item.id ?? productId,
+                product_id: productId,
+                products: {
+                  id: productId,
+                  name: `Nike Product #${productId}`,
+                  price: 0,
+                  gender: "Unisex",
+                  brand: "Nike",
+                  product_images: [],
+                },
+              };
+            }
+          })
+        );
 
         set({
-          wishlist: Array.isArray(list) ? list : [],
+          wishlist: hydrated,
           loading: false,
           error: null,
         });
       } catch (err) {
         set({
-          error: err.response?.data?.message || "Lỗi tải wishlist",
+          error:
+            err.response?.data?.detail ||
+            err.response?.data?.message ||
+            "Lỗi tải wishlist",
           loading: false,
         });
       }

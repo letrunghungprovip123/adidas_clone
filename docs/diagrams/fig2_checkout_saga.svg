@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1860" height="2228" viewBox="0 0 1860 2228" font-family="Helvetica Neue, Inter, Arial, sans-serif">
+  <defs>
+    <marker id="uml-sync" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="uml-comp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#991B1B"/>
+    </marker>
+    <marker id="uml-open-sub" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="uml-open-comp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#991B1B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="uml-open-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#B45309" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1860" height="2228" fill="#FFFFFF"/>
+  
+  <g>
+    <rect x="18" y="18" width="1824" height="2192" fill="none" stroke="#1E293B" stroke-width="1.4"/>
+    <polygon points="18,18 366,18 366,37 357,44 18,44" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.4"/>
+    <text x="30" y="35.5" fill="#111827" font-size="11.5" font-weight="700">sd  Distributed Checkout &amp; Inventory Reservation Saga</text>
+  </g>
+
+  <g><rect x="76" y="286" width="545" height="92" fill="#F8FAFC" fill-opacity="0.42" stroke="#991B1B" stroke-width="1.2"/><polygon points="76,286 140.5,286 140.5,301 133.5,307 76,307" fill="#FFFFFF" stroke="#991B1B" stroke-width="1.2"/><text x="85" y="300.5" fill="#111827" font-size="10.8" font-weight="700">break</text></g><g><rect x="531" y="396" width="550" height="92" fill="#F8FAFC" fill-opacity="0.42" stroke="#64748B" stroke-width="1.2"/><polygon points="531,396 578.5,396 578.5,411 571.5,417 531,417" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="540" y="410.5" fill="#111827" font-size="10.8" font-weight="700">opt</text></g><g><rect x="531" y="504" width="780" height="92" fill="#F8FAFC" fill-opacity="0.42" stroke="#64748B" stroke-width="1.2"/><polygon points="531,504 578.5,504 578.5,519 571.5,525 531,525" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="540" y="518.5" fill="#111827" font-size="10.8" font-weight="700">opt</text></g><g><rect x="76" y="612" width="1694" height="1482" fill="#F8FAFC" fill-opacity="0.25" stroke="#64748B" stroke-width="1.2"/><polygon points="76,612 123.5,612 123.5,627 116.5,633 76,633" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="85" y="626.5" fill="#111827" font-size="10.8" font-weight="700">alt</text><line x1="76" y1="1834" x2="1770" y2="1834" stroke="#64748B" stroke-width="1.2" stroke-dasharray="6,4"/></g><g><rect x="90" y="762" width="1666" height="1052" fill="#F8FAFC" fill-opacity="0.35" stroke="#64748B" stroke-width="1.2"/><polygon points="90,762 137.5,762 137.5,777 130.5,783 90,783" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="99" y="776.5" fill="#111827" font-size="10.8" font-weight="700">alt</text><line x1="90" y1="1244" x2="1756" y2="1244" stroke="#64748B" stroke-width="1.2" stroke-dasharray="6,4"/><line x1="90" y1="1388" x2="1756" y2="1388" stroke="#64748B" stroke-width="1.2" stroke-dasharray="6,4"/></g><g><rect x="551" y="898" width="528" height="82" fill="#F8FAFC" fill-opacity="0.42" stroke="#64748B" stroke-width="1.2"/><polygon points="551,898 598.5,898 598.5,913 591.5,919 551,919" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="560" y="912.5" fill="#111827" font-size="10.8" font-weight="700">opt</text></g><g><rect x="551" y="992" width="758" height="82" fill="#F8FAFC" fill-opacity="0.42" stroke="#64748B" stroke-width="1.2"/><polygon points="551,992 598.5,992 598.5,1007 591.5,1013 551,1013" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/><text x="560" y="1006.5" fill="#111827" font-size="10.8" font-weight="700">opt</text></g><g><rect x="551" y="1418" width="758" height="82" fill="#F8FAFC" fill-opacity="0.42" stroke="#991B1B" stroke-width="1.2"/><polygon points="551,1418 598.5,1418 598.5,1433 591.5,1439 551,1439" fill="#FFFFFF" stroke="#991B1B" stroke-width="1.2"/><text x="560" y="1432.5" fill="#111827" font-size="10.8" font-weight="700">opt</text></g><g><rect x="551" y="1512" width="528" height="82" fill="#F8FAFC" fill-opacity="0.42" stroke="#991B1B" stroke-width="1.2"/><polygon points="551,1512 598.5,1512 598.5,1527 591.5,1533 551,1533" fill="#FFFFFF" stroke="#991B1B" stroke-width="1.2"/><text x="560" y="1526.5" fill="#111827" font-size="10.8" font-weight="700">opt</text></g><g><rect x="551" y="1864" width="528" height="82" fill="#F8FAFC" fill-opacity="0.42" stroke="#991B1B" stroke-width="1.2"/><polygon points="551,1864 598.5,1864 598.5,1879 591.5,1885 551,1885" fill="#FFFFFF" stroke="#991B1B" stroke-width="1.2"/><text x="560" y="1878.5" fill="#111827" font-size="10.8" font-weight="700">opt</text></g>
+  <line x1="124" y1="128" x2="124" y2="2126" stroke="#CBD5E1" stroke-width="1.35" stroke-dasharray="5,5"/><line x1="354" y1="110" x2="354" y2="2126" stroke="#CBD5E1" stroke-width="1.35" stroke-dasharray="5,5"/><line x1="585" y1="110" x2="585" y2="2126" stroke="#CBD5E1" stroke-width="1.35" stroke-dasharray="5,5"/><line x1="815" y1="110" x2="815" y2="2126" stroke="#CBD5E1" stroke-width="1.35" stroke-dasharray="5,5"/><line x1="1045" y1="110" x2="1045" y2="2126" stroke="#CBD5E1" stroke-width="1.35" stroke-dasharray="5,5"/><line x1="1275" y1="110" x2="1275" y2="2126" stroke="#CBD5E1" stroke-width="1.35" stroke-dasharray="5,5"/><line x1="1506" y1="110" x2="1506" y2="2126" stroke="#CBD5E1" stroke-width="1.35" stroke-dasharray="5,5"/><line x1="1736" y1="110" x2="1736" y2="2126" stroke="#CBD5E1" stroke-width="1.35" stroke-dasharray="5,5"/>
+  <rect x="349" y="152" width="10" height="1918" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="580" y="190" width="10" height="1846" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="810" y="232" width="10" height="34" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="1040" y="438" width="10" height="34" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="1270" y="546" width="10" height="34" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="1501" y="706" width="10" height="34" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="810" y="852" width="10" height="30" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="1040" y="936" width="10" height="30" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="1270" y="1030" width="10" height="30" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="1731" y="1142" width="10" height="22" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="1270" y="1456" width="10" height="30" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="1040" y="1550" width="10" height="30" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="810" y="1618" width="10" height="30" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="1731" y="1720" width="10" height="22" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="1040" y="1902" width="10" height="30" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/><rect x="810" y="1970" width="10" height="30" fill="#F1F5F9" stroke="#334155" stroke-width="1.2"/>
+  <text x="370" y="301" fill="#7F1D1D" font-size="10.8" font-weight="600" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[reservation failed (out of stock)]</text><text x="601" y="411" fill="#475569" font-size="10.8" font-weight="600" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[coupon_code provided]</text><text x="601" y="519" fill="#475569" font-size="10.8" font-weight="600" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[Member &amp; loyalty_points &gt; 0]</text><text x="601" y="627" fill="#475569" font-size="10.8" font-weight="600" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[All requested holds succeeded]</text><text x="601" y="777" fill="#475569" font-size="10.8" font-weight="600" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[COD: payment_status = SUCCEEDED (immediate finalizeOrder)]</text><text x="601" y="913" fill="#475569" font-size="10.8" font-weight="600" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[promotion_hold_id exists]</text><text x="601" y="1007" fill="#475569" font-size="10.8" font-weight="600" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[loyalty_hold_id exists]</text><text x="601" y="1260" fill="#475569" font-size="10.8" font-weight="600" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[else: STRIPE: payment_status = REQUIRES_ACTION (awaiting async webhook)]</text><text x="601" y="1404" fill="#7F1D1D" font-size="10.8" font-weight="600" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[else: Payment Intent creation failed — Saga Compensation]</text><text x="601" y="1433" fill="#7F1D1D" font-size="10.8" font-weight="600" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[loyalty_hold_id exists]</text><text x="601" y="1527" fill="#7F1D1D" font-size="10.8" font-weight="600" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[promotion_hold_id exists]</text><text x="601" y="1850" fill="#7F1D1D" font-size="10.8" font-weight="600" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[else: Promotion or Loyalty hold failed — Saga Compensation]</text><text x="601" y="1879" fill="#7F1D1D" font-size="10.8" font-weight="600" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[promotion_hold_id exists]</text>
+  <g><path d="M833,222 H1053 L1063,232 V266 H833 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.15"/><path d="M1053,222 V232 H1063" fill="none" stroke="#94A3B8" stroke-width="1.15"/><text x="842" y="240" fill="#475569" font-size="10">PostgreSQL concurrency guard:</text><text x="842" y="255" fill="#475569" font-size="10">SELECT ... FOR UPDATE SKIP LOCKED</text></g><g><path d="M601,1334 H1086 L1096,1344 V1378 H601 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.15"/><path d="M1086,1334 V1344 H1096" fill="none" stroke="#94A3B8" stroke-width="1.15"/><text x="610" y="1352" fill="#475569" font-size="10">Holds remain active (TTL 15m). Once customer completes Stripe checkout,</text><text x="610" y="1367" fill="#475569" font-size="10">Stripe webhook -&gt; Payment Service publishes «async» payment.succeeded.v1 -&gt; finalizeOrder (Steps 8a–9).</text></g><g><path d="M1451,924 H1711 L1721,934 V983 H1451 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.15"/><path d="M1711,924 V934 H1721" fill="none" stroke="#94A3B8" stroke-width="1.15"/><text x="1460" y="942" fill="#475569" font-size="10">Sequential forward-recovery commits:</text><text x="1460" y="957" fill="#475569" font-size="10">Each hold state is checkpointed in order_db;</text><text x="1460" y="972" fill="#475569" font-size="10">interrupted finalization safely resumes via retry.</text></g>
+  <g>
+    <line x1="130" y1="152" x2="347" y2="152" stroke="#1E293B" stroke-width="1.5"  marker-end="url(#uml-sync)"/>
+    <text x="238.5" y="145" text-anchor="middle" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">1. POST /api/v1/orders (Idempotency-Key)</text>
+  </g><g>
+    <line x1="360" y1="190" x2="578" y2="190" stroke="#1E293B" stroke-width="1.5"  marker-end="url(#uml-sync)"/>
+    <text x="469" y="183" text-anchor="middle" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">2. order.checkout.create.v1 (gRPC)</text>
+  </g><g>
+    <line x1="591" y1="232" x2="808" y2="232" stroke="#1E293B" stroke-width="1.5"  marker-end="url(#uml-sync)"/>
+    <text x="699.5" y="225" text-anchor="middle" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">3. inventory.reservation.create.v1</text>
+  </g><g>
+    <line x1="809" y1="266" x2="592" y2="266" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="700.5" y="259" text-anchor="middle" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">reservation_id (TTL 15m) | error</text>
+  </g><g>
+    <line x1="579" y1="326" x2="361" y2="326" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="470" y="319" text-anchor="middle" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">error (CONFLICT)</text>
+  </g><g>
+    <line x1="348" y1="360" x2="131" y2="360" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="239.5" y="353" text-anchor="middle" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">409 Conflict</text>
+  </g><g>
+    <line x1="591" y1="438" x2="1038" y2="438" stroke="#1E293B" stroke-width="1.5"  marker-end="url(#uml-sync)"/>
+    <text x="605" y="431" text-anchor="start" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">4. promotion.hold.create.v1 (coupon_code, subtotal)</text>
+  </g><g>
+    <line x1="1039" y1="472" x2="592" y2="472" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="1025" y="465" text-anchor="end" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">promotion_hold_id, discount | error</text>
+  </g><g>
+    <line x1="591" y1="546" x2="1268" y2="546" stroke="#1E293B" stroke-width="1.5"  marker-end="url(#uml-sync)"/>
+    <text x="605" y="539" text-anchor="start" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">5. customer.loyalty-hold.create.v1 (points)</text>
+  </g><g>
+    <line x1="1269" y1="580" x2="592" y2="580" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="1255" y="573" text-anchor="end" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">loyalty_hold_id, discount | error</text>
+  </g>
+  <g>
+    <path d="M591,648 H621 V674 H593" fill="none" stroke="#111827" stroke-width="1.45" marker-end="url(#uml-sync)"/>
+    <text x="631" y="665" text-anchor="start" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">6. Persist order (status = PENDING_PAYMENT) + snapshots in order_db</text>
+  </g><g>
+    <line x1="591" y1="706" x2="1499" y2="706" stroke="#1E293B" stroke-width="1.5"  marker-end="url(#uml-sync)"/>
+    <text x="605" y="699" text-anchor="start" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">7. payment.intent.create.v1 (COD | STRIPE, payable_minor)</text>
+  </g><g>
+    <line x1="1500" y1="740" x2="592" y2="740" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="1486" y="733" text-anchor="end" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">payment_intent_id, payment_status | error</text>
+  </g>
+  <g>
+    <path d="M591,798 H621 V824 H593" fill="none" stroke="#111827" stroke-width="1.45" marker-end="url(#uml-sync)"/>
+    <text x="631" y="815" text-anchor="start" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">Update order -&gt; FINALIZING (resumable saga checkpoint)</text>
+  </g><g>
+    <line x1="591" y1="852" x2="808" y2="852" stroke="#1E293B" stroke-width="1.5"  marker-end="url(#uml-sync)"/>
+    <text x="699.5" y="845" text-anchor="middle" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">8a. inventory.reservation.commit.v1</text>
+  </g><g>
+    <line x1="809" y1="882" x2="592" y2="882" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="700.5" y="875" text-anchor="middle" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">committed (checkpoint saved)</text>
+  </g><g>
+    <line x1="591" y1="936" x2="1038" y2="936" stroke="#1E293B" stroke-width="1.5"  marker-end="url(#uml-sync)"/>
+    <text x="605" y="929" text-anchor="start" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">8b. promotion.hold.commit.v1</text>
+  </g><g>
+    <line x1="1039" y1="966" x2="592" y2="966" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="1025" y="959" text-anchor="end" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">committed (checkpoint saved)</text>
+  </g><g>
+    <line x1="591" y1="1030" x2="1268" y2="1030" stroke="#1E293B" stroke-width="1.5"  marker-end="url(#uml-sync)"/>
+    <text x="605" y="1023" text-anchor="start" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">8c. customer.loyalty-hold.commit.v1</text>
+  </g><g>
+    <line x1="1269" y1="1060" x2="592" y2="1060" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="1255" y="1053" text-anchor="end" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">committed (checkpoint saved)</text>
+  </g>
+  <g>
+    <path d="M591,1094 H621 V1120 H593" fill="none" stroke="#111827" stroke-width="1.45" marker-end="url(#uml-sync)"/>
+    <text x="631" y="1111" text-anchor="start" fill="#111827" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">Update order -&gt; CONFIRMED (saga_status = COMPLETED)</text>
+  </g><g>
+    <line x1="591" y1="1146" x2="1729" y2="1146" stroke="#B45309" stroke-width="1.5"  marker-end="url(#uml-open-amber)"/>
+    <text x="605" y="1139" text-anchor="start" fill="#92400E" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">9. «async» Outbox publish: order.confirmed.v1</text>
+  </g><g>
+    <line x1="579" y1="1184" x2="361" y2="1184" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="470" y="1177" text-anchor="middle" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">order (CONFIRMED)</text>
+  </g><g>
+    <line x1="348" y1="1218" x2="131" y2="1218" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="239.5" y="1211" text-anchor="middle" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">201 Created (CONFIRMED)</text>
+  </g><g>
+    <line x1="579" y1="1286" x2="361" y2="1286" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="470" y="1279" text-anchor="middle" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">PENDING_PAYMENT, client_secret</text>
+  </g><g>
+    <line x1="348" y1="1320" x2="131" y2="1320" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="239.5" y="1313" text-anchor="middle" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">201 Created (PENDING_PAYMENT)</text>
+  </g><g>
+    <line x1="591" y1="1456" x2="1268" y2="1456" stroke="#991B1B" stroke-width="1.5"  marker-end="url(#uml-comp)"/>
+    <text x="605" y="1449" text-anchor="start" fill="#7F1D1D" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">C1. «compensation» customer.loyalty-hold.release.v1</text>
+  </g><g>
+    <line x1="1269" y1="1486" x2="592" y2="1486" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-comp)"/>
+    <text x="1255" y="1479" text-anchor="end" fill="#7F1D1D" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">released (idempotent)</text>
+  </g><g>
+    <line x1="591" y1="1550" x2="1038" y2="1550" stroke="#991B1B" stroke-width="1.5"  marker-end="url(#uml-comp)"/>
+    <text x="605" y="1543" text-anchor="start" fill="#7F1D1D" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">C2. «compensation» promotion.hold.release.v1</text>
+  </g><g>
+    <line x1="1039" y1="1580" x2="592" y2="1580" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-comp)"/>
+    <text x="1025" y="1573" text-anchor="end" fill="#7F1D1D" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">released (idempotent)</text>
+  </g><g>
+    <line x1="591" y1="1618" x2="808" y2="1618" stroke="#991B1B" stroke-width="1.5"  marker-end="url(#uml-comp)"/>
+    <text x="603" y="1611" text-anchor="start" fill="#7F1D1D" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">C3. «compensation» inventory.reservation.release.v1</text>
+  </g><g>
+    <line x1="809" y1="1648" x2="592" y2="1648" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-comp)"/>
+    <text x="700.5" y="1641" text-anchor="middle" fill="#7F1D1D" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">released</text>
+  </g>
+  <g>
+    <path d="M591,1674 H621 V1700 H593" fill="none" stroke="#7F1D1D" stroke-width="1.45" marker-end="url(#uml-comp)"/>
+    <text x="631" y="1691" text-anchor="start" fill="#7F1D1D" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">Update order -&gt; CANCELLED (saga_status = COMPENSATED)</text>
+  </g><g>
+    <line x1="591" y1="1724" x2="1729" y2="1724" stroke="#B45309" stroke-width="1.5"  marker-end="url(#uml-open-amber)"/>
+    <text x="605" y="1717" text-anchor="start" fill="#92400E" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">«async» Outbox publish: order.cancelled.v1</text>
+  </g><g>
+    <line x1="579" y1="1760" x2="361" y2="1760" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="470" y="1753" text-anchor="middle" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">error (PAYMENT_FAILED)</text>
+  </g><g>
+    <line x1="348" y1="1794" x2="131" y2="1794" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="239.5" y="1787" text-anchor="middle" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">422 / 502 Error (rolled back)</text>
+  </g><g>
+    <line x1="591" y1="1902" x2="1038" y2="1902" stroke="#991B1B" stroke-width="1.5"  marker-end="url(#uml-comp)"/>
+    <text x="605" y="1895" text-anchor="start" fill="#7F1D1D" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">«compensation» promotion.hold.release.v1</text>
+  </g><g>
+    <line x1="1039" y1="1932" x2="592" y2="1932" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-comp)"/>
+    <text x="1025" y="1925" text-anchor="end" fill="#7F1D1D" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">released (idempotent)</text>
+  </g><g>
+    <line x1="591" y1="1970" x2="808" y2="1970" stroke="#991B1B" stroke-width="1.5"  marker-end="url(#uml-comp)"/>
+    <text x="603" y="1963" text-anchor="start" fill="#7F1D1D" font-size="11" font-weight="600" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">«compensation» inventory.reservation.release.v1</text>
+  </g><g>
+    <line x1="809" y1="2000" x2="592" y2="2000" stroke="#991B1B" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-comp)"/>
+    <text x="700.5" y="1993" text-anchor="middle" fill="#7F1D1D" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">released</text>
+  </g><g>
+    <line x1="579" y1="2036" x2="361" y2="2036" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="470" y="2029" text-anchor="middle" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">error (HOLD_FAILED)</text>
+  </g><g>
+    <line x1="348" y1="2070" x2="131" y2="2070" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uml-open-sub)"/>
+    <text x="239.5" y="2063" text-anchor="middle" fill="#475569" font-size="11" font-weight="500" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">422 Unprocessable Entity</text>
+  </g>
+  
+  <g>
+    <circle cx="124" cy="67" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="124" y1="74.5" x2="124" y2="90" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="113" y1="80" x2="135" y2="80" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="124" y1="90" x2="115" y2="101" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="124" y1="90" x2="133" y2="101" stroke="#1E293B" stroke-width="1.6"/>
+    <text x="124" y="110" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Customer</text>
+    <text x="124" y="123" text-anchor="middle" fill="#64748B" font-size="10">Guest / Member</text>
+  </g>
+  <g>
+    <circle cx="124" cy="2135" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="124" y1="2142.5" x2="124" y2="2158" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="113" y1="2148" x2="135" y2="2148" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="124" y1="2158" x2="115" y2="2169" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="124" y1="2158" x2="133" y2="2169" stroke="#1E293B" stroke-width="1.6"/>
+    <text x="124" y="2178" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Customer</text>
+    <text x="124" y="2191" text-anchor="middle" fill="#64748B" font-size="10">Guest / Member</text>
+  </g>
+  <g>
+    <rect x="274" y="58" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="354" y="80" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Storefront BFF</text>
+    <text x="354" y="97" text-anchor="middle" fill="#64748B" font-size="10.2">:4301 (via Kong :4300)</text>
+  </g>
+  <g>
+    <rect x="274" y="2126" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="354" y="2148" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Storefront BFF</text>
+    <text x="354" y="2165" text-anchor="middle" fill="#64748B" font-size="10.2">:4301 (via Kong :4300)</text>
+  </g>
+  <g>
+    <rect x="505" y="58" width="160" height="52" rx="4" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.5"/>
+    <text x="585" y="80" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Order Service</text>
+    <text x="585" y="97" text-anchor="middle" fill="#CBD5E1" font-size="10.2">Saga Orchestrator</text>
+  </g>
+  <g>
+    <rect x="505" y="2126" width="160" height="52" rx="4" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.5"/>
+    <text x="585" y="2148" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Order Service</text>
+    <text x="585" y="2165" text-anchor="middle" fill="#CBD5E1" font-size="10.2">Saga Orchestrator</text>
+  </g>
+  <g>
+    <rect x="735" y="58" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="815" y="80" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Inventory Service</text>
+    <text x="815" y="97" text-anchor="middle" fill="#64748B" font-size="10.2">Stock Holds</text>
+  </g>
+  <g>
+    <rect x="735" y="2126" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="815" y="2148" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Inventory Service</text>
+    <text x="815" y="2165" text-anchor="middle" fill="#64748B" font-size="10.2">Stock Holds</text>
+  </g>
+  <g>
+    <rect x="965" y="58" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="1045" y="80" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Promotion Service</text>
+    <text x="1045" y="97" text-anchor="middle" fill="#64748B" font-size="10.2">Coupon Holds</text>
+  </g>
+  <g>
+    <rect x="965" y="2126" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="1045" y="2148" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Promotion Service</text>
+    <text x="1045" y="2165" text-anchor="middle" fill="#64748B" font-size="10.2">Coupon Holds</text>
+  </g>
+  <g>
+    <rect x="1195" y="58" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="1275" y="80" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Customer Service</text>
+    <text x="1275" y="97" text-anchor="middle" fill="#64748B" font-size="10.2">Loyalty Holds</text>
+  </g>
+  <g>
+    <rect x="1195" y="2126" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="1275" y="2148" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Customer Service</text>
+    <text x="1275" y="2165" text-anchor="middle" fill="#64748B" font-size="10.2">Loyalty Holds</text>
+  </g>
+  <g>
+    <rect x="1426" y="58" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="1506" y="80" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Payment Service</text>
+    <text x="1506" y="97" text-anchor="middle" fill="#64748B" font-size="10.2">COD / Stripe</text>
+  </g>
+  <g>
+    <rect x="1426" y="2126" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="1506" y="2148" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">Payment Service</text>
+    <text x="1506" y="2165" text-anchor="middle" fill="#64748B" font-size="10.2">COD / Stripe</text>
+  </g>
+  <g>
+    <rect x="1656" y="58" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="1736" y="80" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">RabbitMQ</text>
+    <text x="1736" y="97" text-anchor="middle" fill="#64748B" font-size="10.2">Event Broker</text>
+  </g>
+  <g>
+    <rect x="1656" y="2126" width="160" height="52" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="1736" y="2148" text-anchor="middle" fill="#111827" font-size="12" font-weight="700">RabbitMQ</text>
+    <text x="1736" y="2165" text-anchor="middle" fill="#64748B" font-size="10.2">Event Broker</text>
+  </g>
+</svg>

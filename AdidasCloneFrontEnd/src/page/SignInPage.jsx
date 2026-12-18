@@ -2,32 +2,88 @@ import React, { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { login, socialLogin } from "../api/authApi";
 import { Button, message } from "antd";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { path } from "../common/path/path";
 import { setStorage } from "../utils/storages/setStorage";
 import { signInWithPopup } from "firebase/auth";
 import { auth, googleProvider, facebookProvider } from "../firebase/config";
-import { Link } from "lucide-react";
 import useUserStore from "../store/userStore";
+import { useCartStore } from "../store/cartStore";
+import api from "../api/client";
+import { getFriendlyErrorMessage } from "../utils/friendlyError";
 
 export default function SignInPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [socialLoading, setSocialLoading] = useState(false);
+  const [pendingSocialProvider, setPendingSocialProvider] = useState(null);
   const [messageApi, contextHolder] = message.useMessage();
   const navigate = useNavigate();
+  const location = useLocation();
+  const redirectTo = location.state?.from || path.homePage;
+
+  const handlePostLogin = async (rawToken, rawRefreshToken, authProvider = null) => {
+    if (!rawToken) {
+      console.warn("No token received in handlePostLogin");
+      return;
+    }
+    const cleanToken =
+      typeof rawToken === "string"
+        ? rawToken.replace(/^["']|["']$/g, "").trim()
+        : rawToken;
+
+    setStorage("access_token", cleanToken);
+    if (rawRefreshToken && typeof rawRefreshToken === "string") {
+      setStorage("refresh_token", rawRefreshToken.replace(/^["']|["']$/g, "").trim());
+    }
+    if (authProvider) {
+      localStorage.setItem("auth_provider", authProvider);
+    } else {
+      localStorage.removeItem("auth_provider");
+    }
+    window.dispatchEvent(new Event("auth-change"));
+
+    const guestSessionId = localStorage.getItem("guest_session_id");
+    if (guestSessionId) {
+      try {
+        await api.post("/cart/merge", { guest_session_id: guestSessionId });
+      } catch (err) {
+        console.warn("Cart merge skipped or failed", err);
+      }
+    }
+    await useUserStore.getState().fetchUser();
+    if (useCartStore.getState().fetchCart) {
+      await useCartStore.getState().fetchCart();
+    }
+    window.dispatchEvent(new Event("auth-change"));
+  };
 
   // === LOGIN TRUYỀN THỐNG ===
   const loginMutation = useMutation({
     mutationFn: login,
     onSuccess: async (res) => {
-      // console.log("res data nè", res.data);
-      setStorage("access_token", res.data.token);
-      await useUserStore.getState().fetchUser();
+      const token =
+        res.access_token ||
+        res.token ||
+        res.data?.access_token ||
+        res.data?.token ||
+        res.data?.data?.token ||
+        res.data?.data?.access_token;
+      const refreshToken =
+        res.refresh_token ||
+        res.data?.refresh_token ||
+        res.data?.data?.refresh_token;
+      await handlePostLogin(token, refreshToken);
       messageApi.success("Đăng nhập thành công!");
-      setTimeout(() => navigate(path.homePage), 1000);
+      setTimeout(() => navigate(redirectTo, { replace: true }), 800);
     },
     onError: (error) => {
-      messageApi.error(error.response?.data?.message || "Đăng nhập thất bại!");
+      messageApi.error(
+        getFriendlyErrorMessage(
+          error,
+          "Email hoặc mật khẩu chưa chính xác. Vui lòng kiểm tra lại."
+        )
+      );
     },
   });
 
@@ -45,30 +101,56 @@ export default function SignInPage() {
   const socialMutation = useMutation({
     mutationFn: socialLogin,
     onSuccess: async (res) => {
-      setStorage("access_token", res.data.data.token);
-      await useUserStore.getState().fetchUser();
-
+      setSocialLoading(false);
+      const token =
+        res.access_token ||
+        res.token ||
+        res.data?.access_token ||
+        res.data?.token ||
+        res.data?.data?.token ||
+        res.data?.data?.access_token;
+      const refreshToken =
+        res.refresh_token ||
+        res.data?.refresh_token ||
+        res.data?.data?.refresh_token;
+      const resolvedProvider =
+        res.account?.social_provider ||
+        res.data?.account?.social_provider ||
+        pendingSocialProvider ||
+        "google";
+      await handlePostLogin(token, refreshToken, resolvedProvider);
+      setPendingSocialProvider(null);
       messageApi.success("Đăng nhập thành công!");
-      setTimeout(() => navigate(-1), 1000);
+      setTimeout(() => navigate(redirectTo, { replace: true }), 800);
     },
     onError: (err) => {
+      setSocialLoading(false);
+      setPendingSocialProvider(null);
       console.error("Social login error:", err);
-      messageApi.error("Không thể đăng nhập bằng mạng xã hội!");
+      messageApi.error(
+        getFriendlyErrorMessage(
+          err,
+          "Không thể đăng nhập bằng mạng xã hội. Vui lòng thử lại."
+        )
+      );
     },
   });
 
   const handleSocialLogin = async (providerName) => {
     try {
+      setSocialLoading(true);
+      setPendingSocialProvider(providerName);
       const provider =
         providerName === "google" ? googleProvider : facebookProvider;
 
       const result = await signInWithPopup(auth, provider);
       const idToken = await result.user.getIdToken();
-      await useUserStore.getState().fetchUser();
 
       // 👉 Gửi token Firebase lên backend
       socialMutation.mutate({ idToken });
     } catch (error) {
+      setSocialLoading(false);
+      setPendingSocialProvider(null);
       console.error(`${providerName} login failed:`, error);
       if (error.code === "auth/popup-closed-by-user")
         return messageApi.warning("Cửa sổ đăng nhập đã bị đóng");
@@ -154,6 +236,8 @@ export default function SignInPage() {
         <div className="space-y-3">
           <Button
             onClick={() => handleSocialLogin("google")}
+            loading={socialLoading}
+            disabled={loginMutation.isPending || socialLoading}
             block
             className="!px-6 !py-5 flex items-center justify-center gap-3 border-2 border-gray-300 rounded-full hover:border-black transition"
           >
@@ -167,6 +251,8 @@ export default function SignInPage() {
 
           <Button
             onClick={() => handleSocialLogin("facebook")}
+            loading={socialLoading}
+            disabled={loginMutation.isPending || socialLoading}
             block
             className="!px-6 !py-5 flex items-center justify-center gap-3 border-2 border-gray-300 rounded-full hover:border-black transition"
           >
@@ -180,36 +266,38 @@ export default function SignInPage() {
         </div>
       </div>
       <div className="mt-8 text-center space-y-3">
-        <p className="text-sm text-gray-600">
+        <div className="text-sm text-gray-600">
           Not a Member?{" "}
-          <div
+          <button
+            type="button"
             onClick={() => {
               navigate(path.signUpPage);
             }}
-            href="#"
+            className="text-black underline font-medium hover:no-underline cursor-pointer bg-transparent border-0 p-0"
           >
-            <p className="text-black underline font-medium hover:no-underline">
-              Join Us
-            </p>
-          </div>
-        </p>
+            Join Us
+          </button>
+        </div>
         <div className="flex items-center justify-center gap-4 text-sm">
-          <div
+          <button
+            type="button"
             onClick={() => {
               navigate(path.forgotpass);
             }}
-            href="#"
-            className="text-gray-600 hover:text-black underline"
+            className="text-gray-600 hover:text-black underline cursor-pointer bg-transparent border-0 p-0"
           >
             Forgot Password?
-          </div>
+          </button>
           <span className="text-gray-300">|</span>
-          <a href="#" className="text-gray-600 hover:text-black underline">
-            Help
-          </a>
+          <button
+            type="button"
+            onClick={() => navigate(path.ordertracking)}
+            className="text-gray-600 hover:text-black underline cursor-pointer bg-transparent border-0 p-0"
+          >
+            Track Order
+          </button>
         </div>
       </div>
-      ;
     </div>
   );
 }

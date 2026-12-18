@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Dropdown, Avatar, message } from "antd";
 import {
   UserOutlined,
@@ -12,25 +12,53 @@ import { path } from "../../common/path/path";
 import { getStorage } from "../../utils/storages/getStorage";
 import { removeStorage } from "../../utils/storages/removeStorage";
 import { useCartStore } from "../../store/cartStore";
+import useUserStore from "../../store/userStore";
 
 const TopHeader = () => {
   const navigate = useNavigate();
-  const [token, setToken] = useState(null);
+  const location = useLocation();
+  const [token, setToken] = useState(() => getStorage("access_token"));
   const { clearCart } = useCartStore();
+  const { user, fetchUser, clearUser } = useUserStore();
 
+  const syncAuthState = () => {
+    const currentToken = getStorage("access_token");
+    setToken(currentToken);
+    if (currentToken && !user) {
+      fetchUser();
+    }
+  };
+
+  // Re-sync on route change
   useEffect(() => {
-    setToken(getStorage("access_token"));
-  }, []);
+    syncAuthState();
+  }, [location.pathname]);
+
+  // Re-sync on auth change events or user changes
+  useEffect(() => {
+    const handleAuthChange = () => {
+      syncAuthState();
+    };
+    window.addEventListener("auth-change", handleAuthChange);
+    window.addEventListener("storage", handleAuthChange);
+    return () => {
+      window.removeEventListener("auth-change", handleAuthChange);
+      window.removeEventListener("storage", handleAuthChange);
+    };
+  }, [user]);
 
   const handleLogout = () => {
     removeStorage("access_token");
-    removeStorage("cart_storage");
+    removeStorage("refresh_token");
+    removeStorage("auth_provider");
+    removeStorage("cart-storage");
     removeStorage("user-store");
     clearCart();
-    message.success("Logged out successfully!");
+    clearUser();
     setToken(null);
+    window.dispatchEvent(new Event("auth-change"));
+    message.success("Logged out successfully!");
     navigate(path.homePage);
-    window.location.reload();
   };
 
   const menuItems = [
@@ -81,18 +109,18 @@ const TopHeader = () => {
   ];
 
   return (
-    <div className="w-full bg-[#F5F5F5] px-4 md:px-12 py-2">
-      <div className="max-w-[1920px] mx-auto flex justify-between items-center">
+    <div className="w-full bg-[#F5F5F5] px-[24px] md:px-[48px] h-[36px] relative z-50">
+      <div className="max-w-[1920px] mx-auto h-full flex justify-between items-center">
         {/* LEFT —— Logo */}
-        <div className="flex items-center h-[36px]">
-          <a href="#">
+        <div className="flex items-center h-full">
+          <a href="#" className="flex items-center">
             <svg
               aria-hidden="true"
               focusable="false"
               viewBox="0 0 24 24"
               role="img"
-              width="44px"
-              height="44px"
+              width="24px"
+              height="24px"
               fill="none"
             >
               <path
@@ -106,35 +134,46 @@ const TopHeader = () => {
         </div>
 
         {/* RIGHT —— Links + Account */}
-        <ul className="flex items-center gap-4 text-[#111] font-[HerticalMedium]">
+        <ul className="m-0 p-0 list-none h-full flex items-center gap-3 text-[#111111] font-[HerticalMedium]">
           {/* FIND A STORE — HIDE ON MOBILE */}
-          <li className="hidden md:flex items-center gap-2">
-            <a href="#" className="text-[12px] hover:text-black">
+          <li className="hidden md:flex items-center gap-3">
+            <a href="#" className="text-[12px] leading-none hover:opacity-70 transition-opacity">
               Find a Store
             </a>
-            <div className="h-[12px] border-r mx-2"></div>
+            <div className="h-[12px] border-r border-[#111111]"></div>
+          </li>
+
+          {/* GUEST: TRACK ORDER | MEMBER: ORDER HISTORY */}
+          <li className="flex items-center gap-3">
+            <Link
+              to={token ? path.orderhistory : path.ordertracking}
+              className="text-[12px] leading-none hover:opacity-70 transition-opacity"
+            >
+              {token ? "Order History" : "Track Order"}
+            </Link>
+            <div className="h-[12px] border-r border-[#111111]"></div>
           </li>
 
           {/* HELP — HIDE ON MOBILE */}
-          <li className="hidden md:flex items-center gap-2">
-            <a href="#" className="text-[12px] hover:text-black">
+          <li className="hidden md:flex items-center gap-3">
+            <a href="#" className="text-[12px] leading-none hover:opacity-70 transition-opacity">
               Help
             </a>
-            <div className="h-[12px] border-r mx-2"></div>
+            <div className="h-[12px] border-r border-[#111111]"></div>
           </li>
 
           {/* ALWAYS SHOW: Join Us / Sign In OR Account */}
           <li className="flex items-center">
             {!token ? (
               <div className="flex items-center gap-3">
-                <Link to={path.signUpPage}>
-                  <p className="text-[12px] hover:underline">Join Us</p>
+                <Link to={path.signUpPage} className="flex items-center">
+                  <p className="m-0 text-[12px] leading-none hover:opacity-70 transition-opacity">Join Us</p>
                 </Link>
 
-                <div className="h-[12px] border-r"></div>
+                <div className="h-[12px] border-r border-[#111111]"></div>
 
-                <Link to={path.signInPage}>
-                  <p className="text-[12px] hover:underline">Sign In</p>
+                <Link to={path.signInPage} className="flex items-center">
+                  <p className="m-0 text-[12px] leading-none hover:opacity-70 transition-opacity">Sign In</p>
                 </Link>
               </div>
             ) : (
@@ -143,9 +182,16 @@ const TopHeader = () => {
                 placement="bottomRight"
                 trigger={["click"]}
               >
-                <div className="cursor-pointer flex items-center gap-2">
-                  <Avatar size="small" icon={<UserOutlined />} />
-                  <p className="text-[12px] font-medium">Account</p>
+                <div className="cursor-pointer flex items-center gap-2 hover:opacity-70 transition-opacity">
+                  <p className="m-0 text-[12px] leading-none font-medium text-[#111111]">
+                    Hi, {user?.name ? user.name.split(" ")[0] : "Member"}
+                  </p>
+                  <Avatar
+                    size={22}
+                    src={user?.avatar_url || undefined}
+                    icon={!user?.avatar_url ? <UserOutlined /> : undefined}
+                    className="!bg-[#111111] !text-white flex items-center justify-center text-[10px]"
+                  />
                 </div>
               </Dropdown>
             )}

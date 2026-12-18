@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+package adidas.catalog.v1;
+
+service CatalogGrpcService {
+  rpc GetProduct (ProductGetRequest) returns (CatalogResponse);
+  rpc ListProducts (ProductListRequest) returns (CatalogResponse);
+  rpc SearchProducts (ProductSearchRequest) returns (CatalogResponse);
+  rpc GetCategories (EmptyRequest) returns (CatalogResponse);
+  rpc GetReviews (ReviewsGetRequest) returns (CatalogResponse);
+  rpc GetCheckoutItems (CheckoutItemsRequest) returns (CatalogResponse);
+  rpc CreateReview (ReviewCreateRequest) returns (CatalogResponse);
+}
+
+message EmptyRequest {}
+
+message ProductGetRequest {
+  int32 id = 1;
+}
+
+message ProductListRequest {
+  optional int32 category_id = 1;
+  optional int32 page = 2;
+  optional int32 limit = 3;
+  optional string sort = 4;
+  optional string gender = 5;
+  optional string brand = 6;
+}
+
+message ProductSearchRequest {
+  string q = 1;
+  optional int32 page = 2;
+  optional int32 limit = 3;
+  optional int32 category_id = 4;
+  optional string brand = 5;
+  optional string gender = 6;
+  optional string price_min = 7;
+  optional string price_max = 8;
+  optional string size = 9;
+  optional string color = 10;
+  optional string in_stock = 11;
+}
+
+message ReviewsGetRequest {
+  optional int32 product_id = 1;
+  optional int32 page = 2;
+  optional int32 limit = 3;
+  optional bool include_hidden = 4;
+  optional string status = 5;
+}
+
+message CheckoutItem {
+  int32 variant_id = 1;
+  int32 quantity = 2;
+}
+
+message CheckoutItemsRequest {
+  repeated CheckoutItem items = 1;
+}
+
+message ReviewCreateRequest {
+  int32 product_id = 1;
+  int32 user_id = 2;
+  int32 rating = 3;
+  string comment = 4;
+  bool verified_purchase = 5;
+}
+
+message CatalogResponse {
+  bool ok = 1;
+  string data_json = 2;
+  optional string error_code = 3;
+  optional string error_message = 4;
+}

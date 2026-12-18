@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+package adidas.payment.v1;
+
+service PaymentGrpcService {
+  rpc CreateIntent (PaymentIntentCreateRequest) returns (PaymentResponse);
+  rpc GetIntent (PaymentIntentGetRequest) returns (PaymentResponse);
+  rpc CancelOrStatus (PaymentCancelOrStatusRequest) returns (PaymentResponse);
+  rpc CreateRefund (PaymentRefundCreateRequest) returns (PaymentResponse);
+  rpc AcceptWebhook (PaymentWebhookRequest) returns (PaymentResponse);
+}
+
+message MessageActor {
+  string kind = 1;
+  optional string subject_id = 2;
+}
+
+message PaymentResponse {
+  bool ok = 1;
+  string data_json = 2;
+  optional string error_code = 3;
+  optional string error_message = 4;
+}
+
+message PaymentIntentCreateRequest {
+  int32 order_id = 1;
+  string checkout_ref = 2;
+  optional int32 customer_id = 3;
+  int64 amount_minor = 4;
+  string currency = 5;
+  string payment_method = 6;
+  string idempotency_key = 7;
+  MessageActor actor = 8;
+  optional string internal_token = 9;
+}
+
+message PaymentIntentGetRequest {
+  optional int32 order_id = 1;
+  optional string provider_intent_id = 2;
+  MessageActor actor = 3;
+  optional string internal_token = 4;
+}
+
+message PaymentCancelOrStatusRequest {
+  optional int32 order_id = 1;
+  optional string idempotency_key = 2;
+  optional string action = 3;
+  MessageActor actor = 4;
+  optional string internal_token = 5;
+}
+
+message PaymentRefundCreateRequest {
+  int32 order_id = 1;
+  optional int64 amount_minor = 2;
+  string reason = 3;
+  string idempotency_key = 4;
+  MessageActor actor = 5;
+  optional string internal_token = 6;
+}
+
+message PaymentWebhookRequest {
+  string raw_body = 1;
+  string signature = 2;
+  MessageActor actor = 3;
+  optional string internal_token = 4;
+}

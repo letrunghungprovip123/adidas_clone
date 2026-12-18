@@ -1,5 +1,6 @@
 // src/pages/SignUpPage.jsx
 import React, { useState } from "react";
+import { getFriendlyErrorMessage } from "../utils/friendlyError";
 import {
   Form,
   Input,
@@ -28,9 +29,9 @@ export default function SignUpPage() {
   const [messageApi, contextHolder] = message.useMessage();
   const navigate = useNavigate();
 
-  // === VALIDATION RULES ===
+  // === VALIDATION RULES (Synced with Backend RegisterIdentityDto @MinLength(12)) ===
   const password = Form.useWatch("password", form) || "";
-  const hasMinLength = password.length >= 8;
+  const hasMinLength = password.length >= 12;
   const hasUpperLower = /[a-z]/.test(password) && /[A-Z]/.test(password);
   const hasNumber = /\d/.test(password);
   const isPasswordValid = hasMinLength && hasUpperLower && hasNumber;
@@ -52,7 +53,7 @@ export default function SignUpPage() {
         navigate(path.signInPage);
       }, 1000);
     } catch (err) {
-      const msg = err.response?.data?.message || "Đăng ký thất bại";
+      const msg = getFriendlyErrorMessage(err, "Đăng ký tài khoản thất bại. Vui lòng thử lại.");
       messageApi.error(msg);
     } finally {
       setLoading(false);
@@ -145,7 +146,7 @@ export default function SignUpPage() {
                       hasMinLength ? "text-green-600" : "text-gray-500"
                     }
                   >
-                    Minimum of 8 characters
+                    Minimum of 12 characters
                   </span>
                 </div>
                 <div className="flex items-center gap-2">

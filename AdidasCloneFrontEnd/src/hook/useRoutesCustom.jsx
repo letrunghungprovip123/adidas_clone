@@ -69,13 +69,10 @@ const useRoutesCustom = () => {
           ),
         },
         { path: path.ordersuccess, element: <OrderSuccessPage /> },
+        { path: path.ordertracking, element: <OrderTrackingPage /> },
         {
           path: `${path.ordertracking}/:id`,
-          element: (
-            <AuthGuardRoute>
-              <OrderTrackingPage />
-            </AuthGuardRoute>
-          ),
+          element: <OrderTrackingPage />,
         },
         {
           path: path.orderhistory,

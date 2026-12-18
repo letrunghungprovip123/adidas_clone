@@ -1,0 +1,55 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: 'kong-edge-gateway'
+    metrics_path: '/metrics'
+    scrape_interval: 5s
+    scrape_timeout: 4s
+    static_configs:
+      - targets:
+          - 'edge-gateway:8100'
+        labels:
+          app: 'kong-edge-gateway'
+          cluster: 'local-dev'
+
+  - job_name: 'storefront-bff'
+    metrics_path: '/metrics'
+    scrape_interval: 5s
+    scrape_timeout: 4s
+    static_configs:
+      - targets:
+          - 'storefront-bff:4301'
+          - 'host.docker.internal:4301'
+        labels:
+          app: 'storefront-bff'
+          cluster: 'local-dev'
+
+  - job_name: 'admin-bff'
+    metrics_path: '/metrics'
+    scrape_interval: 5s
+    scrape_timeout: 4s
+    static_configs:
+      - targets:
+          - 'admin-bff:4302'
+          - 'host.docker.internal:4302'
+        labels:
+          app: 'admin-bff'
+          cluster: 'local-dev'
+
+  - job_name: 'ai-assistant-service'
+    metrics_path: '/metrics'
+    scrape_interval: 5s
+    scrape_timeout: 4s
+    static_configs:
+      - targets:
+          - 'ai-assistant-service:4109'
+          - 'host.docker.internal:4109'
+        labels:
+          app: 'ai-assistant-service'
+          cluster: 'local-dev'
+
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']

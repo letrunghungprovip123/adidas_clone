@@ -1,0 +1,251 @@
+syntax = "proto3";
+
+package adidas.customer.v1;
+
+service CustomerGrpcService {
+  // Cart
+  rpc GetCart (CartGetRequest) returns (CustomerResponse);
+  rpc AddCartItem (CartItemAddRequest) returns (CustomerResponse);
+  rpc UpdateCartItem (CartItemUpdateRequest) returns (CustomerResponse);
+  rpc RemoveCartItem (CartItemRemoveRequest) returns (CustomerResponse);
+  rpc MergeCart (CartMergeRequest) returns (CustomerResponse);
+  rpc ClearCart (CartClearRequest) returns (CustomerResponse);
+
+  // Profile
+  rpc GetProfile (ProfileGetRequest) returns (CustomerResponse);
+  rpc UpdateProfile (ProfileUpdateRequest) returns (CustomerResponse);
+  rpc EnsureProfile (ProfileEnsureRequest) returns (CustomerResponse);
+  rpc ListProfiles (ProfileListRequest) returns (CustomerResponse);
+
+  // Addresses
+  rpc ListAddresses (AddressListRequest) returns (CustomerResponse);
+  rpc CreateAddress (AddressCreateRequest) returns (CustomerResponse);
+  rpc UpdateAddress (AddressUpdateRequest) returns (CustomerResponse);
+  rpc SetDefaultAddress (AddressDefaultRequest) returns (CustomerResponse);
+  rpc DeleteAddress (AddressDeleteRequest) returns (CustomerResponse);
+  rpc GetShippingAddress (ShippingAddressRequest) returns (CustomerResponse);
+
+  // Wishlist
+  rpc GetWishlist (WishlistGetRequest) returns (CustomerResponse);
+  rpc AddWishlist (WishlistAddRequest) returns (CustomerResponse);
+  rpc RemoveWishlist (WishlistRemoveRequest) returns (CustomerResponse);
+
+  // Loyalty
+  rpc GetLoyaltyBalance (LoyaltyBalanceRequest) returns (CustomerResponse);
+  rpc GetLoyaltyLedger (LoyaltyLedgerRequest) returns (CustomerResponse);
+  rpc CreateLoyaltyHold (LoyaltyHoldCreateRequest) returns (CustomerResponse);
+  rpc CommitLoyaltyHold (LoyaltyHoldActionRequest) returns (CustomerResponse);
+  rpc ReleaseLoyaltyHold (LoyaltyHoldActionRequest) returns (CustomerResponse);
+  rpc GetLoyaltyHoldStatus (LoyaltyHoldActionRequest) returns (CustomerResponse);
+  rpc AdjustLoyalty (LoyaltyAdjustRequest) returns (CustomerResponse);
+}
+
+message MessageActor {
+  string kind = 1;
+  optional string subject_id = 2;
+}
+
+message CustomerResponse {
+  bool ok = 1;
+  string data_json = 2;
+  optional string error_code = 3;
+  optional string error_message = 4;
+}
+
+// Cart messages
+message CartGetRequest {
+  optional int32 customer_id = 1;
+  optional string session_id = 2;
+  MessageActor actor = 3;
+  optional string internal_token = 4;
+}
+
+message CartItemAddRequest {
+  optional int32 customer_id = 1;
+  optional string session_id = 2;
+  int32 variant_id = 3;
+  int32 quantity = 4;
+  optional string idempotency_key = 5;
+  MessageActor actor = 6;
+  optional string internal_token = 7;
+}
+
+message CartItemUpdateRequest {
+  optional int32 customer_id = 1;
+  optional string session_id = 2;
+  int32 variant_id = 3;
+  int32 quantity = 4;
+  MessageActor actor = 5;
+  optional string internal_token = 6;
+}
+
+message CartItemRemoveRequest {
+  optional int32 customer_id = 1;
+  optional string session_id = 2;
+  int32 variant_id = 3;
+  MessageActor actor = 4;
+  optional string internal_token = 5;
+}
+
+message CartMergeItem {
+  int32 variant_id = 1;
+  int32 quantity = 2;
+}
+
+message CartMergeRequest {
+  int32 customer_id = 1;
+  repeated CartMergeItem items = 2;
+  MessageActor actor = 3;
+  optional string internal_token = 4;
+}
+
+message CartClearRequest {
+  int32 customer_id = 1;
+  MessageActor actor = 2;
+  optional string internal_token = 3;
+}
+
+// Profile messages
+message ProfileGetRequest {
+  int32 customer_id = 1;
+  MessageActor actor = 2;
+  optional string internal_token = 3;
+}
+
+message ProfileUpdateRequest {
+  int32 customer_id = 1;
+  string data_json = 2;
+  int32 expected_version = 3;
+  string idempotency_key = 4;
+  MessageActor actor = 5;
+  optional string internal_token = 6;
+}
+
+message ProfileEnsureRequest {
+  int32 customer_id = 1;
+  string idempotency_key = 2;
+  MessageActor actor = 3;
+  optional string internal_token = 4;
+}
+
+message ProfileListRequest {
+  int32 page = 1;
+  int32 limit = 2;
+  MessageActor actor = 3;
+  optional string internal_token = 4;
+}
+
+// Address messages
+message AddressListRequest {
+  int32 customer_id = 1;
+  MessageActor actor = 2;
+  optional string internal_token = 3;
+}
+
+message AddressCreateRequest {
+  int32 customer_id = 1;
+  string data_json = 2;
+  string idempotency_key = 3;
+  MessageActor actor = 4;
+  optional string internal_token = 5;
+}
+
+message AddressUpdateRequest {
+  int32 customer_id = 1;
+  int32 address_id = 2;
+  string data_json = 3;
+  int32 expected_version = 4;
+  string idempotency_key = 5;
+  MessageActor actor = 6;
+  optional string internal_token = 7;
+}
+
+message AddressDefaultRequest {
+  int32 customer_id = 1;
+  int32 address_id = 2;
+  string idempotency_key = 3;
+  MessageActor actor = 4;
+  optional string internal_token = 5;
+}
+
+message AddressDeleteRequest {
+  int32 customer_id = 1;
+  int32 address_id = 2;
+  string idempotency_key = 3;
+  MessageActor actor = 4;
+  optional string internal_token = 5;
+}
+
+message ShippingAddressRequest {
+  int32 customer_id = 1;
+  int32 address_id = 2;
+  MessageActor actor = 3;
+  optional string internal_token = 4;
+}
+
+// Wishlist messages
+message WishlistGetRequest {
+  int32 customer_id = 1;
+  optional int32 page = 2;
+  optional int32 limit = 3;
+  MessageActor actor = 4;
+  optional string internal_token = 5;
+}
+
+message WishlistAddRequest {
+  int32 customer_id = 1;
+  int32 product_id = 2;
+  string idempotency_key = 3;
+  MessageActor actor = 4;
+  optional string internal_token = 5;
+}
+
+message WishlistRemoveRequest {
+  int32 customer_id = 1;
+  int32 product_id = 2;
+  string idempotency_key = 3;
+  MessageActor actor = 4;
+  optional string internal_token = 5;
+}
+
+// Loyalty messages
+message LoyaltyBalanceRequest {
+  int32 customer_id = 1;
+  MessageActor actor = 2;
+  optional string internal_token = 3;
+}
+
+message LoyaltyLedgerRequest {
+  int32 customer_id = 1;
+  optional int32 page = 2;
+  optional int32 limit = 3;
+  MessageActor actor = 4;
+  optional string internal_token = 5;
+}
+
+message LoyaltyHoldCreateRequest {
+  int32 customer_id = 1;
+  int32 points = 2;
+  string checkout_ref = 3;
+  string idempotency_key = 4;
+  optional int32 ttl_seconds = 5;
+  MessageActor actor = 6;
+  optional string internal_token = 7;
+}
+
+message LoyaltyHoldActionRequest {
+  string hold_id = 1;
+  MessageActor actor = 2;
+  optional string internal_token = 3;
+}
+
+message LoyaltyAdjustRequest {
+  int32 customer_id = 1;
+  int32 delta_points = 2;
+  string source_type = 3;
+  string source_ref = 4;
+  string idempotency_key = 5;
+  string reason = 6;
+  MessageActor actor = 7;
+  optional string internal_token = 8;
+}

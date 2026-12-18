@@ -7,9 +7,7 @@ const Header = () => {
   return (
     <>
       <TopHeader />
-      <div>
-        <MiddleHeader />
-      </div>
+      <MiddleHeader />
       <BottomHeader />
     </>
   );

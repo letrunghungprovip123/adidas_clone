@@ -1,0 +1,352 @@
+_format_version: "3.0"
+_transform: true
+
+plugins:
+  - name: cors
+    config:
+      origins:
+        - "http://localhost:3001"
+        - "http://localhost:3002"
+        - "http://localhost:5173"
+      methods:
+        - GET
+        - POST
+        - PUT
+        - PATCH
+        - DELETE
+        - OPTIONS
+      headers:
+        - Accept
+        - Authorization
+        - Content-Type
+        - Idempotency-Key
+        - X-Session-Id
+        - X-Correlation-Id
+        - traceparent
+        - Stripe-Signature
+        - token
+        - x-token
+        - Cache-Control
+      exposed_headers:
+        - X-Correlation-Id
+        - X-Trace-Id
+        - X-Span-Id
+        - traceparent
+        - X-Cache
+        - X-RateLimit-Limit
+        - X-RateLimit-Remaining
+        - X-RateLimit-Reset
+        - Retry-After
+      credentials: true
+      max_age: 3600
+
+  - name: correlation-id
+    config:
+      header_name: X-Correlation-Id
+      generator: uuid
+      echo_downstream: true
+
+  - name: prometheus
+    config:
+      per_consumer: false
+      status_code_metrics: true
+      latency_metrics: true
+      bandwidth_metrics: true
+      upstream_health_metrics: true
+
+  - name: request-transformer
+    config:
+      remove:
+        headers:
+          - X-Internal-Actor
+          - X-Edge-Gateway
+      add:
+        headers:
+          - "X-Edge-Gateway:kong-v2"
+
+services:
+  - name: ai-assistant-service
+    url: http://ai-assistant-service:4109
+    read_timeout: 30000
+    write_timeout: 30000
+    connect_timeout: 5000
+    routes:
+      - name: ai-chat
+        paths:
+          - "/api/v1/ai"
+          - "/ai"
+        methods:
+          - POST
+          - OPTIONS
+        strip_path: false
+        plugins:
+          - name: rate-limiting
+            config:
+              minute: 25
+              policy: redis
+              redis:
+                host: redis
+                port: 6379
+              fault_tolerant: true
+          - name: request-size-limiting
+            config:
+              allowed_payload_size: 3
+
+      - name: ai-docs
+        paths:
+          - "/ai/api/docs"
+          - "/ai/api/docs-json"
+        methods:
+          - GET
+        strip_path: false
+
+  - name: admin-bff
+    url: http://admin-bff:4302
+    read_timeout: 20000
+    routes:
+      - name: admin-canonical
+        paths:
+          - "/api/v1/admin"
+          - "/admin"
+        strip_path: false
+        regex_priority: 50
+        plugins:
+          - name: rate-limiting
+            config:
+              minute: 120
+              policy: redis
+              redis:
+                host: redis
+                port: 6379
+              fault_tolerant: true
+
+      - name: admin-image-upload
+        paths:
+          - "~/api/v1/admin/catalog/images$"
+          - "~/products/product-image$"
+        methods:
+          - POST
+          - OPTIONS
+        strip_path: false
+        regex_priority: 100
+        plugins:
+          - name: request-size-limiting
+            config:
+              allowed_payload_size: 10
+
+      - name: admin-legacy-orders
+        paths:
+          - "/orders/all-orders"
+          - "~/orders/[^/]+/status$"
+        methods:
+          - GET
+          - PATCH
+          - OPTIONS
+        strip_path: false
+        regex_priority: 80
+
+      - name: admin-legacy-products-write
+        paths:
+          - "/products/product-variant"
+          - "/products"
+        methods:
+          - POST
+          - PATCH
+          - DELETE
+          - OPTIONS
+        strip_path: false
+        regex_priority: 60
+
+      - name: admin-legacy-discounts
+        paths:
+          - "/discounts"
+        methods:
+          - GET
+          - POST
+          - PATCH
+          - DELETE
+          - OPTIONS
+        strip_path: false
+        regex_priority: 40
+
+      - name: admin-legacy-users
+        paths:
+          - "/users"
+        methods:
+          - GET
+          - POST
+          - DELETE
+          - OPTIONS
+        strip_path: false
+        regex_priority: 40
+
+      - name: admin-observability
+        paths:
+          - "/observability"
+          - "/dashboard"
+          - "/api/v1/observability"
+        methods:
+          - GET
+        strip_path: false
+        regex_priority: 70
+
+  - name: storefront-bff
+    url: http://storefront-bff:4301
+    read_timeout: 20000
+    routes:
+      - name: storefront-discount-apply
+        paths:
+          - "~/discounts/apply$"
+          - "~/api/v1/promotions/quote$"
+        methods:
+          - POST
+          - OPTIONS
+        strip_path: false
+        regex_priority: 90
+
+      - name: storefront-ai-suggest
+        paths:
+          - "~/products/ai-suggest$"
+          - "~/api/v1/catalog/ai-suggest$"
+        methods:
+          - POST
+          - OPTIONS
+        strip_path: false
+        regex_priority: 90
+
+      - name: storefront-users-self
+        paths:
+          - "~/users/me$"
+          - "~/users/getById$"
+        methods:
+          - GET
+          - OPTIONS
+        strip_path: false
+        regex_priority: 90
+
+      - name: storefront-users-profile-patch
+        paths:
+          - "~/users/[^/]+$"
+        methods:
+          - PATCH
+          - OPTIONS
+        strip_path: false
+        regex_priority: 90
+
+      - name: storefront-auth-sensitive
+        paths:
+          - "~/api/v1/auth/(login|register|signup|social-login|password-reset/request)$"
+          - "~/auth/(login|signup|register|social-login|forgot-password)$"
+        methods:
+          - POST
+          - OPTIONS
+        strip_path: false
+        regex_priority: 85
+        plugins:
+          - name: rate-limiting
+            config:
+              minute: 20
+              policy: redis
+              redis:
+                host: redis
+                port: 6379
+              fault_tolerant: true
+
+      - name: storefront-auth-session
+        paths:
+          - "/api/v1/auth"
+          - "/auth"
+        strip_path: false
+        regex_priority: 80
+        plugins:
+          - name: rate-limiting
+            config:
+              minute: 120
+              policy: redis
+              redis:
+                host: redis
+                port: 6379
+              fault_tolerant: true
+
+      - name: storefront-webhooks
+        paths:
+          - "/api/v1/webhooks"
+          - "/webhooks"
+          - "/shipping/webhook"
+        methods:
+          - POST
+          - OPTIONS
+        strip_path: false
+        regex_priority: 85
+        plugins:
+          - name: rate-limiting
+            config:
+              minute: 120
+              policy: redis
+              redis:
+                host: redis
+                port: 6379
+              fault_tolerant: true
+
+      - name: storefront-checkout
+        paths:
+          - "~/api/v1/orders$"
+          - "~/orders$"
+          - "~/api/v1/orders/guest-checkout$"
+          - "~/orders/guest-checkout$"
+          - "~/api/v1/orders/paymentIntent$"
+          - "~/orders/paymentIntent$"
+        methods:
+          - POST
+          - OPTIONS
+        strip_path: false
+        regex_priority: 80
+        plugins:
+          - name: rate-limiting
+            config:
+              minute: 20
+              policy: redis
+              redis:
+                host: redis
+                port: 6379
+              fault_tolerant: true
+
+      - name: storefront-guest-returns
+        paths:
+          - "~/api/v1/orders/[^/]+/guest-returns$"
+          - "~/orders/[^/]+/guest-returns$"
+        methods:
+          - POST
+          - OPTIONS
+        strip_path: false
+        regex_priority: 80
+        plugins:
+          - name: rate-limiting
+            config:
+              minute: 10
+              policy: redis
+              redis:
+                host: redis
+                port: 6379
+              fault_tolerant: true
+
+      - name: storefront-general
+        paths:
+          - "/api/v1/catalog"
+          - "/products"
+          - "/categories"
+          - "/reviews"
+          - "/api/v1/cart"
+          - "/cart"
+          - "/api/v1/customer"
+          - "/addresses"
+          - "/favorites"
+          - "/loyalty-point"
+          - "/api/v1/shipping"
+          - "/shipping"
+          - "/api/v1/orders"
+          - "/orders"
+          - "/health"
+          - "/api/docs"
+        strip_path: false
+        regex_priority: 10

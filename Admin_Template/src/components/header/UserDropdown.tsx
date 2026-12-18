@@ -1,46 +1,43 @@
-import { useState, useEffect } from "react";
-import { DropdownItem } from "../ui/dropdown/DropdownItem";
+import React, { useState, useEffect } from "react";
 import { Dropdown } from "../ui/dropdown/Dropdown";
 import { Link } from "react-router";
+import {
+  UserOutlined,
+  LogoutOutlined,
+  ShoppingOutlined,
+  SafetyCertificateOutlined,
+} from "@ant-design/icons";
 
 export default function UserDropdown() {
   const [isOpen, setIsOpen] = useState(false);
   const [adminName, setAdminName] = useState("");
   const [adminEmail, setAdminEmail] = useState("");
-  const [avatarUrl, setAvatarUrl] = useState(null);
 
   useEffect(() => {
-    const name = localStorage.getItem("admin_name") || "User";
-    const email = localStorage.getItem("admin_email") || "yourmail@example.com";
-    // const avatar = localStorage.getItem("admin_avatar_url"); // nếu có
+    const name = localStorage.getItem("admin_name") || "Quản trị viên";
+    const email = localStorage.getItem("admin_email") || "admin@nike.local";
 
     setAdminName(name);
     setAdminEmail(email);
-    // setAvatarUrl(avatar);
   }, []);
 
   const handleLogout = () => {
     localStorage.removeItem("admin_token");
+    localStorage.removeItem("admin_refresh_token");
     localStorage.removeItem("admin_name");
     localStorage.removeItem("admin_email");
-    // localStorage.removeItem("admin_avatar_url");
 
     window.location.href = "/signin";
-  };
-
-  const handleGoProfile = () => {
-    closeDropdown();
-    window.location.href = "/profile";
   };
 
   const toggleDropdown = () => setIsOpen(!isOpen);
   const closeDropdown = () => setIsOpen(false);
 
-  // Avatar chữ cái đầu
+  // Avatar chữ cái đầu phong cách Nike
   const renderInitialAvatar = () => {
-    const letter = adminName ? adminName.charAt(0).toUpperCase() : "U";
+    const letter = adminName ? adminName.charAt(0).toUpperCase() : "A";
     return (
-      <div className="h-11 w-11 flex items-center justify-center rounded-full bg-green-500 text-white font-bold text-lg">
+      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-white font-black text-sm shadow-sm">
         {letter}
       </div>
     );
@@ -48,33 +45,30 @@ export default function UserDropdown() {
 
   return (
     <div className="relative">
-      {/* BUTTON */}
+      {/* TRIGGER BUTTON */}
       <button
         onClick={toggleDropdown}
-        className="flex items-center text-gray-700 dropdown-toggle dark:text-gray-400"
+        className="flex items-center text-gray-700 dropdown-toggle dark:text-gray-400 p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition"
       >
-        <span className="mr-3 overflow-hidden rounded-full h-11 w-11">
-          {avatarUrl ? (
-            <img
-              src={avatarUrl}
-              alt="User"
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            renderInitialAvatar()
-          )}
+        <span className="mr-2 overflow-hidden rounded-full h-10 w-10">
+          {renderInitialAvatar()}
         </span>
 
-        <span className="block mr-1 font-medium text-theme-sm">
-          {adminName}
-        </span>
+        <div className="hidden sm:block text-left mr-1">
+          <span className="block text-xs font-black text-gray-900 dark:text-white leading-tight">
+            {adminName}
+          </span>
+          <span className="block text-[10px] font-semibold text-gray-500 leading-tight">
+            Super Admin
+          </span>
+        </div>
 
         <svg
-          className={`stroke-gray-500 dark:stroke-gray-400 transition-transform duration-200 ${
+          className={`stroke-gray-500 dark:stroke-gray-400 transition-transform duration-200 ml-1 ${
             isOpen ? "rotate-180" : ""
           }`}
-          width="18"
-          height="20"
+          width="16"
+          height="16"
           viewBox="0 0 18 20"
           fill="none"
         >
@@ -88,57 +82,56 @@ export default function UserDropdown() {
         </svg>
       </button>
 
-      {/* DROPDOWN */}
+      {/* DROPDOWN MENU */}
       <Dropdown
         isOpen={isOpen}
         onClose={closeDropdown}
-        className="absolute right-0 mt-[17px] flex w-[260px] flex-col rounded-2xl border border-gray-200 bg-white p-3 shadow-theme-lg dark:border-gray-800 dark:bg-gray-dark"
+        className="absolute right-0 mt-[14px] flex w-[260px] flex-col rounded-2xl border border-gray-200 bg-white p-3 shadow-xl dark:border-gray-800 dark:bg-gray-900"
       >
-        {/* USER INFO */}
-        <div>
-          <span className="block font-medium text-gray-700 text-theme-sm dark:text-gray-400">
+        {/* USER INFO HEADER */}
+        <div className="px-3 py-2 border-b border-gray-100 dark:border-gray-800">
+          <span className="block font-black text-gray-900 text-xs dark:text-white">
             {adminName}
           </span>
-          <span className="mt-0.5 block text-theme-xs text-gray-500 dark:text-gray-400">
+          <span className="mt-0.5 block text-[11px] font-mono text-gray-500 dark:text-gray-400 truncate">
             {adminEmail}
+          </span>
+          <span className="mt-1.5 inline-block rounded bg-black px-2 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider">
+            Toàn quyền Quản trị
           </span>
         </div>
 
         {/* MENU ITEMS */}
-        <ul className="flex flex-col gap-1 pt-4 pb-3 border-b border-gray-200 dark:border-gray-800">
+        <ul className="flex flex-col gap-1 py-2 border-b border-gray-100 dark:border-gray-800 text-xs font-semibold">
           <li>
-            <button
-              onClick={handleGoProfile}
-              className="flex items-center gap-3 px-3 py-2 font-medium text-gray-700 rounded-lg group text-theme-sm hover:bg-gray-100 dark:hover:bg-white/5"
-            >
-              Edit profile
-            </button>
-          </li>
-          <li>
-            <DropdownItem
+            <Link
               to="/profile"
-              className="flex items-center gap-3 px-3 py-2 font-medium text-gray-700 rounded-lg group text-theme-sm hover:bg-gray-100 dark:hover:bg-white/5"
+              onClick={closeDropdown}
+              className="flex items-center gap-2.5 px-3 py-2 text-gray-700 rounded-lg hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5 transition"
             >
-              Account settings
-            </DropdownItem>
+              <UserOutlined />
+              <span>Hồ sơ quản trị viên</span>
+            </Link>
           </li>
           <li>
-            <DropdownItem
-              to="/support"
-              onItemClick={closeDropdown}
-              className="flex items-center gap-3 px-3 py-2 font-medium text-gray-700 rounded-lg group text-theme-sm hover:bg-gray-100 dark:hover:bg-white/5"
+            <Link
+              to="/orders"
+              onClick={closeDropdown}
+              className="flex items-center gap-2.5 px-3 py-2 text-gray-700 rounded-lg hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5 transition"
             >
-              Support
-            </DropdownItem>
+              <ShoppingOutlined />
+              <span>Quản lý đơn hàng (OMS)</span>
+            </Link>
           </li>
         </ul>
 
         {/* LOGOUT */}
         <button
           onClick={handleLogout}
-          className="flex items-center gap-3 px-3 py-2 mt-3 font-medium text-gray-700 rounded-lg group text-theme-sm hover:bg-gray-100 dark:hover:bg-white/5"
+          className="flex items-center gap-2.5 px-3 py-2 mt-1 text-xs font-bold text-red-600 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 transition text-left w-full"
         >
-          Sign out
+          <LogoutOutlined />
+          <span>Đăng xuất hệ thống</span>
         </button>
       </Dropdown>
     </div>
