@@ -392,6 +392,7 @@ const GridDetailFirst = () => {
   const discountPct = rawSalePrice
     ? Math.round((1 - rawSalePrice / rawBasePrice) * 100)
     : 0;
+  const rawPrice = rawSalePrice ?? rawBasePrice;
   const price = `${rawBasePrice.toLocaleString("vi-VN")}₫`;
   const name = product?.name || "";
   const description = product?.description || "";
