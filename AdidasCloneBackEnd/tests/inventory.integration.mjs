@@ -46,7 +46,7 @@ test('Inventory domain: real PostgreSQL transactional and concurrency gates', as
     assert.equal(movements.rows[0].c,1);
     assert.equal((await inv.status(first.id)).status,'ACTIVE');
   });
-  await t.test('Fifty concurrent buyers competing for final item yield exactly one success',async()=>{
+  await t.test('Fifty concurrent buyers competing for last item yield exactly one success',async()=>{
     const id=await stock(1);
     const results=await Promise.allSettled(Array.from({length:50},(_,i)=>
       inv.reserve(req('race:'+id+':'+i,[{variant_id:id,quantity:1}]))));
@@ -92,8 +92,8 @@ test('Inventory domain: real PostgreSQL transactional and concurrency gates', as
     await db.query("UPDATE inventory_reservations SET expires_at=clock_timestamp()-interval '1 second' WHERE id=$1",[hold.id]);
     const results=await Promise.allSettled([inv.changeReservation(hold.id,'COMMITTED'),inv.expireBatch(10)]);
     assert.ok(results.length===2);
-    const final=await inv.status(hold.id);
-    assert.equal(final.status,'EXPIRED');
+    const expiredRes=await inv.status(hold.id);
+    assert.equal(expiredRes.status,'EXPIRED');
     assert.deepEqual(await row(id),{on_hand_qty:4,reserved_qty:0});
   });
   await t.test('Adjustments preserve holds, audit and idempotency',async()=>{

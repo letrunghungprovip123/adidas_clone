@@ -285,7 +285,7 @@ export class IdentityDatabase implements OnModuleDestroy {
   constructor() {
     if (!process.env.V2_IDENTITY_DB_HOST || !process.env.V2_IDENTITY_DB_PASSWORD ||
         process.env.V2_IDENTITY_DB_NAME !== 'identity_db') {
-      throw new Error('Identity requires dedicated V2 identity_db credentials');
+      throw new Error('Identity requires dedicated identity_db credentials');
     }
     this.pool = new Pool({
       host: process.env.V2_IDENTITY_DB_HOST,

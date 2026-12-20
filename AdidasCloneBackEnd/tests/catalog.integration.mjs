@@ -9,7 +9,7 @@ const {CatalogInventoryBridge}=require('../dist/apps/catalog-service/src/catalog
 const {CatalogMediaReviewsAI}=require('../dist/apps/catalog-service/src/catalog/media-reviews-ai.js');
 const {CatalogSearch}=require('../dist/apps/catalog-service/src/catalog/search.js');
 
-test('Catalog V2 migration, business and NFR: real PostgreSQL',async t=>{
+test('Catalog migration, business and NFR: real PostgreSQL',async t=>{
  const db=new CatalogDatabase(),catalog=new CatalogService(db);
  t.after(()=>db.onModuleDestroy());
  const code=e=>err=>err?.code===e;
@@ -40,7 +40,7 @@ test('Catalog V2 migration, business and NFR: real PostgreSQL',async t=>{
  });
  let draft;
  await t.test('Create draft and idempotent retry without duplicated products',async()=>{
-  const input={name:'New V2 Trail Runner',slug:'v2-trail-'+key(),base_price_vnd:1200000,
+  const input={name:'New Trail Runner',slug:'trail-'+key(),base_price_vnd:1200000,
    category_id:1,gender:'Men',attributes:{material:'mesh'}};
   const k=key();
   draft=await catalog.create(input,k);
@@ -54,7 +54,7 @@ test('Catalog V2 migration, business and NFR: real PostgreSQL',async t=>{
  });
  let variant;
  await t.test('Variant starts pending Inventory registration and SKU must be unique',async()=>{
-  variant=await catalog.createVariant({product_id:draft.id,sku:'V2-TRAIL-'+key(),size:'41',color:'Blue'},key());
+  variant=await catalog.createVariant({product_id:draft.id,sku:'TRAIL-'+key(),size:'41',color:'Blue'},key());
   assert.equal(variant.inventory_sync_status,'PENDING');
   await assert.rejects(catalog.transition(draft.id,'PUBLISHED',1,key()),code('CONFLICT'));
   await assert.rejects(catalog.createVariant({product_id:draft.id,sku:variant.sku,size:'42',color:'Blue'},key()));
@@ -66,7 +66,7 @@ test('Catalog V2 migration, business and NFR: real PostgreSQL',async t=>{
  await t.test('Version protects concurrent edits and unauthorized fields',async()=>{
   await assert.rejects(catalog.update(draft.id,{name:'Out of date'},1,key()),code('CONFLICT'));
   await assert.rejects(catalog.update(draft.id,{reserved_qty:999},2,key()),code('VALIDATION_FAILED'));
-  const changed=await catalog.update(draft.id,{name:'V2 Trail Runner Updated'},2,key());
+  const changed=await catalog.update(draft.id,{name:'Trail Runner Updated'},2,key());
   assert.equal(Number(changed.version),3);
  });
  await t.test('Price updates create history; retry is idempotent',async()=>{

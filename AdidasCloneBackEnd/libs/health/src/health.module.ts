@@ -15,7 +15,7 @@ export class HealthController {
   @HealthCheck()
   @ApiOperation({ summary: 'Nest application readiness (foundation only)' })
   ready() {
-    // Phase 1 skeleton has no domain integrations; future phases must add dependency checks.
+    // Infrastructure health check endpoint.
     return this.health.check([async () => ({ framework: { status: 'up' } })]);
   }
 }

@@ -1,4 +1,4 @@
--- Phase 9: Isolated V2 Order, Checkout Saga, GHN Shipping & Loyalty Earn schema (order_db only)
+-- Isolated Order, Checkout Saga, GHN Shipping & Loyalty Earn schema (order_db only)
 BEGIN;
 
 CREATE TABLE IF NOT EXISTS orders (

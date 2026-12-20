@@ -11,7 +11,7 @@ const pool=new pg.Pool({
 });
 try {
   if(!process.env.V2_INVENTORY_DB_HOST || !process.env.V2_INVENTORY_DB_PASSWORD)
-    throw new Error('Missing isolated V2 Inventory database connection settings');
+    throw new Error('Missing isolated Inventory database connection settings');
   const sql001=readFileSync(resolve('apps/inventory-service/migrations/001_inventory.sql'),'utf8');
   await pool.query(sql001);
   console.log('PASS Inventory SQL migration 001');

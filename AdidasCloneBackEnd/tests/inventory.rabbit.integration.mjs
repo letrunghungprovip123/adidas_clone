@@ -64,7 +64,7 @@ test('Inventory RabbitMQ command and outbox path, isolated PG and broker',async(
     assert.equal(invalid.ok,false);
     assert.equal(invalid.error.code,'INSUFFICIENT_STOCK');
 
-    // Seed one disposable V2 row over isolated database, never V1.
+    // Seed one disposable test row over isolated database.
     const pg=require('pg');
     const pool=new pg.Pool({
       host:process.env.V2_INVENTORY_DB_HOST,

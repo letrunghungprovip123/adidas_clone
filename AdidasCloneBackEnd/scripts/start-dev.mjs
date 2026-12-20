@@ -168,7 +168,7 @@ if (env.V2_EDGE_EXTERNAL !== 'true') {
 const children = [];
 let shuttingDown = false;
 
-console.log('🚀 Starting Adidas V2 Backend Services, BFFs & Edge Proxy...');
+console.log('🚀 Starting Nike Commerce Backend Services, BFFs & Edge Proxy...');
 
 function spawnService(svc) {
   if (shuttingDown) return;
@@ -205,7 +205,7 @@ for (const svc of services) {
 
 process.on('SIGINT', () => {
   shuttingDown = true;
-  console.log('\n🛑 Shutting down V2 services...');
+  console.log('\n🛑 Shutting down backend services...');
   for (const c of children) {
     c.proc.kill('SIGTERM');
   }

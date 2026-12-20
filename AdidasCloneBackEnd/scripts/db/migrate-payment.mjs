@@ -9,7 +9,7 @@ if (
   !process.env.V2_PAYMENT_DB_HOST ||
   !process.env.V2_PAYMENT_DB_PASSWORD
 ) {
-  throw new Error('Only isolated V2 payment_db allowed');
+  throw new Error('Only isolated payment_db allowed');
 }
 
 const pool = new pg.Pool({

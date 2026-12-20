@@ -531,7 +531,7 @@ test('NikeAiService sends multimodal ImagePart to Gemini agent and keeps history
   assert.equal(capturedMessages.length, 3);
   assert.equal(typeof capturedMessages[0].content, 'string', 'History messages must stay text-only');
   assert.equal(typeof capturedMessages[1].content, 'string', 'History messages must stay text-only');
-  assert.ok(Array.isArray(capturedMessages[2].content), 'Final user message with image must be multimodal array');
+  assert.ok(Array.isArray(capturedMessages[2].content), 'Last user message with image must be multimodal array');
   assert.equal(capturedMessages[2].content[0].type, 'text');
   assert.equal(capturedMessages[2].content[1].type, 'image');
   assert.equal(capturedMessages[2].content[1].mediaType, 'image/png');

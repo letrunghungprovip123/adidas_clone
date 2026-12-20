@@ -3,7 +3,7 @@ import pg from 'pg';
 
 if (process.env.V2_IDENTITY_DB_NAME !== 'identity_db' ||
     !process.env.V2_IDENTITY_DB_HOST || !process.env.V2_IDENTITY_DB_PASSWORD) {
-  throw new Error('Identity migration only permits isolated V2 identity_db');
+  throw new Error('Identity migration only permits isolated identity_db');
 }
 const pool = new pg.Pool({
   host: process.env.V2_IDENTITY_DB_HOST,

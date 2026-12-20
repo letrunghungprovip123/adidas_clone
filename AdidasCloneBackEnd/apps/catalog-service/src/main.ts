@@ -25,7 +25,7 @@ function resolveProtoPath(filename: string): string {
 function brokerUrl(){
  const user=process.env.V2_CATALOG_RMQ_USER,password=process.env.V2_CATALOG_RMQ_PASSWORD;
  const port=process.env.V2_CATALOG_RMQ_PORT||'5672';
- if(!user||!password)throw new Error('Missing V2 Catalog RabbitMQ credentials');
+ if(!user||!password)throw new Error('Missing Catalog RabbitMQ credentials');
  return 'amqp://'+encodeURIComponent(user)+':'+encodeURIComponent(password)+'@'+
   (process.env.V2_CATALOG_RMQ_HOST||'rabbitmq')+':'+port;
 }

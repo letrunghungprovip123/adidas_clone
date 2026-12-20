@@ -1,4 +1,4 @@
--- Phase 8: Isolated V2 Payment & Refund schema (payment_db only)
+-- Isolated Payment & Refund schema (payment_db only)
 BEGIN;
 
 CREATE TABLE IF NOT EXISTS payment_intents (

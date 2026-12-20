@@ -9,7 +9,7 @@ if (
   !process.env.V2_ORDER_DB_HOST ||
   !process.env.V2_ORDER_DB_PASSWORD
 ) {
-  throw new Error('Only isolated V2 order_db allowed');
+  throw new Error('Only isolated order_db allowed');
 }
 
 const pool = new pg.Pool({

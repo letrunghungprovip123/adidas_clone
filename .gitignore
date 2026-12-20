@@ -15,7 +15,7 @@ firebase-admin-key.json
 *.pem
 *.key
 
-# Phase 0 database backups must never be committed
+# Database backups must never be committed
 backups/
 *.dump
 *.sql.gz

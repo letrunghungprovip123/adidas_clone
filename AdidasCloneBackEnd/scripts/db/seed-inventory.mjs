@@ -23,7 +23,7 @@ if(new Set(parsed.map(x=>x.id)).size!==parsed.length)throw new Error('Duplicate 
 if(process.argv.includes('--check')) {
   console.log('PASS parsed '+parsed.length+' unique seed variants; no changes applied');
 } else {
-  console.error('Preparing '+parsed.length+' seed variants for isolated V2 inventory_db');
+  console.error('Preparing '+parsed.length+' seed variants for isolated inventory_db');
   process.stdout.write('BEGIN;\n');
   for(const row of parsed){
     const key='seed:'+row.id;

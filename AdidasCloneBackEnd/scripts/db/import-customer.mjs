@@ -1,7 +1,7 @@
 import {spawnSync} from 'node:child_process';
 import pg from 'pg';
 if(process.env.V2_CUSTOMER_DB_NAME!=='customer_db'||!process.env.V2_CUSTOMER_DB_HOST||
- !process.env.V2_CUSTOMER_DB_PASSWORD)throw new Error('Customer importer only permits V2 customer_db');
+ !process.env.V2_CUSTOMER_DB_PASSWORD)throw new Error('Customer importer only permits customer_db');
 const parsed=spawnSync(process.execPath,['scripts/db/seed-customer.mjs'],{encoding:'utf8',maxBuffer:1024*1024});
 if(parsed.status!==0)throw new Error('Seed parser rejected source: '+parsed.stderr.replaceAll(/[^\n]+/g,'[redacted]'));
 const pool=new pg.Pool({host:process.env.V2_CUSTOMER_DB_HOST,

@@ -13,7 +13,7 @@ test('Catalog Elasticsearch index, version changes, search, archive and alias re
  const db=new CatalogDatabase(),catalog=new CatalogService(db),search=new CatalogSearch(db,endpoint);
  t.after(()=>db.onModuleDestroy());
  await search.ensureIndex();
- const marker='phase3-es-'+randomUUID().slice(0,8);
+ const marker='search-es-'+randomUUID().slice(0,8);
  const p=await catalog.create({name:'Catalog '+marker+' Running Shoe',slug:marker,
   category_id:1,base_price_vnd:990000,gender:'Unisex'},randomUUID());
  const v=await catalog.createVariant({product_id:p.id,sku:'CI-'+marker,size:'42',color:'Blue'},randomUUID());

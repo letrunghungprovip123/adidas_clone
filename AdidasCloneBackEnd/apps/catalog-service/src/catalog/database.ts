@@ -5,7 +5,7 @@ export class CatalogDatabase implements OnModuleDestroy {
  readonly pool:Pool;
  constructor(){
   const host=process.env.V2_CATALOG_DB_HOST,password=process.env.V2_CATALOG_DB_PASSWORD;
-  if(!host||!password)throw new Error('V2 Catalog PostgreSQL credentials required');
+  if(!host||!password)throw new Error('Catalog PostgreSQL credentials required');
   this.pool=new Pool({host,port:Number(process.env.V2_CATALOG_DB_PORT||5432),
    user:process.env.V2_CATALOG_DB_USER||'v2_local',password,
    database:process.env.V2_CATALOG_DB_NAME||'catalog_db',

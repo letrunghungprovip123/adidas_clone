@@ -297,7 +297,7 @@ export class InventoryService {
     return true;
   }
 
-  private async releaseItems(client: PoolClient, row: Row, final: 'EXPIRED' | 'RELEASED') {
+  private async releaseItems(client: PoolClient, row: Row, targetStatus: 'EXPIRED' | 'RELEASED') {
     const items = await client.query<ReservationItem>(
       'SELECT variant_id,quantity FROM inventory_reservation_items WHERE reservation_id=$1 ORDER BY variant_id',
       [row.id]
@@ -313,8 +313,8 @@ export class InventoryService {
         client,
         item.variant_id,
         row.id,
-        final.toLowerCase() + ':' + row.id,
-        final === 'EXPIRED' ? 'EXPIRE' : 'RELEASE',
+        targetStatus.toLowerCase() + ':' + row.id,
+        targetStatus === 'EXPIRED' ? 'EXPIRE' : 'RELEASE',
         0,
         -item.quantity,
         { sourceRef: row.checkout_ref }
@@ -322,9 +322,9 @@ export class InventoryService {
     }
     await client.query(
       `UPDATE inventory_reservations SET status=$2, released_at=clock_timestamp() WHERE id=$1 AND status='ACTIVE'`,
-      [row.id, final]
+      [row.id, targetStatus]
     );
-    await this.emit(client, final === 'EXPIRED' ? 'inventory.expired.v1' : 'inventory.released.v1', {
+    await this.emit(client, targetStatus === 'EXPIRED' ? 'inventory.expired.v1' : 'inventory.released.v1', {
       reservation_id: row.id,
       checkout_ref: row.checkout_ref
     });
@@ -355,7 +355,7 @@ export class InventoryService {
     )
       throw new InventoryError('VALIDATION_FAILED', 'Invalid reservation ID');
     // Decide terminal response AFTER transaction: expiry must commit even when commit is rejected.
-    const final = await this.db.transaction(async client => {
+    const outcome = await this.db.transaction(async client => {
       const result = await client.query<Row>(
         'SELECT id,checkout_ref,status,expires_at FROM inventory_reservations WHERE id=$1 FOR UPDATE',
         [id]
@@ -412,9 +412,9 @@ export class InventoryService {
       );
       return this.loadResult(client, latest.rows[0]);
     });
-    if (final.status !== action)
-      throw new InventoryError('CONFLICT', 'Reservation already finalized as ' + final.status);
-    return final;
+    if (outcome.status !== action)
+      throw new InventoryError('CONFLICT', 'Reservation already completed as ' + outcome.status);
+    return outcome;
   }
 
   /** Adjustment is privileged/internal only. A negative delta may never undercut outstanding holds. */

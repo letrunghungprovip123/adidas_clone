@@ -68,7 +68,7 @@ test('wire-only contracts are versioned and durable messaging is specified', () 
   assert.match(m, /durable: true/);
   assert.match(m, /noAck: false/);
 });
-test('domain apps only have infrastructure endpoints during Phase 1', () => {
+test('domain apps only expose infrastructure HTTP endpoints', () => {
   for (const app of domainApps) {
     const mod = read('apps/' + app + '/src/app.module.ts');
     assert.doesNotMatch(mod, /OrdersService|ProductsService|AuthService|PaymentService/);
@@ -77,7 +77,7 @@ test('domain apps only have infrastructure endpoints during Phase 1', () => {
   assert.match(health, /@Get\('live'\)/);
   assert.match(health, /@Get\('ready'\)/);
 });
-test('Kong declarative edge config and V2 compose include edge-gateway, BFFs and AI service without reusing V1 volumes', () => {
+test('Kong declarative edge config and compose include edge-gateway, BFFs and AI service with isolated volumes', () => {
   assert.ok(existsSync(resolve(root, 'infra/edge/kong.yml')));
   const kong = read('infra/edge/kong.yml');
   assert.match(kong, /_format_version:\s*"3\.0"/);
@@ -101,7 +101,7 @@ test('secrets are not hard-coded and live env files remain ignored', () => {
 });
 
 
-test('isolated V2 PostgreSQL bootstrap uses idempotent SQL without executable shell permission', () => {
+test('isolated PostgreSQL bootstrap uses idempotent SQL without executable shell permission', () => {
   const compose = read('infra/docker/docker-compose.yml');
   const sql = read('infra/docker/10-create-databases.sql');
   assert.match(compose, /10-create-databases\.sql:\/docker-entrypoint-initdb\.d\/10-create-databases\.sql:ro/);

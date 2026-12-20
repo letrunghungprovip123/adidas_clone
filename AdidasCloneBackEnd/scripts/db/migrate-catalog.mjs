@@ -3,7 +3,7 @@ import {resolve} from 'node:path';
 import pg from 'pg';
 const db=process.env.V2_CATALOG_DB_NAME||'catalog_db';
 if(!process.env.V2_CATALOG_DB_HOST||!process.env.V2_CATALOG_DB_PASSWORD)
- throw new Error('Only isolated V2 catalog_db supported, missing V2 credentials');
+ throw new Error('Only isolated catalog_db supported, missing DB credentials');
 if(db!=='catalog_db')throw new Error('Refusing non-catalog target');
 const pool=new pg.Pool({host:process.env.V2_CATALOG_DB_HOST,
  port:Number(process.env.V2_CATALOG_DB_PORT||5432),database:db,

@@ -9,7 +9,7 @@ export const RABBITMQ_TOPOLOGY = Object.freeze({
   prefetch: 10
 });
 
-/** This is a topology contract, not a live broker transport. No queues are declared in Phase 1. */
+/** RabbitMQ exchange, queue, and routing-key topology contract. */
 export interface PublishContext {
   correlation_id: string;
   causation_id?: string;

@@ -68,7 +68,7 @@ test('Catalog/Inventory live RabbitMQ: guarded writes, provisioning and stock pr
   const forbidden=await send(COMMANDS.catalogProductCreate,{data:{name:'Injected'},idempotency_key:randomUUID()},{kind:'admin'});
   assert.equal(forbidden.ok,false);assert.equal(forbidden.error.code,'FORBIDDEN');
 
-  const variantId=850000000+Math.floor(Math.random()*150000000),sku='CAT-V2-'+randomUUID();
+  const variantId=850000000+Math.floor(Math.random()*150000000),sku='CAT-RMQ-'+randomUUID();
   await pool.query(`INSERT INTO catalog_variants(id,product_id,sku,size,color,inventory_sync_status)
     VALUES($1,1,$2,'99','CI','PENDING')`,[variantId,sku]);
   let registered=false;

@@ -68,7 +68,7 @@ if (process.argv.includes('--check')) {
 }
 
 if (process.argv.includes('--sql')) {
-  // Emit an idempotent SQL script for psql inside the private V2 PostgreSQL container.
+  // Emit an idempotent SQL script for psql inside the isolated PostgreSQL container.
   // Existing accounts with the same ID/email are preserved; ID/email conflicts fail closed.
   const lit = value => "'" + String(value).replaceAll("'", "''") + "'";
   const values = accounts.map(account =>
@@ -114,7 +114,7 @@ if (process.argv.includes('--sql')) {
 
 if (process.env.V2_IDENTITY_DB_NAME !== 'identity_db' ||
     !process.env.V2_IDENTITY_DB_HOST || !process.env.V2_IDENTITY_DB_PASSWORD) {
-  throw new Error('Identity seed import only permits the isolated V2 identity_db');
+  throw new Error('Identity seed import only permits the isolated identity_db');
 }
 const pool = new pg.Pool({
   host: process.env.V2_IDENTITY_DB_HOST,

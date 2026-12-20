@@ -9,7 +9,7 @@ if (
   !process.env.V2_ORDER_DB_HOST ||
   !process.env.V2_ORDER_DB_PASSWORD
 ) {
-  throw new Error('Order importer only permits V2 order_db');
+  throw new Error('Order importer only permits order_db');
 }
 
 const parsed = spawnSync(process.execPath, [resolve(root, 'scripts/db/seed-order.mjs')], {

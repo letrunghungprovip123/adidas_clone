@@ -1,9 +1,9 @@
 asyncapi: '2.6.0'
 info:
-  title: Adidas Clone V2 Domain Events (foundation contract)
+  title: Nike Digital Commerce Domain Events Contract
   version: '0.1.0'
   description: >
-    Planned RabbitMQ events. Phase 1 does not yet declare queues, publish, or consume.
+    RabbitMQ domain event topology and envelope contract across microservices.
 defaultContentType: application/json
 servers:
   development:

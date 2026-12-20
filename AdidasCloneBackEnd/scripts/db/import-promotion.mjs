@@ -1,7 +1,7 @@
 import {spawnSync} from 'node:child_process';
 import pg from 'pg';
 if(process.env.V2_PROMOTION_DB_NAME!=='promotion_db'||!process.env.V2_PROMOTION_DB_HOST||
-  !process.env.V2_PROMOTION_DB_PASSWORD)throw new Error('Promotion importer only permits V2 promotion_db');
+  !process.env.V2_PROMOTION_DB_PASSWORD)throw new Error('Promotion importer only permits promotion_db');
 const parsed=spawnSync(process.execPath,['scripts/db/seed-promotion.mjs'],{encoding:'utf8',maxBuffer:1024*1024});
 if(parsed.status!==0)throw new Error('Seed parser rejected source: '+parsed.stderr.replaceAll(/[^\n]+/g,'[redacted]'));
 const pool=new pg.Pool({host:process.env.V2_PROMOTION_DB_HOST,

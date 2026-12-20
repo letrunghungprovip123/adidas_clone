@@ -31,7 +31,7 @@ const password = process.env.V2_CUSTOMER_DB_PASSWORD || process.env.V2_POSTGRES_
 const database = process.env.V2_CUSTOMER_DB_NAME || 'customer_db';
 
 if (database !== 'customer_db' || !password) {
-  throw new Error('Only isolated V2 customer_db allowed');
+  throw new Error('Only isolated customer_db allowed');
 }
 
 const pool = new pg.Pool({

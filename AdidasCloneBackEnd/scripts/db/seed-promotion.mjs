@@ -38,7 +38,7 @@ const model=coupons.map(r=>{
   const id=Number(r[0]),code=r[1].toUpperCase();
   if(!Number.isSafeInteger(id)||id<1||ids.has(id)||codes.has(code))throw new Error('Duplicate or invalid coupon identity');
   ids.add(id);codes.add(code);
-  if(!/^[A-Z0-9][A-Z0-9._-]{2,49}$/.test(code))throw new Error('Coupon code outside V2 format');
+  if(!/^[A-Z0-9][A-Z0-9._-]{2,49}$/.test(code))throw new Error('Coupon code outside allowed format');
   const type=r[3]==='percent'?'PERCENT':r[3]==='fixed'?'FIXED':null;
   if(!type)throw new Error('Unknown discount_type');
   const value=Number(r[4]);
@@ -67,7 +67,7 @@ console.error('PASS checked Promotion legacy shape (no PII emitted)',JSON.string
 if(process.argv.includes('--check'))process.exit(0);
 const lit=x=>x===null||x===undefined?'NULL':"'"+String(x).replaceAll("'","''")+"'";
 const s=['BEGIN;'];
-// Windows are in Vietnam time: valid_to is inclusive in V1, so V2 ends_at is the start of the NEXT day.
+// Windows are in Vietnam time: valid_to is inclusive, so ends_at is the start of the NEXT day.
 for(const c of model){
   s.push('INSERT INTO promotion_coupons(id,code,description,discount_type,percent_bps,fixed_amount_minor,'+
    'min_order_minor,usage_limit,starts_at,ends_at,status,legacy_used_count) OVERRIDING SYSTEM VALUE VALUES ('+[

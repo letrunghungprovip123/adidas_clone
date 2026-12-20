@@ -133,7 +133,7 @@ test('Promotion P7: seed reconciliation, coupon rules, atomic holds and expiry o
     await assert.rejects(svc.changeHold('not-a-uuid','RELEASED'),code('VALIDATION_FAILED'));
   });
 
-  await t.test('Atomic last slot: 50 customers race for the final use, exactly one wins',async()=>{
+  await t.test('Atomic last slot: 50 customers race for the last use, exactly one wins',async()=>{
     const c=await make({usage_limit:1});
     const attempts=await Promise.allSettled(Array.from({length:50},()=>hold(customer(),c.code,1000000)));
     const ok=attempts.filter(a=>a.status==='fulfilled'),bad=attempts.filter(a=>a.status==='rejected');

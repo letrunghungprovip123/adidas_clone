@@ -235,7 +235,7 @@ test.describe("E2E Flow 01: Guest Full Purchase, Fulfillment & 4-Service RMA Set
     ).toBeVisible();
 
     // =========================================================================
-    // 5. CUSTOMER STOREFRONT: Verify Final Refunded Status & Reference
+    // 5. CUSTOMER STOREFRONT: Verify Completed Refunded Status & Reference
     // =========================================================================
     await customerPage.reload({ waitUntil: "domcontentloaded" });
     await expect(customerPage.getByText("Đã hoàn tiền").first()).toBeVisible();

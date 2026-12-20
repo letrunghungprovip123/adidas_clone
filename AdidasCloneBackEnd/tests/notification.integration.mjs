@@ -16,7 +16,7 @@ function createSmtpSink() {
     let mode = 'command';
     let body = '';
     let recipients = [];
-    socket.write('220 phase6-smtp.test ESMTP\r\n');
+    socket.write('220 notif-smtp.test ESMTP\r\n');
     socket.on('data', chunk => {
       buffer += chunk.toString('utf8');
       while (buffer.includes('\r\n')) {
@@ -44,7 +44,7 @@ function createSmtpSink() {
 
         const command = line.split(' ', 1)[0].toUpperCase();
         if (command === 'EHLO' || command === 'HELO') {
-          socket.write('250-phase6-smtp.test\r\n250 SIZE 10485760\r\n');
+          socket.write('250-notif-smtp.test\r\n250 SIZE 10485760\r\n');
         } else if (command === 'MAIL') {
           recipients = [];
           socket.write('250 2.1.0 sender accepted\r\n');
@@ -205,7 +205,7 @@ test('Notification P6: identity/order templates, persistent RMQ ACK, bounded ret
       const welcomeEmail = 'welcome-' + suffix + '@example.test';
       const orderEmail = 'order-' + suffix + '@example.test';
       const retryEmail = 'retry-' + suffix + '@example.test';
-      const token = 'phase6-token-' + suffix + '-verification_token';
+      const token = 'notif-token-' + suffix + '-verification_token';
       const future = new Date(Date.now() + 60 * 60 * 1000).toISOString();
 
       await publish(channel, 'identity.email-verification.requested.v1', {
@@ -219,7 +219,7 @@ test('Notification P6: identity/order templates, persistent RMQ ACK, bounded ret
         account_id: 710003, email: welcomeEmail
       });
       await publish(channel, 'order.confirmed.v1', {
-        order_id: 'phase6-' + suffix.slice(0, 16),
+        order_id: 'notif-' + suffix.slice(0, 16),
         contact_email: orderEmail,
         currency: 'VND',
         total_minor: 1234567,
@@ -260,7 +260,7 @@ test('Notification P6: identity/order templates, persistent RMQ ACK, bounded ret
       const welcomeRaw = smtp.accepted.find(m => m.recipient === welcomeEmail).raw;
       assert.ok(welcomeRaw.includes('Welcome to Adidas Clone'));
       const orderRaw = smtp.accepted.find(m => m.recipient === orderEmail).raw;
-      assert.ok(orderRaw.includes('phase6-' + suffix.slice(0, 16)));
+      assert.ok(orderRaw.includes('notif-' + suffix.slice(0, 16)));
       const htmlStart = orderRaw.toLowerCase().indexOf('content-type: text/html');
       assert.ok(htmlStart >= 0, 'order confirmation must include an HTML MIME part');
       const htmlPart = decodeQuotedPrintable(orderRaw.slice(htmlStart));

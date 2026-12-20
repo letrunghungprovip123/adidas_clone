@@ -2,7 +2,7 @@ import {spawnSync} from 'node:child_process';
 import pg from 'pg';
 const db=process.env.V2_CATALOG_DB_NAME||'catalog_db';
 if(!process.env.V2_CATALOG_DB_HOST||!process.env.V2_CATALOG_DB_PASSWORD||db!=='catalog_db')
- throw new Error('Import is only permitted into isolated V2 catalog_db');
+ throw new Error('Import is only permitted into isolated catalog_db');
 const build=spawnSync(process.execPath,['scripts/db/seed-catalog.mjs'],{encoding:'utf8'});
 if(build.status!==0)throw new Error('Seed validation failed: '+build.stderr);
 const pool=new pg.Pool({host:process.env.V2_CATALOG_DB_HOST,
