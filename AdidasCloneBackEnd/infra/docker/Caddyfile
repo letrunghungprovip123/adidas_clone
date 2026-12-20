@@ -1,0 +1,6 @@
+{$API_DOMAIN::80} {
+	encode gzip zstd
+	reverse_proxy 127.0.0.1:4300 {
+		flush_interval -1
+	}
+}
